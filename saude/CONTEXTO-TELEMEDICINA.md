@@ -1,0 +1,117 @@
+# Contexto · Plataforma de telemedicina (nome provisório "DEGRAU Saúde")
+Atualizado em 29/11/2026. Documento para levar a outra conversa ou projeto. Não trata do Eduardo nem da SCP da DEGRAU FIT.
+
+## 1. O que é
+- Plataforma de telemedicina e saúde preventiva. A ideia central é **cuidar da saúde, não da doença**.
+- **Médica:** Dra. Marilena Celino Cavalcante, **CRM-SC 8733**, clínica geral, **sem RQE**.
+- **Ligação com a DEGRAU FIT** (treino on-line, degrau.fit): o aluno que marca alerta no questionário de saúde (PAR-Q) precisa de liberação médica, e a teleconsulta resolve isso dentro do app.
+- **Futuro:** serviços para empresas (indústria, comércio, transporte), começando por um piloto na Ícaro Express.
+- **Nome:** "DEGRAU Saúde" é provisório e o Rubens aceita outro. Há especialistas de marca estudando opções; ver a seção 9.
+
+## 2. Empresa e enquadramento
+- **Quem opera:** a SPE **DEGRAU FIT Ltda.** (nome a confirmar), com a **RGO Participações como sócia única** e capital de R$ 100 mil. A sede é no mesmo endereço da G3 Serviços, em Joinville/SC. O administrador é o Rubens Gonçalves de Oliveira Junior, que não é sócio.
+- **Objeto social já inclui:**
+  - consulta médica, inclusive por telemedicina (Lei 14.510/2022 e normas do CFM);
+  - nutrição e fisioterapia (só se forem oferecidas);
+  - intermediação de serviços de saúde prestados por terceiros habilitados.
+- **CNAE sugerido:** 8630-5/03 (consultas). Também 8650-0/02 e 8650-0/04, se houver nutrição e fisioterapia.
+- **Regime:** Lucro Presumido. O Simples é vedado porque a sócia é pessoa jurídica.
+- **Telemedicina fora da SCP:** o contrato da SCP com o Eduardo exclui a telemedicina do resultado dele. A receita da saúde é apurada em separado.
+- **Risco anotado:** saúde e academia on-line no mesmo CNPJ somam os riscos. Avaliar um seguro de responsabilidade civil médica e, com volume, separar a saúde em outra empresa.
+
+## 3. Regras obrigatórias (lei e conselhos)
+- **Registro no CRM-SC:** a empresa precisa se registrar no CRM-SC, com a **Dra. Marilena como diretora técnica médica**, antes da primeira consulta (Lei 6.839/1980; Resolução CFM 2.314/2022).
+- **Sem RQE:** ela **não pode ser anunciada como especialista**, e "Clínica Médica" é uma especialidade. Usar "Dra. Marilena Celino Cavalcante · Médica · CRM-SC 8733" e "consulta médica on-line". Publicidade segue a Resolução CFM 2.336/2023: sem promessa de resultado e sem antes e depois.
+- **Não virar plano de saúde (ANS, Lei 9.656/1998):** a consulta é cobrada **por atendimento**, nunca embutida em mensalidade ou assinatura.
+- **Termo de consentimento** da telemedicina aceito pelo paciente antes de cada consulta. A versão do termo fica registrada.
+- **Prontuário eletrônico:**
+  - nada pode ser editado nem apagado; correção é um registro novo;
+  - só a médica lê, e cada acesso fica registrado;
+  - guarda por **20 anos** (Lei 13.787/2018).
+- **Receita, atestado e pedido de exames:** assinatura digital **ICP-Brasil** da médica, por um serviço de receita digital integrado. **Falta confirmar se ela tem certificado digital** (e-CPF ou certificado em nuvem).
+- **LGPD:**
+  - dado de saúde é dado sensível;
+  - o banco fica separado dos treinos;
+  - a empresa cliente (no B2B) vê só dados agregados e anônimos, nunca diagnóstico individual.
+
+## 4. Regras do serviço (aprovadas pelo Rubens)
+| Item | Regra |
+|---|---|
+| Preço | R$ 119 por consulta; R$ 89 para alunos DEGRAU (sugestão, a confirmar) |
+| Duração | 20 minutos por horário (ajustável) |
+| Retorno | 1 retorno grátis em até 30 dias, mesmo problema, mesma médica |
+| Cancelamento até 24h antes | reembolso integral, automático |
+| Cancelamento com menos de 24h | pode remarcar 1 vez, sem reembolso |
+| Falta (10 min de tolerância) | sem reembolso |
+| Médica cancela ou falha técnica | paciente escolhe remarcar ou reembolso integral |
+| Reserva do horário | segurada por 15 minutos até o pagamento; depois volta a ficar livre |
+
+Pendente: o advogado precisa conferir a regra de cancelamento com o direito de arrependimento de 7 dias (Código de Defesa do Consumidor, art. 49).
+
+## 5. Pagamento
+- É o **mesmo modelo da DEGRAU FIT**: Asaas, com cobrança **avulsa** por consulta (Pix ou cartão) e nota fiscal automática.
+- O webhook confirma o pagamento e a consulta é marcada.
+- O reembolso automático segue as regras da seção 4.
+- **Testes na conta de teste (sandbox) do Asaas; as cobranças de verdade vão para a conta da SPE**, depois que ela estiver aberta e registrada no CRM.
+- **Tributos:**
+  - ISS item 4.01 da LC 116;
+  - presunção de 32% no Lucro Presumido;
+  - a partir de 2027, a reforma tributária prevê redução de 60% de IBS/CBS para serviços de saúde (confirmar no anexo da LC 214/2025).
+
+## 6. O que já está construído
+**Banco de dados:** Supabase **`degrau-saude`**, ref **`osysojtcgtlqqsctrbqh`**, região São Paulo, organização Icaro Express. Fica separado do banco da DEGRAU FIT (`qfqfohsjrjvowryovldz`).
+
+| Tabela | Para que serve |
+|---|---|
+| `perfis` | papel de cada usuário: paciente, médico ou gestor |
+| `medicos` | Dra. Marilena já cadastrada, com preços, duração e dias de retorno |
+| `pacientes` | nome, CPF (único), nascimento, contato, se é aluno DEGRAU, cliente no Asaas |
+| `agenda_slots` | horários: livre, reservado, ocupado, bloqueado |
+| `consultas` | primeira ou retorno, situação, valor, motivo, sala de vídeo, remarcação usada |
+| `pagamentos` | um por cobrança do Asaas (chave = id do Asaas), com status e estorno |
+| `consentimentos` | aceite do termo, com versão e data |
+| `anamneses` | questionário antes da consulta |
+| `prontuario_registros` | evolução, hipótese, conduta e correção; nada pode ser alterado |
+| `documentos` | receita, atestado, exames, encaminhamento, com assinatura digital |
+| `auditoria_acessos` | quem abriu cada prontuário e quando |
+
+**Funções:**
+
+| Função | O que faz |
+|---|---|
+| `fn_slots_livres` | agenda pública, sem dados de paciente |
+| `fn_gerar_agenda` | médica ou gestor cria os horários por dia e período |
+| `fn_reservar` | segura o horário, calcula o valor (retorno sai grátis), registra o consentimento |
+| `fn_confirmar_pagamento` | só o servidor (webhook) usa |
+| `fn_cancelar` / `fn_remarcar` | aplicam as regras da seção 4 |
+| `fn_abrir_prontuario` | só a médica, e registra o acesso |
+| `fn_painel_saude` | números para o gestor, sem dados clínicos |
+
+- Uma rotina automática libera a cada 5 minutos as reservas não pagas (`pg_cron`).
+- Todas as tabelas têm controle de acesso por usuário (RLS). Os avisos de segurança que restaram são esperados, porque as funções conferem a permissão por dentro.
+- **Código:** repositório `rubens-coder/degrau-app`, pasta `saude/` (migrações 001 a 003 e README), branch `claude/quirky-planck-b443q5`. Se o projeto for para outro repositório, basta copiar essa pasta.
+
+## 7. Próximos passos de construção
+1. **Pagamento:** funções do servidor para criar a cobrança no Asaas, receber o webhook e fazer o reembolso. No projeto `degrau-saude` precisam ser cadastrados os segredos ASAAS_API_KEY (sandbox) e ASAAS_WEBHOOK_TOKEN, e um webhook novo no Asaas.
+2. **Telas do paciente:** cadastro, escolha de horário, pagamento, termo, questionário de saúde (anamnese), "minhas consultas", cancelar e remarcar.
+3. **Sala de vídeo segura** dentro da plataforma, sem WhatsApp. Falta escolher o fornecedor (ex.: Daily, Jitsi com servidor próprio ou JaaS).
+4. **Painel da médica:** agenda do dia, prontuário, documentos e marcar falta ou consulta realizada.
+5. **Receita e atestado digitais** integrados, com o certificado ICP-Brasil da médica.
+6. **Lembretes** por e-mail e WhatsApp.
+7. **Endereço do site:** pode ser degrau.fit/saude ou um domínio próprio, se o nome mudar.
+8. **Integração com a DEGRAU FIT:** o alerta do PAR-Q leva para o agendamento com o preço de aluno.
+
+## 8. Pendências que dependem de decisão ou de terceiros
+- Nome definitivo e domínio.
+- Certificado digital da Dra. Marilena.
+- Registro da SPE no CRM-SC e conta Asaas da SPE.
+- Revisão pelo advogado do termo de consentimento, da política de privacidade e da regra de cancelamento.
+- Preço final da consulta.
+- Busca de marca no INPI.
+- Seguro de responsabilidade civil médica.
+
+## 9. Pesquisas em andamento (equipe de especialistas)
+Foram pedidos três estudos. Os resultados serão acrescentados aqui:
+1. Portfólio de serviços para empresas, com foco em prevenção: ginástica laboral, riscos psicossociais da NR-1, saúde do motorista, piloto na Ícaro.
+2. Riscos jurídicos e tributários do B2B: não virar plano de saúde, limites da médica sem RQE (não pode ser médica do trabalho do PCMSO, a confirmar), retenções, LGPD.
+3. Nome e marca ligados ao conceito DEGRAU, com identidade visual derivada.
