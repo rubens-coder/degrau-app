@@ -1,5 +1,5 @@
 # DEGRAU FIT · Novas receitas recorrentes (plano 2027)
-Versão 1 · 29/11/2026. Consolidado a partir de três estudos: mercado e concorrência, produto e tecnologia, e finanças com estratégia de venda. Números estimados; preços de concorrentes conferidos só por fontes indiretas.
+Versão 1 · 29/11/2026. **Decisão do Rubens: começar em etapas. Primeiro o lançamento B2C (dez/26); as linhas novas entram conforme o negócio andar.** Consolidado a partir de três estudos: mercado e concorrência, produto e tecnologia, e finanças com estratégia de venda. Números estimados; preços de concorrentes conferidos só por fontes indiretas.
 
 ## 1. O mercado em uma frase
 App de treino para personal já virou commodity no Brasil: a MFIT cobra R$ 39,90/mês com alunos ilimitados, e Tecnofit, Wiki4fit e outros ficam entre R$ 25 e R$ 50. Quem só vende a ferramenta compete por preço.

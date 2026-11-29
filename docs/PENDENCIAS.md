@@ -1,5 +1,7 @@
 # DEGRAU · Pendências (atualizado em 29/11/2026)
 
+> **Decisão de 29/11/2026:** crescer em etapas. Agora é a **Etapa 1 (lançamento B2C em 12/12)**. As novas receitas (DEGRAU Pro, academias parceiras, corporativo) entram depois, conforme o negócio andar; ver `docs/NOVAS-RECEITAS-2027.md`.
+
 ## Canva (pasta "DEGRAU – Kit visual") · atualizar quando houver créditos de IA
 - [ ] **Guia de marca**: trocar o lema "Um degrau por vez." por **"DEGRAU · um por vez."** (capa e slide do logo).
 - [ ] **Logo**: incluir a assinatura "um por vez." embaixo do nome.
@@ -18,7 +20,7 @@
 - [ ] Supabase: Site URL = https://degrau.fit e Redirect URLs = https://degrau.fit/**.
 - [ ] E-mail @degrau.fit (Google Workspace, código TXT).
 - [ ] Gravação dos Reels de exercício (R1 a R7) até 20/12.
-- [ ] Acesso grátis automático do Desafio Sobe 21 (cortesia até 24/01).
+- [x] Acesso grátis automático do Desafio Sobe 21 (04/01 a 24/01; inscrição até 10/01, no app ou pela lista). Feito em 29/11.
 
 ## Vídeos com IA (gerados em 29/11 no Canva, modelo H3 Max)
 - [ ] Rubens assiste e baixa os 3 clipes (corda naval, kettlebell, peso do corpo) e envia no chat.

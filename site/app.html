@@ -173,6 +173,7 @@ function telaTeste(){
   +'<div class="card"><h3>Prontidão para atividade física (PAR-Q)</h3><p class="small muted">Responda com sinceridade. É para a sua segurança.</p>'
   + PARQ.map(function(q,i){ return '<div class="yn"><span>'+(i+1)+'. '+q+'</span><span class="b"><button type="button" data-q="'+i+'" data-v="nao">Não</button><button type="button" data-q="'+i+'" data-v="sim">Sim</button></span></div>'; }).join('')
   +'</div>'
+  +(new Date() <= new Date('2027-01-10T23:59:59-03:00') ? '<div class="card"><h3>Desafio Sobe 21 · grátis</h3><label class="opt"><input type="checkbox" name="desafio" checked> Quero participar do Desafio Sobe 21: acesso grátis de 04 a 24 de janeiro, em casa e sem equipamento.</label></div>' : '')
   +'<div class="card"><label class="opt"><input type="checkbox" name="saude" required> Autorizo a DEGRAU a guardar e usar meus dados de saúde (respostas, medidas, treinos) só para montar e acompanhar meu treino, conforme a <a href="/privacidade" target="_blank" style="color:var(--lime)">Política de privacidade</a>.</label>'
   +'<label class="opt"><input type="checkbox" name="termos" required> Tenho 18 anos ou mais. Li e aceito os <a href="/termos" target="_blank" style="color:var(--lime)">termos de uso e o termo de responsabilidade</a>. Entendo que o programa é geral e não substitui avaliação médica.</label></div>'
   +'<div id="m"></div><button class="btn" type="submit">Ver meu degrau →</button></form>';
@@ -191,7 +192,7 @@ function telaTeste(){
       nascimento:d.get('nascimento'), peso_inicial:parseFloat(String(d.get('peso')).replace(',','.'))||null, altura_cm:parseInt(d.get('altura'))||null,
       objetivo:d.get('objetivo'), experiencia:d.get('experiencia'), local_padrao:d.get('local'), dias_semana:parseInt(d.get('dias')),
       minutos:parseInt(d.get('minutos')), limitacoes:d.get('limitacoes')||null, parq:parq, parq_ok:parqOk,
-      aceite_termos:TERMOS_VERSAO, aceite_saude:true, pede_presencial: !!d.get('presencial'), treinador_informado: d.get('treinador') || null };
+      aceite_termos:TERMOS_VERSAO, aceite_saude:true, quer_desafio: !!d.get('desafio'), pede_presencial: !!d.get('presencial'), treinador_informado: d.get('treinador') || null };
     var r = await sb.from('alunos').upsert(reg, { onConflict:'user_id' });
     if (r.error){ m.innerHTML = '<div class="err">Não foi possível salvar: '+esc(r.error.message)+'</div>'; return; }
     iniciar();
@@ -335,7 +336,9 @@ function telaSemAcesso(){
     ['acompanhado','Acompanhado','R$ 119','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
     ['premium','Premium','R$ 249','Tudo do Acompanhado + videochamada mensal e correção por vídeo.', true]
   ];
-  tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Escolha o plano para liberar os treinos.</p>'
+  var aviso = S.acesso.desafio_inicio ? '<div class="ok">Você está no <b>Desafio Sobe 21</b>. Seu acesso grátis abre em 04/01 e vai até 24/01. Se quiser começar antes, escolha um plano abaixo.</div>'
+    : S.acesso.desafio_aberto ? '<div class="card"><h3>Desafio Sobe 21 · grátis</h3><p class="muted small">De 04 a 24 de janeiro, em casa e sem equipamento. Inscrições até 10/01.</p><button class="btn ghost" id="b-desafio">Quero participar</button></div>' : '';
+  tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Escolha o plano para liberar os treinos.</p>' + aviso
    + '<form id="f"><div class="card"><div class="opts">' + P.filter(function(p){ return p[4]; }).map(function(p){
        return '<label class="opt" style="align-items:flex-start"><input type="radio" name="plano" value="'+p[0]+'"'+(p[0]===pre?' checked':'')+' style="margin-top:4px"><span><b>'+p[1]+' · '+p[2]+'/mês</b><br><span class="small muted">'+p[3]+'</span></span></label>'; }).join('')
    + '</div></div><div class="card"><h3>Forma de pagamento</h3><div class="opts" style="margin-top:10px">'
@@ -347,6 +350,11 @@ function telaSemAcesso(){
    + '<p class="small muted" style="margin-top:12px">Já pagou? A liberação é automática em instantes. <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+  if ($('#b-desafio')) $('#b-desafio').onclick = async function(){
+    this.disabled = true;
+    var r = await sb.from('alunos').update({ quer_desafio:true }).eq('user_id', S.user.id);
+    if (r.error){ this.disabled = false; alert('Não foi possível agora: ' + r.error.message); return; }
+    iniciar(); };
   $('#f').onsubmit = async function(e){
     e.preventDefault(); var d = new FormData(e.target), m = $('#m'), b = $('#b');
     guardar('plano-escolhido', d.get('plano'));
