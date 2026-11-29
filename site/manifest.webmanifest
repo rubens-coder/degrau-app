@@ -1,0 +1,14 @@
+{
+  "name": "DEGRAU · treino que sobe com você",
+  "short_name": "DEGRAU",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#15171C",
+  "theme_color": "#15171C",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

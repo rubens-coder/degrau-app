@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEGRAU · app</title>
+<meta name="theme-color" content="#15171C">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--graf3:#262A31;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--warn:#FF7A45}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--graf)}
+body{color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;line-height:1.05}
+h1{font-size:30px;margin:8px 0 6px} h2{font-size:20px;margin:22px 0 10px} h3{font-size:16px}
+.hl{color:var(--lime)} .muted{color:var(--gray)} .small{font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:560px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Archivo Black";font-size:18px}
+.logo svg{height:18px}
+.pill{background:var(--graf3);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--lime);color:var(--graf);font:700 16px Inter,sans-serif;border:0;border-radius:999px;padding:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px;display:inline-flex}
+.btn:disabled{opacity:.5}
+label{display:grid;gap:6px;font-weight:600;font-size:14px;margin:12px 0}
+input,select,textarea{width:100%;background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;background:var(--graf);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-weight:500;cursor:pointer}
+.opt input{width:auto;accent-color:var(--lime)}
+.opt:has(input:checked){border-color:var(--lime)}
+.yn{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.yn .b{display:flex;gap:6px}
+.yn button{background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:600 14px Inter;cursor:pointer}
+.yn button.on{background:var(--lime);color:var(--graf);border-color:var(--lime)}
+.err{background:#3a1d14;color:#FFB79A;border-radius:12px;padding:12px;font-weight:600;margin:10px 0}
+.ok{background:#22300f;color:var(--lime);border-radius:12px;padding:12px;font-weight:600;margin:10px 0}
+.ex{border-top:1px solid var(--line);padding:14px 0}
+.ex:first-of-type{border-top:0}
+.ex-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.ex-h b{font-size:16px}
+.ex-meta{color:var(--lime);font-weight:700;font-size:14px;white-space:nowrap}
+.ex-body{margin-top:10px;font-size:14px;color:#C4C8CE}
+.ex-body ol{padding-left:18px;margin:6px 0}
+.ex-body .t{color:var(--off);font-weight:700;margin-top:8px}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.sets input{width:64px;padding:8px;text-align:center}
+.done-ex{opacity:.55}
+.seg{display:flex;background:var(--graf3);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;background:transparent;color:var(--off);border:0;border-radius:999px;padding:9px;font:600 14px Inter;cursor:pointer}
+.seg button.on{background:var(--lime);color:var(--graf)}
+.stairs{display:flex;align-items:flex-end;gap:8px;height:150px;margin:14px 0}
+.stairs div{flex:1;border-radius:10px 10px 0 0;background:var(--graf3);display:flex;align-items:flex-end;justify-content:center;font:700 12px Inter;color:var(--gray);padding-bottom:6px}
+.stairs div.on{background:var(--lime);color:var(--graf)}
+.bar{height:10px;background:var(--graf3);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--lime)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(21,23,28,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{background:none;border:0;color:var(--gray);font:600 12px Inter;padding:12px 0;cursor:pointer;display:grid;gap:2px;justify-items:center}
+nav.tabs button span{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--lime)}
+.timer{position:fixed;inset:0;background:rgba(21,23,28,.96);display:grid;place-items:center;z-index:20;text-align:center}
+.timer .n{font-family:"Archivo Black";font-size:96px;color:var(--lime)}
+.esf{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:8px 0}
+.esf button{background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:8px;padding:8px 0;font:700 13px Inter;cursor:pointer}
+.esf button.on{background:var(--lime);color:var(--graf);border-color:var(--lime)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>DEGRAU</div>
+  <span class="pill" id="pill" hidden></span>
+</div>
+<main class="wrap" id="tela"><p class="muted">Carregando…</p></main>
+<nav class="tabs" id="tabs" hidden><div class="in">
+  <button data-t="hoje"><span>▶</span>Hoje</button>
+  <button data-t="escada"><span>▟</span>Escada</button>
+  <button data-t="checkin"><span>✓</span>Check-in</button>
+  <button data-t="conta"><span>☰</span>Conta</button>
+</div></nav>
+<div class="timer" id="timer" hidden><div><div class="muted">Descanso</div><div class="n" id="timer-n">60</div><button class="btn ghost sm" id="timer-x">Pular</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var sb = supabase.createClient("https://qfqfohsjrjvowryovldz.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmcWZvaHNqcmp2b3dyeW92bGR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTA4MTUsImV4cCI6MjExMTQ4NjgxNX0.6Lrqr89Do1pGp4dGHH5N9BHJjcWk-3Ub08cp3dzhSWo");
+var TERMOS_VERSAO = 'v1-2026-12';
+var NOMES_DEGRAU = ['', 'Base', 'Ritmo', 'Força', 'Performance', 'Topo'];
+var $ = function(s){ return document.querySelector(s); };
+var tela = $('#tela');
+var S = { user:null, aluno:null, acesso:null, ex:{}, aba:'hoje' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hojeISO(){ var d = new Date(Date.now() - 3*3600e3); return d.toISOString().slice(0,10); }
+function diasEntre(a, b){ return Math.floor((new Date(b+'T12:00:00') - new Date(a+'T12:00:00')) / 864e5); }
+function segunda(iso){ var d = new Date(iso+'T12:00:00'); var k = (d.getDay()+6)%7; d.setDate(d.getDate()-k); return d.toISOString().slice(0,10); }
+function fmt(iso){ return iso.split('-').reverse().slice(0,2).join('/'); }
+function guardar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function ler(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+
+/* ---------------- ENTRADA ---------------- */
+function telaEntrar(modo){
+  $('#tabs').hidden = true; $('#pill').hidden = true;
+  modo = modo || 'entrar';
+  tela.innerHTML =
+    '<h1>'+(modo==='entrar' ? 'Bem-vindo de <span class="hl">volta</span>' : 'Crie sua <span class="hl">conta</span>')+'</h1>'
+   +'<p class="muted">'+(modo==='entrar' ? 'Entre para ver o treino de hoje.' : 'Leva 1 minuto. Depois você faz o teste de nível.')+'</p>'
+   +'<form id="f" class="card">'
+   +(modo==='criar' ? '<label>Seu nome<input name="nome" required minlength="2" autocomplete="name"></label>' : '')
+   +'<label>E-mail<input name="email" type="email" required autocomplete="email"></label>'
+   +'<label>Senha<input name="senha" type="password" required minlength="8" autocomplete="'+(modo==='entrar'?'current-password':'new-password')+'"></label>'
+   +'<div id="m"></div><button class="btn" type="submit">'+(modo==='entrar'?'Entrar':'Criar conta')+'</button></form>'
+   +'<button class="btn ghost" id="troca">'+(modo==='entrar'?'Ainda não tenho conta':'Já tenho conta')+'</button>'
+   +'<p class="small muted" style="margin-top:14px;text-align:center"><a href="#" id="esqueci" style="color:var(--gray)">Esqueci a senha</a></p>';
+  $('#troca').onclick = function(){ telaEntrar(modo==='entrar'?'criar':'entrar'); };
+  $('#esqueci').onclick = async function(e){ e.preventDefault();
+    var em = prompt('Digite seu e-mail para receber o link de nova senha:'); if (!em) return;
+    await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/app' });
+    alert('Se o e-mail estiver cadastrado, você vai receber o link em instantes.'); };
+  $('#f').onsubmit = async function(e){
+    e.preventDefault(); var d = new FormData(e.target), m = $('#m'); m.innerHTML = '';
+    var r = modo==='entrar'
+      ? await sb.auth.signInWithPassword({ email:d.get('email'), password:d.get('senha') })
+      : await sb.auth.signUp({ email:d.get('email'), password:d.get('senha'), options:{ data:{ nome:d.get('nome') }, emailRedirectTo: location.origin + '/app' } });
+    if (r.error){ m.innerHTML = '<div class="err">'+(modo==='entrar' ? 'E-mail ou senha incorretos.' : esc(r.error.message))+'</div>'; return; }
+    if (modo==='criar' && !r.data.session){ m.innerHTML = '<div class="ok">Conta criada! Abra o e-mail que enviamos para confirmar e depois entre aqui.</div>'; return; }
+    iniciar();
+  };
+}
+
+/* ---------------- TESTE DE NÍVEL + PAR-Q ---------------- */
+var PARQ = [
+  'Algum médico já disse que você tem um problema no coração e que só deve fazer atividade física recomendada por ele?',
+  'Você sente dor no peito quando faz atividade física?',
+  'No último mês, você sentiu dor no peito mesmo sem fazer atividade física?',
+  'Você perde o equilíbrio por tontura ou já desmaiou alguma vez?',
+  'Você tem algum problema nos ossos ou articulações que pode piorar com atividade física?',
+  'Você toma algum remédio para pressão arterial ou para o coração?',
+  'Existe algum outro motivo pelo qual você não deveria fazer atividade física?'
+];
+function opt(name, val, txt, chk){ return '<label class="opt"><input type="radio" name="'+name+'" value="'+val+'"'+(chk?' checked':'')+' required>'+txt+'</label>'; }
+function telaTeste(){
+  $('#tabs').hidden = true;
+  var nome = (S.user.user_metadata && S.user.user_metadata.nome) || '';
+  tela.innerHTML = '<h1>Teste de <span class="hl">nível</span></h1><p class="muted">3 minutos. Com isso montamos o treino do seu degrau.</p>'
+  +'<form id="f">'
+  +'<div class="card"><h3>Sobre você</h3>'
+  +'<label>Nome<input name="nome" required value="'+esc(nome)+'"></label>'
+  +'<label>WhatsApp (com DDD)<input name="whatsapp" inputmode="tel" placeholder="(47) 99999-9999"></label>'
+  +'<label>Data de nascimento<input name="nascimento" type="date" required></label>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Peso (kg)<input name="peso" inputmode="decimal" required></label><label>Altura (cm)<input name="altura" inputmode="numeric" required></label></div></div>'
+  +'<div class="card"><h3>Objetivo</h3><div class="opts">'+opt('objetivo','emagrecer','Emagrecer')+opt('objetivo','fortalecer','Ficar mais forte')+opt('objetivo','os_dois','Os dois')+'</div></div>'
+  +'<div class="card"><h3>Há quanto tempo treina?</h3><div class="opts">'+opt('experiencia','nunca','Nunca treinei ou parei há muito tempo')+opt('experiencia','menos_6m','Menos de 6 meses')+opt('experiencia','6_24m','De 6 meses a 2 anos')+opt('experiencia','mais_2a','Mais de 2 anos')+'</div></div>'
+  +'<div class="card"><h3>Onde você mais vai treinar?</h3><div class="opts">'+opt('local','casa','Em casa, sem equipamento')+opt('local','academia','Na academia')+opt('local','hotel','Viajo muito (hotel)')+'</div><p class="small muted" style="margin-top:8px">Dá para trocar a qualquer dia no app, com o botão "Estou viajando".</p></div>'
+  +'<div class="card"><h3>Sua rotina</h3><label>Dias por semana<select name="dias" required><option value="3">3 dias (recomendado no Degrau 1)</option><option value="2">2 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></label>'
+  +'<label>Tempo por treino<select name="minutos" required><option value="30">30 min</option><option value="20">20 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>'
+  +'<label>Tem dor, lesão, cirurgia ou alguma limitação?<textarea name="limitacoes" rows="2" placeholder="Se não tiver, deixe em branco"></textarea></label></div>'
+  +'<div class="card"><h3>Prontidão para atividade física (PAR-Q)</h3><p class="small muted">Responda com sinceridade. É para a sua segurança.</p>'
+  + PARQ.map(function(q,i){ return '<div class="yn"><span>'+(i+1)+'. '+q+'</span><span class="b"><button type="button" data-q="'+i+'" data-v="nao">Não</button><button type="button" data-q="'+i+'" data-v="sim">Sim</button></span></div>'; }).join('')
+  +'</div>'
+  +'<div class="card"><label class="opt"><input type="checkbox" name="saude" required> Autorizo a DEGRAU a guardar e usar meus dados de saúde (respostas, medidas, treinos) só para montar e acompanhar meu treino, conforme a LGPD.</label>'
+  +'<label class="opt"><input type="checkbox" name="termos" required> Li e aceito os termos de uso e o termo de responsabilidade. Entendo que o programa é geral e não substitui avaliação médica.</label></div>'
+  +'<div id="m"></div><button class="btn" type="submit">Ver meu degrau →</button></form>';
+  var parq = {};
+  tela.querySelectorAll('.yn button').forEach(function(b){ b.onclick = function(){
+    parq[b.dataset.q] = b.dataset.v;
+    b.parentNode.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); }; });
+  $('#f').onsubmit = async function(e){
+    e.preventDefault(); var d = new FormData(e.target), m = $('#m');
+    if (Object.keys(parq).length < PARQ.length){ m.innerHTML = '<div class="err">Responda todas as perguntas do PAR-Q.</div>'; return; }
+    var parqOk = Object.values(parq).every(function(v){ return v === 'nao'; });
+    var reg = { user_id:S.user.id, nome:d.get('nome'), email:S.user.email, whatsapp:(d.get('whatsapp')||'').replace(/\D/g,'') || null,
+      nascimento:d.get('nascimento'), peso_inicial:parseFloat(String(d.get('peso')).replace(',','.'))||null, altura_cm:parseInt(d.get('altura'))||null,
+      objetivo:d.get('objetivo'), experiencia:d.get('experiencia'), local_padrao:d.get('local'), dias_semana:parseInt(d.get('dias')),
+      minutos:parseInt(d.get('minutos')), limitacoes:d.get('limitacoes')||null, parq:parq, parq_ok:parqOk,
+      aceite_termos:TERMOS_VERSAO, aceite_saude:true };
+    var r = await sb.from('alunos').upsert(reg, { onConflict:'user_id' });
+    if (r.error){ m.innerHTML = '<div class="err">Não foi possível salvar: '+esc(r.error.message)+'</div>'; return; }
+    iniciar();
+  };
+}
+
+/* ---------------- HOJE ---------------- */
+async function telaHoje(){
+  var a = S.aluno, hoje = hojeISO();
+  var d = diasEntre(a.inicio_ciclo, hoje), semana = Math.min(4, Math.floor(d/7) + 1), cicloFim = d >= 28;
+  var viajando = ler('viajando-' + hoje) === true;
+  var local = viajando ? 'hotel' : a.local_padrao;
+  var feitas = await sb.from('sessoes').select('data,concluido').eq('user_id', a.user_id).gte('data', a.inicio_ciclo).eq('concluido', true);
+  var nFeitas = (feitas.data || []).filter(function(s){ return s.data !== hoje; }).length;
+  var treino = nFeitas % 2 === 0 ? 'A' : 'B';
+  var sess = (await sb.from('sessoes').select('*').eq('user_id', a.user_id).eq('data', hoje).maybeSingle()).data;
+  if (sess && sess.registro && sess.registro._treino) treino = sess.registro._treino;
+  var mod = (await sb.from('modelos_treino').select('*').eq('degrau', a.degrau).eq('ciclo', a.ciclo).eq('local', local).eq('treino', treino).eq('semana', semana).not('aprovado_em','is',null).order('versao',{ascending:false}).limit(1).maybeSingle()).data;
+
+  var h = '<p class="muted small">Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+' · Ciclo '+a.ciclo+' · Semana '+semana+' de 4</p>'
+    + '<h1>Treino <span class="hl">'+treino+'</span> de hoje</h1>'
+    + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?'🏋 Academia':a.local_padrao==='hotel'?'🧳 Hotel':'🏠 Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">🧳 Estou viajando</button></div>';
+  if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! 🎉 Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
+  if (sess && sess.concluido){
+    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito ✔</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Amanhã é dia de caminhar!</p></div>';
+    ligarSeg(); return;
+  }
+  if (!mod){
+    tela.innerHTML = h + '<div class="card"><h3>Treino em revisão técnica</h3><p class="muted" style="margin-top:6px">A planilha deste degrau ainda está sendo revisada pelo responsável técnico (Eduardo Geremias Lopes, CREF3/SC 009244). Assim que for aprovada, aparece aqui.</p></div>';
+    ligarSeg(); return;
+  }
+  var reg = (sess && Array.isArray(sess.registro && sess.registro.itens) ? sess.registro.itens : []);
+  h += '<div class="card"><p class="small muted">Aquecimento (5 min): marcha 1 min · círculos de braço 1 min · 10 agachamentos lentos · 10 dobradiças · 30 s de polichinelo sem salto.</p></div><div class="card" id="lista">';
+  mod.itens.forEach(function(it, i){
+    var e = S.ex[it.ex] || { nome: it.ex, passos: [] }, r = reg[i] || {};
+    h += '<div class="ex" data-i="'+i+'"><div class="ex-h"><div><b>'+esc(e.nome)+'</b><div class="small muted">descanso '+it.descanso+' s</div></div><div class="ex-meta">'+it.series+' × '+esc(it.reps)+'</div></div>'
+      + '<div class="ex-body" hidden>'+(e.video_url ? '<video src="'+esc(e.video_url)+'" controls playsinline muted style="width:100%;border-radius:12px;margin-bottom:8px"></video>' : '')
+      + '<div class="t">Como fazer</div><ol>'+(e.passos||[]).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ol>'
+      + (e.erro_comum ? '<div class="t">Erro comum</div>'+esc(e.erro_comum) : '')
+      + (e.mais_facil ? '<div class="t">Mais fácil</div>'+esc(e.mais_facil) : '') + (e.mais_dificil ? '<div class="t">Mais difícil</div>'+esc(e.mais_dificil) : '')
+      + (e.dica ? '<div class="t">Dica</div>'+esc(e.dica) : '') + '</div>'
+      + '<div class="sets">' + Array.from({length: it.series}).map(function(_, k){ return '<input inputmode="numeric" placeholder="série '+(k+1)+'" data-s="'+k+'" value="'+esc((r.feito||[])[k]||'')+'">'; }).join('')
+      + (local === 'academia' ? '<input placeholder="carga kg" data-c value="'+esc(r.carga||'')+'" style="width:96px">' : '')
+      + '<button class="btn ghost sm" data-desc="'+it.descanso+'">⏱ '+it.descanso+'s</button></div></div>';
+  });
+  if (mod.finalizador){ var f = mod.finalizador, ef = S.ex[f.ex] || {nome:f.ex};
+    h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div></div></div>'; }
+  h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
+    + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
+    + '<button class="btn" id="concluir">Concluir treino ✔</button><p class="small muted" style="margin-top:10px">Sentiu dor aguda, tontura ou dor no peito? Pare e procure ajuda.</p></div>';
+  tela.innerHTML = h; ligarSeg();
+
+  var esforco = null;
+  tela.querySelectorAll('.ex-h').forEach(function(x){ x.onclick = function(){ var b = x.nextElementSibling; if (b && b.classList.contains('ex-body')) b.hidden = !b.hidden; }; });
+  tela.querySelectorAll('[data-desc]').forEach(function(b){ b.onclick = function(){ descanso(parseInt(b.dataset.desc)); }; });
+  tela.querySelectorAll('.esf button').forEach(function(b){ b.onclick = function(){ esforco = parseInt(b.dataset.e); tela.querySelectorAll('.esf button').forEach(function(x){ x.classList.toggle('on', x===b); }); }; });
+  function coleta(){ return Array.from(tela.querySelectorAll('#lista .ex[data-i]')).map(function(el, i){
+    return { ex: mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
+  async function salvar(concluido){
+    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, itens:coleta() }, esforco:esforco, concluido:concluido }, { onConflict:'user_id,data' });
+  }
+  tela.querySelectorAll('.sets input').forEach(function(x){ x.onchange = function(){ salvar(false); }; });
+  $('#concluir').onclick = async function(){
+    if (esforco === null){ alert('Marque o esforço de 0 a 10.'); return; }
+    var r = await salvar(true); if (r.error){ alert('Não salvou: ' + r.error.message); return; }
+    telaHoje();
+  };
+}
+function ligarSeg(){ tela.querySelectorAll('.seg button').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; }); }
+function descanso(s){
+  var t = $('#timer'), n = $('#timer-n'); t.hidden = false; n.textContent = s;
+  var iv = setInterval(function(){ s--; n.textContent = s; if (s <= 0){ clearInterval(iv); t.hidden = true; if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000);
+  $('#timer-x').onclick = function(){ clearInterval(iv); t.hidden = true; };
+}
+
+/* ---------------- ESCADA ---------------- */
+async function telaEscada(){
+  var a = S.aluno, hoje = hojeISO();
+  var ses = (await sb.from('sessoes').select('data').eq('user_id', a.user_id).eq('concluido', true).gte('data', a.inicio_ciclo)).data || [];
+  var chk = (await sb.from('checkins').select('*').eq('user_id', a.user_id).order('semana_inicio', {ascending:false}).limit(8)).data || [];
+  var meta = a.dias_semana * 4, pct = Math.min(100, Math.round(ses.length / meta * 100));
+  var semanas = {}; ses.forEach(function(s){ semanas[segunda(s.data)] = 1; });
+  var seq = 0, w = segunda(hoje); for (;;) { if (semanas[w]) { seq++; var d = new Date(w+'T12:00:00'); d.setDate(d.getDate()-7); w = d.toISOString().slice(0,10); } else break; }
+  tela.innerHTML = '<h1>Minha <span class="hl">escada</span></h1><p class="muted">Você está no Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+'.</p>'
+   + '<div class="stairs">' + [1,2,3,4,5].map(function(k){ return '<div class="'+(k<=a.degrau?'on':'')+'" style="height:'+(20+k*16)+'%">'+k+'</div>'; }).join('') + '</div>'
+   + '<div class="card"><h3>Ciclo '+a.ciclo+'</h3><div class="row"><span>Treinos feitos</span><b>'+ses.length+' de '+meta+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div>'
+   + '<div class="row"><span>Semanas seguidas treinando</span><b>'+seq+' 🔥</b></div><p class="small muted" style="margin-top:8px">Para subir de degrau: completar os ciclos com pelo menos 80% dos treinos e passar no teste de força e constância.</p></div>'
+   + '<div class="card"><h3>Suas medidas</h3>' + (chk.length ? chk.map(function(c){ return '<div class="row"><span>Semana de '+fmt(c.semana_inicio)+'</span><span>'+(c.peso?c.peso+' kg':'–')+' · '+(c.cintura_cm?c.cintura_cm+' cm':'–')+'</span></div>'; }).join('') : '<p class="muted small">Faça seu primeiro check-in para ver a evolução aqui.</p>')
+   + '<div class="row"><span>Início</span><span>'+(a.peso_inicial?a.peso_inicial+' kg':'–')+'</span></div></div>';
+}
+
+/* ---------------- CHECK-IN ---------------- */
+async function telaCheckin(){
+  var a = S.aluno, sem = segunda(hojeISO());
+  var c = (await sb.from('checkins').select('*').eq('user_id', a.user_id).eq('semana_inicio', sem).maybeSingle()).data || {};
+  tela.innerHTML = '<h1>Check-in da <span class="hl">semana</span></h1><p class="muted">1 minuto. Semana de '+fmt(sem)+'.</p>'
+   + '<form id="f" class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Peso (kg)<input name="peso" inputmode="decimal" value="'+esc(c.peso||'')+'"></label><label>Cintura (cm)<input name="cintura" inputmode="decimal" value="'+esc(c.cintura_cm||'')+'"></label></div>'
+   + '<p class="small muted">Peso de manhã, em jejum. Cintura na altura do umbigo, sem apertar a fita.</p>'
+   + '<label>Esforço médio da semana (0 a 10)<input name="esf" type="number" min="0" max="10" value="'+esc(c.esforco_medio ?? '')+'"></label>'
+   + '<div class="yn"><span>Sentiu alguma dor durante ou depois dos treinos?</span><span class="b"><button type="button" data-d="0" class="'+(c.dor?'':'on')+'">Não</button><button type="button" data-d="1" class="'+(c.dor?'on':'')+'">Sim</button></span></div>'
+   + '<label id="ld" '+(c.dor?'':'hidden')+'>Onde?<input name="dor_local" value="'+esc(c.dor_local||'')+'"></label>'
+   + '<label>Algo mais? (opcional)<textarea name="obs" rows="2">'+esc(c.observacao||'')+'</textarea></label><div id="m"></div><button class="btn">Enviar check-in</button></form>';
+  var dor = !!c.dor;
+  tela.querySelectorAll('[data-d]').forEach(function(b){ b.onclick = function(){ dor = b.dataset.d === '1'; tela.querySelectorAll('[data-d]').forEach(function(x){ x.classList.toggle('on', x===b); }); $('#ld').hidden = !dor; }; });
+  $('#f').onsubmit = async function(e){
+    e.preventDefault(); var d = new FormData(e.target);
+    var num = function(v){ v = parseFloat(String(v||'').replace(',','.')); return isNaN(v) ? null : v; };
+    var r = await sb.from('checkins').upsert({ user_id:a.user_id, semana_inicio:sem, peso:num(d.get('peso')), cintura_cm:num(d.get('cintura')),
+      esforco_medio: d.get('esf') === '' ? null : parseInt(d.get('esf')), dor:dor, dor_local:dor ? d.get('dor_local') : null, observacao:d.get('obs')||null }, { onConflict:'user_id,semana_inicio' });
+    $('#m').innerHTML = r.error ? '<div class="err">'+esc(r.error.message)+'</div>' : '<div class="ok">Check-in enviado! '+(dor ? 'O responsável técnico vai olhar a sua dor.' : 'Bora para a próxima semana 💪')+'</div>';
+  };
+}
+
+/* ---------------- CONTA ---------------- */
+function telaConta(){
+  var a = S.aluno;
+  var plano = a.plano === 'presencial' ? 'Presencial (com o seu treinador)' : S.acesso.assinatura ? 'Assinatura ativa' : S.acesso.cortesia ? 'Cortesia' : S.acesso.equipe ? 'Equipe DEGRAU' : 'Sem assinatura';
+  tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
+   + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
+   + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
+   + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o link que veio no e-mail de pagamento ou peça por lá: cancelamos na hora.</p></div>'
+   + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
+  $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+}
+
+/* ---------------- SEM ACESSO / AGUARDANDO MÉDICO ---------------- */
+function telaSemAcesso(){
+  $('#tabs').hidden = true;
+  tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Para liberar os treinos, escolha seu plano.</p>'
+   + '<div class="card"><h3>Fundador · R$ 39,90/mês</h3><p class="small muted" style="margin-top:6px">50 vagas, preço mantido enquanto a assinatura estiver ativa. Sem fidelidade, 7 dias de arrependimento.</p><br>'
+   + '<a class="btn" href="https://www.instagram.com/degrau.fit" id="assinar">Quero assinar</a></div>'
+   + '<p class="small muted">Já assinou com este mesmo e-mail? A liberação é automática em alguns minutos. <a href="#" id="rec" style="color:var(--lime)">Verificar de novo</a></p><br><button class="btn ghost" id="sair">Sair</button>';
+  $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
+  $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+}
+function telaMedico(){
+  $('#tabs').hidden = true;
+  tela.innerHTML = '<h1>Antes de começar, <span class="hl">um cuidado</span></h1><div class="card"><p>Você respondeu "sim" em alguma pergunta de prontidão (PAR-Q). Para a sua segurança, precisamos de uma <b>liberação médica</b> antes do primeiro treino.</p><br><p class="muted small">Leve este programa ao seu médico. Com a liberação, fale com a gente pelo Instagram @degrau.fit e o responsável técnico libera o seu acesso.</p></div><button class="btn ghost" id="sair">Sair</button>';
+  $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+}
+
+/* ---------------- NAVEGAÇÃO ---------------- */
+function abrir(t){
+  S.aba = t; $('#tabs').hidden = false;
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.t === t); });
+  window.scrollTo(0,0);
+  ({ hoje:telaHoje, escada:telaEscada, checkin:telaCheckin, conta:telaConta })[t]();
+}
+document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick = function(){ abrir(b.dataset.t); }; });
+
+async function iniciar(){
+  var s = (await sb.auth.getSession()).data.session;
+  if (!s) return telaEntrar('entrar');
+  S.user = s.user;
+  S.aluno = (await sb.from('alunos').select('*').eq('user_id', s.user.id).maybeSingle()).data;
+  if (!S.aluno) return telaTeste();
+  var ac = await sb.rpc('fn_aluno_acesso'); S.acesso = ac.data || {};
+  $('#pill').hidden = false; $('#pill').textContent = 'Degrau ' + S.aluno.degrau;
+  if (S.aluno.situacao === 'aguardando_liberacao_medica') return telaMedico();
+  if (!S.acesso.liberado && S.aluno.plano !== 'presencial') return telaSemAcesso();
+  if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; }); }
+  abrir(S.aba || 'hoje');
+}
+sb.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_OUT') { S = { ex:{}, aba:'hoje' }; } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
+iniciar();
+})();
+</script>
+</body>
+</html>
