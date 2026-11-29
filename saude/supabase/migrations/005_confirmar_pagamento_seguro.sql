@@ -1,0 +1,2 @@
+-- Aplicada em 29/11/2026: fn_confirmar_pagamento passa a devolver boolean; pagamento que chega depois de a reserva
+-- vencer só confirma se o horário ainda estiver livre; senão o webhook estorna.

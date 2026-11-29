@@ -59,6 +59,9 @@ Deno.serve(async (req) => {
   let body: Record<string, any>;
   try { body = await req.json(); } catch { return new Response("json inválido", { status: 400 }); }
 
+  // Cobranças da DEGRAU Cuida (telemedicina) são tratadas pelo webhook do projeto degrau-saude
+  if (String(body.payment?.externalReference || "").startsWith("cuida:")) return ok("cobrança da DEGRAU Cuida");
+
   const evento = String(body.event || "DESCONHECIDO");
   const alvo = body.payment?.id || body.subscription?.id || "";
   const idEvento = String(body.id || `${evento}:${alvo}:${body.dateCreated || ""}`);

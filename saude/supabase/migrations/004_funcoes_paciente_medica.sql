@@ -1,0 +1,2 @@
+-- Aplicada em 29/11/2026: fn_minhas_consultas, fn_salvar_anamnese, fn_agenda_medica, fn_medica_atualiza_consulta.
+-- (texto completo igual ao aplicado no projeto osysojtcgtlqqsctrbqh; ver histórico de migrações do Supabase)

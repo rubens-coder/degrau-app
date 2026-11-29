@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEGRAU Cuida · painel da médica</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#15171C"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cuida/estilo.css">
+<style>main{max-width:860px;margin:0 auto;padding:28px 20px 64px}h2{font-size:clamp(24px,5vw,34px)}
+.item{margin-bottom:10px}.reg{border-left:3px solid var(--pes);padding:6px 12px;margin:8px 0;font-size:15px}.reg small{color:var(--gray)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}dt{color:var(--gray)}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/cuida"><svg viewBox="0 0 60 32" aria-hidden="true"><rect x="0" y="26" width="11" height="6" rx="2.5" fill="none" stroke="#FFB59E" stroke-width="2" stroke-dasharray="3 2"/><rect x="16" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="32" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="48" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg> DEGRAU <small>Cuida · médica</small></a><button id="sair" class="btn ghost sm hide">Sair</button></div></nav>
+<main>
+  <div id="msg" class="msg" role="alert"></div>
+  <form id="f-entrar" class="hide card">
+    <h2>Entrar</h2>
+    <label>E-mail<input type="email" name="email" required></label>
+    <label>Senha<input type="password" name="senha" required></label>
+    <button class="btn" style="width:100%">Entrar</button>
+  </form>
+
+  <div id="painel" class="hide">
+    <div class="row" style="margin-bottom:14px"><h2>Agenda</h2><input type="date" id="dia" style="max-width:190px"></div>
+    <div id="agenda"></div>
+
+    <details class="card" style="margin-top:24px"><summary style="cursor:pointer;font-weight:700">Abrir horários</summary>
+      <form id="f-gerar" style="margin-top:14px">
+        <div class="grid">
+          <label>De<input type="date" name="de" required></label><label>Até<input type="date" name="ate" required></label>
+          <label>Início<input type="time" name="ini" value="08:00" required></label><label>Fim<input type="time" name="fim" value="12:00" required></label>
+        </div>
+        <p class="muted" style="margin-bottom:8px">Dias da semana</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px" id="semana"></div>
+        <button class="btn">Abrir horários</button>
+      </form>
+    </details>
+  </div>
+
+  <div id="ficha" class="hide">
+    <div class="row" style="margin-bottom:12px"><h2 id="f-nome"></h2><button class="btn ghost sm" id="fechar">Voltar à agenda</button></div>
+    <div class="card" style="margin-bottom:14px"><dl id="f-dados"></dl></div>
+    <div class="card" style="margin-bottom:14px"><p class="kicker">Questionário do paciente</p><dl id="f-anam"><dd class="muted">Não respondido.</dd></dl></div>
+    <div class="card" style="margin-bottom:14px">
+      <p class="kicker">Sala de vídeo</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sala" placeholder="Link da sala de vídeo" style="flex:1;min-width:220px"><button class="btn sm" id="b-sala">Salvar link</button></div>
+      <p class="muted" style="margin-top:8px">A sala integrada à plataforma entra na próxima etapa. Até lá, use um link de sala segura.</p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <p class="kicker">Prontuário</p>
+      <div id="pront"></div>
+      <form id="f-pront" style="margin-top:12px">
+        <label>Tipo<select name="tipo"><option value="evolucao">Evolução</option><option value="hipotese">Hipótese diagnóstica</option><option value="conduta">Conduta</option><option value="correcao">Correção de registro anterior</option></select></label>
+        <label>Registro<textarea name="texto" rows="4" required></textarea></label>
+        <button class="btn sm">Registrar</button>
+        <p class="muted" style="margin-top:8px">Registros não podem ser alterados nem apagados. Para corrigir, faça um registro de correção.</p>
+      </form>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="b-realizada">Marcar como realizada</button>
+      <button class="btn ghost" id="b-falta">Paciente faltou</button>
+      <button class="btn ghost" id="b-cancelar">Cancelar (médica)</button>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var sb = supabase.createClient("https://osysojtcgtlqqsctrbqh.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zeXNvanRjZ3RscXFzY3RyYnFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzQyMDQsImV4cCI6MjExMTU1MDIwNH0.pTa7YGHPo5v04P8apdrGjzBX1GBMnP3dX1wrx1SvdqY");
+var $ = function (id) { return document.getElementById(id); };
+function msg(t, ok) { var m = $("msg"); m.className = t ? "msg " + (ok ? "ok" : "err") : "msg"; m.textContent = t || ""; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function hora(d) { return new Date(d).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }); }
+function hojeSP() { return new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); }
+var medico = null, atual = null;
+var ROT = { queixa: "Queixa", tempo: "Há quanto tempo", remedios: "Remédios", alergias: "Alergias", doencas: "Doenças", sinais: "Pressão/glicemia", medidas: "Peso/altura" };
+var TIPOS = { evolucao: "Evolução", hipotese: "Hipótese", conduta: "Conduta", correcao: "Correção" };
+
+async function iniciar() {
+  msg(""); var s = (await sb.auth.getSession()).data.session;
+  $("sair").classList.toggle("hide", !s);
+  ["f-entrar","painel","ficha"].forEach(function (i) { $(i).classList.add("hide"); });
+  if (!s) return $("f-entrar").classList.remove("hide");
+  medico = (await sb.from("medicos").select("*").eq("user_id", s.user.id).maybeSingle()).data;
+  if (!medico) return msg("Esta conta ainda não está ligada a um cadastro de médico. Peça ao gestor para vincular.");
+  $("painel").classList.remove("hide"); $("dia").value = $("dia").value || hojeSP(); carregarDia();
+}
+async function carregarDia() {
+  var r = await sb.rpc("fn_agenda_medica", { p_dia: $("dia").value }); var box = $("agenda"); box.innerHTML = "";
+  if (r.error) return msg(r.error.message);
+  if (!r.data.length) { box.innerHTML = "<p class='muted'>Sem horários abertos neste dia.</p>"; return; }
+  r.data.forEach(function (x) {
+    var d = document.createElement("div"); d.className = "card item";
+    var estado = x.consulta_id ? (x.consulta_status === "confirmada" ? "Confirmada" : x.consulta_status === "aguardando_pagamento" ? "Aguardando pagamento" : x.consulta_status) : (x.slot_status === "livre" ? "Livre" : x.slot_status);
+    d.innerHTML = "<div class='row'><b>" + hora(x.inicio) + (x.paciente ? " · " + esc(x.paciente) + " (" + x.idade + " anos)" : "") + "</b><span class='tag'>" + esc(estado) + "</span></div>" +
+      (x.motivo ? "<p class='muted'>" + esc(x.tipo === "retorno" ? "Retorno · " : "") + esc(x.motivo) + (x.tem_anamnese ? " · questionário respondido" : "") + "</p>" : "");
+    if (x.consulta_id) { var b = document.createElement("button"); b.className = "btn sm"; b.style.marginTop = "10px"; b.textContent = "Abrir ficha"; b.onclick = function () { abrirFicha(x); }; d.appendChild(b); }
+    box.appendChild(d);
+  });
+}
+async function abrirFicha(x) {
+  atual = x; msg(""); $("painel").classList.add("hide"); $("ficha").classList.remove("hide"); window.scrollTo(0,0);
+  $("f-nome").textContent = x.paciente; $("sala").value = x.sala_url || "";
+  var p = (await sb.from("pacientes").select("nome,data_nascimento,sexo,telefone,email").eq("id", x.paciente_id).maybeSingle()).data || {};
+  $("f-dados").innerHTML = "<dt>Nascimento</dt><dd>" + esc(p.data_nascimento) + " (" + x.idade + " anos)</dd><dt>Sexo</dt><dd>" + esc(p.sexo || "não informado") +
+    "</dd><dt>Contato</dt><dd>" + esc(p.telefone) + " · " + esc(p.email) + "</dd><dt>Motivo</dt><dd>" + esc(x.motivo) + "</dd>";
+  var a = (await sb.from("anamneses").select("respostas").eq("consulta_id", x.consulta_id).maybeSingle()).data;
+  $("f-anam").innerHTML = a ? Object.keys(ROT).map(function (k) { return "<dt>" + ROT[k] + "</dt><dd>" + esc(a.respostas[k] || "—") + "</dd>"; }).join("") : "<dd class='muted'>Não respondido.</dd>";
+  carregarProntuario();
+}
+async function carregarProntuario() {
+  var r = await sb.rpc("fn_abrir_prontuario", { p_paciente: atual.paciente_id }); var box = $("pront");
+  if (r.error) { box.innerHTML = "<p class='muted'>" + esc(r.error.message) + "</p>"; return; }
+  box.innerHTML = r.data.length ? r.data.map(function (g) { return "<div class='reg'><small>" + new Date(g.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " · " + TIPOS[g.tipo] + "</small><br>" + esc(g.texto).replace(/\n/g, "<br>") + "</div>"; }).join("") : "<p class='muted'>Primeiro atendimento: sem registros anteriores.</p>";
+}
+async function mudar(status) {
+  var r = await sb.rpc("fn_medica_atualiza_consulta", { p_consulta: atual.consulta_id, p_status: status, p_sala_url: $("sala").value.trim() || null });
+  if (r.error) return msg(r.error.message); msg("Atualizado.", true); atual.consulta_status = status;
+}
+$("f-entrar").onsubmit = async function (e) { e.preventDefault();
+  var r = await sb.auth.signInWithPassword({ email: this.email.value.trim(), password: this.senha.value });
+  if (r.error) return msg("E-mail ou senha incorretos."); iniciar(); };
+$("f-pront").onsubmit = async function (e) { e.preventDefault();
+  var r = await sb.from("prontuario_registros").insert({ consulta_id: atual.consulta_id, paciente_id: atual.paciente_id, medico_id: medico.id, tipo: this.tipo.value, texto: this.texto.value.trim() });
+  if (r.error) return msg(r.error.message); this.texto.value = ""; msg("Registrado no prontuário.", true); carregarProntuario(); };
+$("f-gerar").onsubmit = async function (e) { e.preventDefault();
+  var dias = [].slice.call(document.querySelectorAll("#semana input:checked")).map(function (i) { return +i.value; });
+  if (!dias.length) return msg("Escolha ao menos um dia da semana.");
+  var r = await sb.rpc("fn_gerar_agenda", { p_medico: medico.id, p_de: this.de.value, p_ate: this.ate.value, p_hora_ini: this.ini.value, p_hora_fim: this.fim.value, p_dias: dias });
+  if (r.error) return msg(r.error.message); msg(r.data + " horários abertos.", true); carregarDia(); };
+["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(function (n, i) { $("semana").insertAdjacentHTML("beforeend", "<label class='chk' style='margin:0'><input type='checkbox' value='" + (i + 1) + "'" + (i < 5 ? " checked" : "") + "> " + n + "</label>"); });
+$("dia").onchange = carregarDia;
+$("b-sala").onclick = function () { if (atual.consulta_status === "aguardando_pagamento") return msg("A consulta ainda aguarda o pagamento do paciente."); mudar(atual.consulta_status); };
+$("b-realizada").onclick = function () { if (confirm("Marcar a consulta como realizada? Isso libera o retorno grátis em 30 dias.")) mudar("realizada"); };
+$("b-falta").onclick = function () { if (confirm("Registrar falta do paciente?")) mudar("falta"); };
+$("b-cancelar").onclick = function () { if (confirm("Cancelar a consulta? O paciente poderá remarcar ou pedir reembolso integral.")) mudar("cancelada_medico"); };
+$("fechar").onclick = function () { $("ficha").classList.add("hide"); $("painel").classList.remove("hide"); carregarDia(); };
+$("sair").onclick = async function () { await sb.auth.signOut(); iniciar(); };
+iniciar();
+</script>
+</body></html>

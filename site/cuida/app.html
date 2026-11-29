@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEGRAU Cuida · minhas consultas</title>
+<meta name="theme-color" content="#15171C"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cuida/estilo.css">
+<style>main{max-width:620px;margin:0 auto;padding:28px 20px 64px}h2{font-size:clamp(26px,6vw,36px)}.consulta{margin-bottom:12px}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/cuida"><svg viewBox="0 0 60 32" aria-hidden="true"><rect x="0" y="26" width="11" height="6" rx="2.5" fill="none" stroke="#FFB59E" stroke-width="2" stroke-dasharray="3 2"/><rect x="16" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="32" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="48" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg> DEGRAU <small>Cuida</small></a><button id="sair" class="btn ghost sm hide">Sair</button></div></nav>
+<main>
+  <div id="msg" class="msg" role="alert"></div>
+
+  <!-- Entrar -->
+  <div id="t-entrar" class="hide">
+    <h2>Entrar</h2><p class="muted" style="margin-bottom:18px">Use o mesmo e-mail para acompanhar suas consultas.</p>
+    <form id="f-entrar">
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Senha<input type="password" name="senha" autocomplete="current-password" minlength="8" required></label>
+      <button class="btn" style="width:100%">Entrar</button>
+    </form>
+    <p class="muted" style="margin-top:14px">Primeira vez? <a href="#" id="ir-criar">Criar conta</a></p>
+  </div>
+
+  <div id="t-criar" class="hide">
+    <h2>Criar conta</h2>
+    <form id="f-criar">
+      <label>Nome completo<input name="nome" autocomplete="name" required minlength="3"></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Senha (mínimo 8 caracteres)<input type="password" name="senha" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn" style="width:100%">Criar conta</button>
+    </form>
+    <p class="muted" style="margin-top:14px">Já tem conta? <a href="#" id="ir-entrar">Entrar</a></p>
+  </div>
+
+  <!-- Dados do paciente -->
+  <div id="t-dados" class="hide">
+    <h2>Seus dados</h2><p class="muted" style="margin-bottom:18px">A consulta médica exige identificação. Seus dados ficam protegidos e só a médica vê suas informações de saúde.</p>
+    <form id="f-dados">
+      <label>Nome completo<input name="nome" required minlength="3"></label>
+      <label>CPF<input name="cpf" inputmode="numeric" required placeholder="000.000.000-00"></label>
+      <label>Data de nascimento<input type="date" name="nasc" required></label>
+      <label>Sexo<select name="sexo"><option value="">Prefiro não dizer</option><option>Feminino</option><option>Masculino</option></select></label>
+      <label>Celular com DDD<input name="tel" inputmode="tel" required placeholder="(47) 99999-9999"></label>
+      <label class="chk"><input type="checkbox" name="degrau"> Sou aluno(a) da DEGRAU FIT</label>
+      <button class="btn" style="width:100%">Salvar e continuar</button>
+    </form>
+  </div>
+
+  <!-- Início -->
+  <div id="t-inicio" class="hide">
+    <div class="row" style="margin-bottom:18px"><h2>Minhas consultas</h2><button id="novo" class="btn sm">Agendar</button></div>
+    <div id="lista"></div>
+  </div>
+
+  <!-- Agendar -->
+  <div id="t-agendar" class="hide">
+    <div class="row" style="margin-bottom:6px"><h2>Agendar</h2><button class="btn ghost sm" data-voltar>Voltar</button></div>
+    <p class="muted" id="medico" style="margin-bottom:16px"></p>
+    <div class="dias" id="dias"></div>
+    <div class="slots" id="slots"></div>
+    <form id="f-agendar" class="hide" style="margin-top:22px">
+      <label>Motivo da consulta<textarea name="motivo" rows="3" maxlength="500" required placeholder="Ex.: liberação para começar a treinar; pressão alta; cansaço"></textarea></label>
+      <p class="kicker" style="margin-bottom:8px">Termo de consentimento · telemedicina</p>
+      <div class="termo" id="termo"></div>
+      <label class="chk"><input type="checkbox" name="aceite" required> Li e concordo com o termo de consentimento para atendimento por telemedicina.</label>
+      <button class="btn" style="width:100%" id="b-agendar">Reservar e pagar</button>
+      <p class="muted" style="margin-top:10px">O horário fica reservado por 15 minutos enquanto você paga.</p>
+    </form>
+  </div>
+
+  <!-- Anamnese -->
+  <div id="t-anamnese" class="hide">
+    <h2>Antes da consulta</h2><p class="muted" style="margin-bottom:18px">Responda com calma. Só a médica vê estas respostas.</p>
+    <form id="f-anamnese">
+      <label>O que você está sentindo ou quer tratar?<textarea name="queixa" rows="3" required></textarea></label>
+      <label>Há quanto tempo?<input name="tempo"></label>
+      <label>Remédios que usa hoje<textarea name="remedios" rows="2"></textarea></label>
+      <label>Alergias<input name="alergias"></label>
+      <label>Doenças que você tem ou já teve<textarea name="doencas" rows="2"></textarea></label>
+      <label>Pressão e glicemia, se souber<input name="sinais" placeholder="Ex.: 12x8, glicemia 98"></label>
+      <label>Peso e altura<input name="medidas" placeholder="Ex.: 78 kg, 1,72 m"></label>
+      <button class="btn" style="width:100%">Enviar</button>
+    </form>
+  </div>
+</main>
+<footer><div class="wrap">DEGRAU Cuida · Dra. Marilena Celino Cavalcante · Médica · CRM-SC 8733 · Em emergência, ligue 192.<br>Ambiente de testes: pagamentos ainda não são cobrados de verdade.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var SB_URL = "https://osysojtcgtlqqsctrbqh.supabase.co";
+var sb = supabase.createClient(SB_URL, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zeXNvanRjZ3RscXFzY3RyYnFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzQyMDQsImV4cCI6MjExMTU1MDIwNH0.pTa7YGHPo5v04P8apdrGjzBX1GBMnP3dX1wrx1SvdqY");
+var TERMO_VERSAO = "tcle-telemedicina-v1";
+var TERMO = "<p>Ao aceitar, declaro que:</p><ol style='margin:8px 0 0 18px'>" +
+ "<li>Fui informado(a) de que a consulta será feita por telemedicina, por vídeo, conforme a Lei 14.510/2022 e a Resolução CFM 2.314/2022.</li>" +
+ "<li>Sei que a teleconsulta tem limitações, porque não há exame físico completo, e que a médica pode indicar atendimento presencial quando julgar necessário.</li>" +
+ "<li>Em caso de urgência ou emergência, devo ligar 192 (SAMU) ou procurar um pronto-socorro; a teleconsulta não substitui esse atendimento.</li>" +
+ "<li>Minhas informações de saúde serão registradas em prontuário eletrônico, guardado com sigilo e segurança por no mínimo 20 anos, e acessado só pela médica, conforme a LGPD.</li>" +
+ "<li>Devo estar em local reservado e com conexão adequada. A consulta não será gravada sem o meu consentimento.</li>" +
+ "<li>Receitas e atestados, quando emitidos, terão assinatura digital válida.</li>" +
+ "<li>Conheço as regras de cancelamento: até 24h antes, reembolso integral; com menos de 24h, uma remarcação; falta sem aviso não é reembolsada.</li></ol>" +
+ "<p style='margin-top:10px'>[Minuta v1 para revisão jurídica]</p>";
+var $ = function (id) { return document.getElementById(id); };
+var TELAS = ["t-entrar","t-criar","t-dados","t-inicio","t-agendar","t-anamnese"];
+function tela(id) { TELAS.forEach(function (t) { $(t).classList.toggle("hide", t !== id); }); window.scrollTo(0,0); }
+function msg(t, ok) { var m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; if (!t) m.className = "msg"; }
+function brl(v) { return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+function hora(d) { return new Date(d).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }); }
+function dataLonga(d) { return new Date(d).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", timeZone: "America/Sao_Paulo" }); }
+function cpfOk(c) { c = c.replace(/\D/g, ""); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (var t = 9; t < 11; t++) { var s = 0; for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i); if (((s * 10) % 11) % 10 !== +c[t]) return false; } return true; }
+var medico = null, slotSel = null, consultaAtual = null;
+var NOMES = { aguardando_pagamento: "Aguardando pagamento", confirmada: "Confirmada", em_andamento: "Em andamento", realizada: "Realizada",
+  cancelada_paciente: "Cancelada", cancelada_medico: "Cancelada pela médica", falta: "Falta", expirada: "Reserva expirada" };
+
+async function iniciar() {
+  msg("");
+  var s = (await sb.auth.getSession()).data.session;
+  $("sair").classList.toggle("hide", !s);
+  if (!s) return tela("t-entrar");
+  var p = (await sb.from("pacientes").select("id,nome").eq("user_id", s.user.id).maybeSingle()).data;
+  if (!p) { var f = $("f-dados"); f.nome.value = s.user.user_metadata.nome || ""; return tela("t-dados"); }
+  await listar(); tela("t-inicio");
+  var q = new URLSearchParams(location.search);
+  if (q.get("pago")) msg("Pagamento recebido? A confirmação chega em instantes. Atualize a página se ainda aparecer como pendente.", true);
+}
+
+async function listar() {
+  var r = await sb.rpc("fn_minhas_consultas"); var l = $("lista"); l.innerHTML = "";
+  if (r.error) return msg(r.error.message);
+  if (!r.data.length) { l.innerHTML = "<div class='card'><p>Você ainda não tem consultas.</p><p class='muted'>Toque em Agendar para escolher um horário.</p></div>"; return; }
+  r.data.forEach(function (c) {
+    var d = document.createElement("div"); d.className = "card consulta";
+    d.innerHTML = "<div class='row'><b>" + dataLonga(c.inicio) + " · " + hora(c.inicio) + "</b><span class='tag'>" + (NOMES[c.status] || c.status) + "</span></div>" +
+      "<p class='muted'>" + c.medico + " · CRM " + c.crm + " · " + (c.tipo === "retorno" ? "Retorno (sem custo)" : brl(c.valor)) + "</p>";
+    var acoes = document.createElement("div"); acoes.style = "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";
+    if (c.status === "aguardando_pagamento" && c.invoice_url) acoes.appendChild(botao("Pagar", function () { location.href = c.invoice_url; }));
+    if (c.status === "confirmada" && c.sala_url) acoes.appendChild(botao("Entrar na consulta", function () { window.open(c.sala_url, "_blank", "noopener"); }));
+    if (c.status === "confirmada" || c.status === "aguardando_pagamento") acoes.appendChild(botao("Responder questionário", function () { consultaAtual = c.id; tela("t-anamnese"); }, true));
+    if (c.pode_cancelar) acoes.appendChild(botao("Cancelar", function () { cancelar(c); }, true));
+    d.appendChild(acoes); l.appendChild(d);
+  });
+}
+function botao(t, fn, ghost) { var b = document.createElement("button"); b.className = "btn sm" + (ghost ? " ghost" : ""); b.textContent = t; b.onclick = fn; return b; }
+
+async function cancelar(c) {
+  var faltam = (new Date(c.inicio) - new Date()) / 36e5;
+  var aviso = c.status === "aguardando_pagamento" ? "Cancelar esta reserva?" :
+    faltam >= 24 ? "Cancelar a consulta? Como faltam mais de 24h, o reembolso é integral." :
+    "Faltam menos de 24h. Você pode remarcar uma vez sem custo, mas o cancelamento agora não tem reembolso. Cancelar mesmo assim?";
+  if (!confirm(aviso)) return;
+  var r = await sb.functions.invoke("cuida-pagamento", { body: { acao: "cancelar", consulta_id: c.id } });
+  if (r.error || (r.data && r.data.erro)) return msg((r.data && r.data.erro) || "Não foi possível cancelar agora.");
+  var regra = r.data.regra;
+  if (regra === "pode_remarcar") { msg("Com menos de 24h, a consulta pode ser remarcada uma vez. Escolha um novo horário com a equipe pelo WhatsApp (remarcação no app em breve).", true); return; }
+  msg(regra === "reembolso_integral" ? "Consulta cancelada. O reembolso integral foi solicitado." : "Consulta cancelada.", true);
+  listar();
+}
+
+async function abrirAgenda() {
+  msg(""); slotSel = null; $("f-agendar").classList.add("hide");
+  if (!medico) medico = (await sb.from("medicos").select("*").eq("ativo", true).limit(1).maybeSingle()).data;
+  if (!medico) return msg("Agenda indisponível no momento.");
+  $("medico").textContent = medico.nome + " · Médica · CRM-" + medico.uf + " " + medico.crm + " · " + medico.duracao_min + " min";
+  $("termo").innerHTML = TERMO;
+  var hoje = new Date(); var ate = new Date(Date.now() + 14 * 864e5);
+  var r = await sb.rpc("fn_slots_livres", { p_medico: medico.id, p_de: hoje.toISOString().slice(0,10), p_ate: ate.toISOString().slice(0,10) });
+  if (r.error) return msg(r.error.message);
+  var porDia = {};
+  r.data.forEach(function (s) { var k = new Date(s.inicio).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }); (porDia[k] = porDia[k] || []).push(s); });
+  var dias = $("dias"); dias.innerHTML = ""; $("slots").innerHTML = "";
+  var chaves = Object.keys(porDia);
+  if (!chaves.length) { $("slots").innerHTML = "<p class='muted'>Sem horários livres nos próximos 14 dias.</p>"; }
+  chaves.forEach(function (k, i) {
+    var s0 = new Date(porDia[k][0].inicio);
+    var b = document.createElement("button"); b.className = "dia";
+    b.innerHTML = s0.toLocaleDateString("pt-BR", { weekday: "short", timeZone: "America/Sao_Paulo" }) + "<b>" + s0.toLocaleDateString("pt-BR", { day: "2-digit", timeZone: "America/Sao_Paulo" }) + "</b>";
+    b.onclick = function () { [].forEach.call(dias.children, function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); mostrarSlots(porDia[k]); };
+    dias.appendChild(b); if (i === 0) b.click();
+  });
+  tela("t-agendar");
+}
+function mostrarSlots(lista) {
+  var box = $("slots"); box.innerHTML = "";
+  lista.forEach(function (s) {
+    var b = document.createElement("button"); b.className = "slot"; b.textContent = hora(s.inicio);
+    b.onclick = function () { [].forEach.call(box.children, function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); slotSel = s; $("f-agendar").classList.remove("hide"); };
+    box.appendChild(b);
+  });
+}
+
+$("f-entrar").onsubmit = async function (e) { e.preventDefault(); msg("");
+  var r = await sb.auth.signInWithPassword({ email: this.email.value.trim(), password: this.senha.value });
+  if (r.error) return msg("E-mail ou senha incorretos, ou e-mail ainda não confirmado."); iniciar(); };
+$("f-criar").onsubmit = async function (e) { e.preventDefault(); msg("");
+  var r = await sb.auth.signUp({ email: this.email.value.trim(), password: this.senha.value,
+    options: { data: { nome: this.nome.value.trim() }, emailRedirectTo: location.origin + "/cuida/app" } });
+  if (r.error) return msg(r.error.message);
+  if (!r.data.session) { msg("Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre.", true); return tela("t-entrar"); }
+  iniciar(); };
+$("f-dados").onsubmit = async function (e) { e.preventDefault(); msg("");
+  var f = this, cpf = f.cpf.value.replace(/\D/g, ""), tel = f.tel.value.replace(/\D/g, "");
+  if (!cpfOk(cpf)) return msg("Confira o CPF.");
+  if (tel.length < 10 || tel.length > 11) return msg("Confira o celular com DDD.");
+  var u = (await sb.auth.getUser()).data.user;
+  var r = await sb.from("pacientes").insert({ user_id: u.id, nome: f.nome.value.trim(), cpf: cpf, data_nascimento: f.nasc.value,
+    sexo: f.sexo.value || null, telefone: tel, email: u.email, aluno_degrau: f.degrau.checked });
+  if (r.error) return msg(/duplicate|unique/i.test(r.error.message) ? "Este CPF já tem cadastro. Entre com o e-mail usado antes." : r.error.message);
+  iniciar(); };
+$("f-agendar").onsubmit = async function (e) { e.preventDefault(); msg("");
+  if (!slotSel) return msg("Escolha um horário.");
+  var b = $("b-agendar"); b.disabled = true; b.textContent = "Reservando…";
+  var r = await sb.rpc("fn_reservar", { p_slot: slotSel.id, p_motivo: this.motivo.value.trim(), p_versao_termo: TERMO_VERSAO });
+  if (r.error) { b.disabled = false; b.textContent = "Reservar e pagar"; return msg(r.error.message); }
+  var res = r.data[0]; consultaAtual = res.consulta_id;
+  if (Number(res.valor) === 0) { b.disabled = false; b.textContent = "Reservar e pagar"; msg("Retorno confirmado, sem custo!", true); return tela("t-anamnese"); }
+  b.textContent = "Abrindo o pagamento…";
+  var p = await sb.functions.invoke("cuida-pagamento", { body: { acao: "cobrar", consulta_id: res.consulta_id } });
+  b.disabled = false; b.textContent = "Reservar e pagar";
+  if (p.error || !p.data || !p.data.invoiceUrl) { msg(((p.data && p.data.erro) || "Não foi possível abrir o pagamento.") + " A reserva vale por 15 minutos; tente pagar em Minhas consultas."); await listar(); return tela("t-inicio"); }
+  location.href = p.data.invoiceUrl; };
+$("f-anamnese").onsubmit = async function (e) { e.preventDefault(); msg("");
+  var f = this, resp = {}; ["queixa","tempo","remedios","alergias","doencas","sinais","medidas"].forEach(function (k) { resp[k] = f[k].value.trim(); });
+  var r = await sb.rpc("fn_salvar_anamnese", { p_consulta: consultaAtual, p_respostas: resp });
+  if (r.error) return msg(r.error.message);
+  msg("Questionário enviado. Obrigado!", true); await listar(); tela("t-inicio"); };
+$("novo").onclick = abrirAgenda;
+document.querySelectorAll("[data-voltar]").forEach(function (b) { b.onclick = function () { listar(); tela("t-inicio"); }; });
+$("ir-criar").onclick = function (e) { e.preventDefault(); tela("t-criar"); };
+$("ir-entrar").onclick = function (e) { e.preventDefault(); tela("t-entrar"); };
+$("sair").onclick = async function () { await sb.auth.signOut(); iniciar(); };
+sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && location.hash.indexOf("access_token") > -1) iniciar(); });
+iniciar();
+</script>
+</body></html>
