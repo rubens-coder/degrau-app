@@ -81,10 +81,29 @@ page = f'''<!doctype html>
 .arq{{overflow-wrap:anywhere;font-size:12px;color:var(--gray);margin:8px 0}} .leg{{display:grid;gap:8px}}
 pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--graf);border:1px solid var(--line);border-radius:10px;padding:12px}}
 button{{justify-self:start;background:var(--lime);color:var(--graf);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}}
-ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{display:flex;flex-wrap:wrap;gap:8px}} .grid img{{height:200px;border-radius:8px}}
+ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{display:flex;flex-wrap:wrap;gap:8px}} .grid img{{height:200px;border-radius:8px}} .box{{background:var(--graf2);border:1px solid var(--lime);border-radius:14px;padding:16px}} .box p{{margin:6px 0}} .box ul{{margin:6px 0 6px 20px}}
 </style></head><body><div class="wrap">
 <h1>DEGRAU · calendário do Instagram (@degrau.fit)</h1>
 <p class="muted">Página interna (não aparece no Google). Cada bloco tem data, horário, tipo, as imagens na ordem certa e a legenda pronta. Clique numa imagem para baixar.</p>
+<h2 id="assistente">Instruções para o assistente (Claude no Chrome)</h2>
+<div class="box">
+<p><b>Contexto:</b> DEGRAU (@degrau.fit) é uma marca de treino online por assinatura. Lema: "DEGRAU · um por vez." Site: https://degrau.fit. Responsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244. Abertura das vendas: sábado, 12/12, às 9h. Desafio grátis "Sobe 21": 04/01.</p>
+<p><b>Fonte única:</b> esta página. Use exatamente as imagens (na ordem indicada) e as legendas de cada bloco. Não invente nem reescreva textos.</p>
+<p><b>Como publicar agora:</b> instagram.com → Criar → Postagem → imagens na ordem → formato 4:5 → colar a legenda → Compartilhar.</p>
+<p><b>Como agendar:</b> business.facebook.com → Planner (conta degrau.fit) → Create post → só Instagram @degrau.fit → imagens → legenda → Schedule na data e hora do bloco. Pule os blocos "Story (pelo celular)".</p>
+<p><b>Regras:</b></p>
+<ul>
+<li>Antes de clicar em "Compartilhar" ou "Agendar", mostre a prévia e espere o OK do Rubens.</li>
+<li>Para escolher arquivos no computador, avise: o Rubens seleciona.</li>
+<li>Não crie anúncios, não impulsione posts e não gaste dinheiro.</li>
+<li>Não responda direct nem comentário sem mostrar antes.</li>
+<li>Nunca prometa quilos ou prazos e nunca dê orientação de saúde ou dieta.</li>
+<li>Não altere textos técnicos (exercícios, saúde, CREF) nem configurações, senha ou pagamento da conta.</li>
+<li>Se algo der erro ou for diferente do esperado, pare e avise.</li>
+<li>Ao terminar cada bloco, diga "Publicado: bloco X" ou "Agendado: bloco X".</li>
+</ul>
+<p><b>Se perder o contexto:</b> volte a esta página e continue do próximo bloco que ainda não foi publicado ou agendado.</p>
+</div>
 <h2>Hoje (29/11)</h2>
 <p>Publicar agora, nesta ordem, pelo instagram.com ou pelo app: <b>1º Quem está por trás</b>, <b>2º Como funciona</b>, <b>3º Manifesto</b>. O último publicado fica no topo da grade.</p>
 <h2>Instruções para agendar (Meta Business Suite)</h2>
