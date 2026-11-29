@@ -73,14 +73,14 @@ page = f'''<!doctype html>
 :root{{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8}}
 *{{box-sizing:border-box;margin:0;padding:0}} body{{background:var(--graf);color:var(--off);font:15px/1.5 Inter,system-ui,sans-serif}}
 .wrap{{max-width:1100px;margin:0 auto;padding:24px 16px 64px}} h1{{font-size:28px;margin-bottom:6px}} h2{{font-size:20px;margin:36px 0 12px}}
-.muted{{color:var(--gray)}} .post{{background:var(--graf2);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}}
+.muted{{color:var(--gray)}} .post{{min-width:0;overflow:hidden;background:var(--graf2);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}}
 .post header{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}} .n{{color:var(--lime);font-weight:800}}
 .tag{{background:#262A31;border-radius:6px;padding:2px 8px;font-size:12px}} .tit{{color:var(--gray)}}
 .imgs{{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}} .imgs img{{height:220px;border-radius:8px;display:block}}
-.arq{{font-size:12px;color:var(--gray);margin:8px 0}} .leg{{display:grid;gap:8px}}
-pre{{white-space:pre-wrap;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--graf);border:1px solid var(--line);border-radius:10px;padding:12px}}
+.arq{{overflow-wrap:anywhere;font-size:12px;color:var(--gray);margin:8px 0}} .leg{{display:grid;gap:8px}}
+pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--graf);border:1px solid var(--line);border-radius:10px;padding:12px}}
 button{{justify-self:start;background:var(--lime);color:var(--graf);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}}
-ol{{margin:8px 0 0 20px}} .grid{{display:flex;flex-wrap:wrap;gap:8px}} .grid img{{height:200px;border-radius:8px}}
+ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{display:flex;flex-wrap:wrap;gap:8px}} .grid img{{height:200px;border-radius:8px}}
 </style></head><body><div class="wrap">
 <h1>DEGRAU · calendário do Instagram (@degrau.fit)</h1>
 <p class="muted">Página interna (não aparece no Google). Cada bloco tem data, horário, tipo, as imagens na ordem certa e a legenda pronta. Clique numa imagem para baixar.</p>
