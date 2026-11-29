@@ -19,3 +19,10 @@
 - [ ] E-mail @degrau.fit (Google Workspace, código TXT).
 - [ ] Gravação dos Reels de exercício (R1 a R7) até 20/12.
 - [ ] Acesso grátis automático do Desafio Sobe 21 (cortesia até 24/01).
+
+## Vídeos com IA (gerados em 29/11 no Canva, modelo H3 Max)
+- [ ] Rubens assiste e baixa os 3 clipes (corda naval, kettlebell, peso do corpo) e envia no chat.
+- [ ] Eduardo aprova a execução de cada clipe.
+- [ ] Aplicar a identidade DEGRAU com `scripts/marca_video.py` (Reels 9:16 com selo, título, faixa verde e cartão final; site 16:9 discreto).
+- [ ] Corda naval como fundo animado do topo do site; kettlebell e peso do corpo nas seções do site.
+- [ ] Modelo de vídeo mais realista do Canva não liberado no plano atual: refazer se liberar.
