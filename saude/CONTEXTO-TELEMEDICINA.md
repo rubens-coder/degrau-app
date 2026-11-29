@@ -156,3 +156,44 @@ Foram pedidos três estudos. Os resultados serão acrescentados aqui:
   - contrato com preço de mercado, porque é venda entre empresas do grupo;
   - dado de saúde individual nunca vai para o RH;
   - o PCMSO da Ícaro continua com o médico do trabalho atual.
+
+---
+## 11. Resultado do estudo 3 · Nome e marca
+
+**Recomendação principal: DEGRAU Cuida**
+- **Assinatura:** "Cuidar antes. Um degrau por vez."
+- **Posicionamento:** prevenção que sobe com você. O foco é hábito, rotina e acompanhamento, não doença.
+- **Produto-âncora:** **Degrau 0 · Liberação médica**, o degrau antes do Degrau 1.
+
+**Reservas:**
+1. **DEGRAU Saúde:** o caminho mais seguro, se o INPI recusar "Cuida".
+2. **Corrimão:** marca própria para empresas, "Corrimão, by DEGRAU: o apoio da sua equipe".
+
+**Outras opções avaliadas:** DEGRAU Zero, Pulso, Vital, Base, Patamar, Prumo e Fôlego. "Base" confunde com o Degrau 1. "Pulso" e "Fôlego" puxam para especialidade (cardiologia e pneumologia). "Prumo" esbarra na Prumo Logística.
+
+**Risco de nome:** existe a "Próximo Degrau", rede de clínicas para autismo em São Paulo, que usa "Degrau" em saúde (classe 44 do INPI). Fazer a busca no INPI com advogado antes de registrar "DEGRAU + saúde". Não foi possível consultar o INPI nem o registro.br daqui.
+- **Domínios a conferir:** degraucuida.com.br, degrausaude.com.br, corrimao.com.br.
+- **Sem custo:** cuida.degrau.fit ou saude.degrau.fit.
+
+**Publicidade (CFM 2.336/2023):**
+- **Não usar:** "Medicina Preventiva", "do Esporte", "do Trabalho", "Clínica Médica", "Especialista".
+- **Toda peça leva:** "Dra. Marilena Celino Cavalcante · Médica · CRM-SC 8733".
+
+**Ideias para ligar saúde e DEGRAU:**
+1. **Degrau 0:**
+   - alerta no PAR-Q leva à teleconsulta antes do treino;
+   - sem alerta, vira um check-up de partida opcional.
+2. **Painel por degrau:** ao fim de cada ciclo, o aluno registra pressão, sono, disposição e cintura, sem meta de peso.
+3. **Patamar de revisão:** retorno curto com a médica entre os Degraus 3 e 4.
+4. **Selo "Empresa que Cuida · DEGRAU":** para empresas com mais de 60% da equipe no Degrau 0.
+5. **DEGRAU Cuida na Estrada:** saúde do motorista.
+6. **Posts:**
+   - "Antes do Degrau 1, existe o Degrau 0";
+   - "5 perguntas que a médica faz antes do seu primeiro treino";
+   - "Cuidar não é tratar. É chegar antes."
+
+**Identidade visual:**
+- **Base da DEGRAU:** grafite #15171C, off-white #F5F5F0, Archivo Black + Inter e as três barras.
+- **Cor de apoio:** pêssego #FFB59E. Sobre off-white, usar a versão escura #A63D24. O verde-limão continua sendo a cor dos botões.
+- **Símbolo:** as três barras mais um "degrau zero" à esquerda, em pêssego ou tracejado. Na versão para empresas, uma linha por cima (o corrimão).
+- **Evitar:** cruz, estetoscópio, eletrocardiograma, azul-hospital, jaleco em consultório e antes e depois.
