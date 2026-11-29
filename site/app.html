@@ -310,9 +310,14 @@ function telaConta(){
   tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
    + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
+   + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div><div class="row"><span>Próximo vencimento</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o link que veio no e-mail de pagamento ou peça por lá: cancelamos na hora.</p></div>'
    + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+  var bc = $('#cancelar'); if (bc) bc.onclick = async function(){
+    if (!confirm('Cancelar a assinatura? Você perde o acesso aos treinos e, se for fundador, o preço de fundador.')) return;
+    bc.disabled = true; var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'cancelar' } });
+    alert(r.error ? 'Não conseguimos cancelar agora. Fale com a gente no Instagram @degrau.fit.' : 'Assinatura cancelada. Obrigado por ter subido com a gente!'); iniciar(); };
 }
 
 /* ---------------- SEM ACESSO / AGUARDANDO MÉDICO ---------------- */
@@ -320,12 +325,35 @@ function telaSemAcesso(){
   $('#tabs').hidden = true;
   if (S.aluno.pede_presencial){ tela.innerHTML = '<h1>Quase <span class="hl">lá</span></h1><div class="card"><p>Recebemos seu cadastro como <b>aluno presencial</b>'+(S.aluno.treinador_informado ? ' do(a) '+esc(S.aluno.treinador_informado) : '')+'.</p><br><p class="muted small">A equipe confere e libera seu acesso. Você recebe o aviso e é só abrir o app de novo.</p></div><button class="btn ghost" id="rec">Verificar de novo</button><br><button class="btn ghost" id="sair">Sair</button>';
     $('#rec').onclick = function(){ iniciar(); }; $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); }; return; }
-  tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Para liberar os treinos, escolha seu plano.</p>'
-   + '<div class="card"><h3>Fundador · R$ 39,90/mês</h3><p class="small muted" style="margin-top:6px">50 vagas, preço mantido enquanto a assinatura estiver ativa. Sem fidelidade, 7 dias de arrependimento.</p><br>'
-   + '<a class="btn" href="https://www.instagram.com/degrau.fit" id="assinar">Quero assinar</a></div>'
-   + '<p class="small muted">Já assinou com este mesmo e-mail? A liberação é automática em alguns minutos. <a href="#" id="rec" style="color:var(--lime)">Verificar de novo</a></p><br><button class="btn ghost" id="sair">Sair</button>';
+  var vagas = S.acesso.fundador_vagas || 0;
+  var pre = new URLSearchParams(location.search).get('plano') || ler('plano-escolhido') || (vagas > 0 ? 'fundador' : 'essencial');
+  var P = [
+    ['fundador','Fundador','R$ 39,90','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
+    ['essencial','Essencial','R$ 49,90','Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
+    ['acompanhado','Acompanhado','R$ 119','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
+    ['premium','Premium','R$ 249','Tudo do Acompanhado + videochamada mensal e correção por vídeo.', true]
+  ];
+  tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Escolha o plano para liberar os treinos.</p>'
+   + '<form id="f"><div class="card"><div class="opts">' + P.filter(function(p){ return p[4]; }).map(function(p){
+       return '<label class="opt" style="align-items:flex-start"><input type="radio" name="plano" value="'+p[0]+'"'+(p[0]===pre?' checked':'')+' style="margin-top:4px"><span><b>'+p[1]+' · '+p[2]+'/mês</b><br><span class="small muted">'+p[3]+'</span></span></label>'; }).join('')
+   + '</div></div><div class="card"><h3>Forma de pagamento</h3><div class="opts" style="margin-top:10px">'
+   + '<label class="opt"><input type="radio" name="forma" value="CREDIT_CARD" checked> Cartão de crédito <span class="small muted">· cobra sozinho todo mês</span></label>'
+   + '<label class="opt"><input type="radio" name="forma" value="PIX"> Pix <span class="small muted">· você recebe a cobrança todo mês</span></label></div>'
+   + '<label>CPF do titular<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>'
+   + '<p class="small muted">O pagamento é feito na página segura do Asaas. Sem fidelidade: cancele quando quiser, pelo app. 7 dias de arrependimento com devolução integral.</p></div>'
+   + '<div id="m"></div><button class="btn" id="b">Continuar para o pagamento →</button></form>'
+   + '<p class="small muted" style="margin-top:12px">Já pagou? A liberação é automática em instantes. <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+  $('#f').onsubmit = async function(e){
+    e.preventDefault(); var d = new FormData(e.target), m = $('#m'), b = $('#b');
+    guardar('plano-escolhido', d.get('plano'));
+    b.disabled = true; b.textContent = 'Gerando o pagamento…'; m.innerHTML = '';
+    var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'assinar', plano:d.get('plano'), forma:d.get('forma'), cpf:d.get('cpf') } });
+    var erro = r.error ? ((r.data && r.data.erro) || (r.error.context && (await r.error.context.json().catch(function(){ return {}; })).erro) || 'Não foi possível gerar o pagamento agora.') : (r.data && r.data.erro);
+    if (erro){ m.innerHTML = '<div class="err">'+esc(erro)+'</div>'; b.disabled = false; b.textContent = 'Continuar para o pagamento →'; return; }
+    location.href = r.data.url;
+  };
 }
 function telaMedico(){
   $('#tabs').hidden = true;

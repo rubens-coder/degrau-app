@@ -35,6 +35,7 @@ async function gravarCliente(id?: string) {
   await db.from("asaas_clientes").upsert({
     asaas_id: c.id, nome: c.name, email: c.email ? String(c.email).toLowerCase() : null,
     telefone: c.mobilePhone || c.phone || null, atualizado_em: new Date().toISOString(),
+    ...(/^[0-9a-f-]{36}$/.test(c.externalReference || "") ? { user_id: c.externalReference } : {}),
   }, { onConflict: "asaas_id" });
   return c;
 }
