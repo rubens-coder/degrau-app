@@ -19,7 +19,7 @@ A DEGRAU tem o que os concorrentes não têm:
 | Linha | Para quem | Preço sugerido | Quando |
 |---|---|---|---|
 | **DEGRAU Pro** (app do personal) | Personal autônomo | Grátis até 3 alunos; **R$ 49/mês até 30**; **R$ 89 ilimitado**; "Pro Fundador" a R$ 39 para os 30 primeiros | Piloto em jan/27, pago a partir de abr/27 |
-| **Receita dos alunos do personal** (a SPE recebe tudo e repassa ao personal a parte dele do resultado) | Mesmo público | Personal fica com cerca de 70% a 75% do resultado líquido dos alunos dele (a definir) | Junto com o Pro (8 semanas) |
+| **Sessões com personal** (o aluno paga a SPE; o personal, com CNPJ, emite nota à SPE por sessão atendida) | Alunos que querem acompanhamento | Ex.: aluno paga R$ 70 por sessão de 30 min e o personal recebe R$ 40 (a definir) | Junto com o Pro (8 semanas) |
 | **Marca própria** (white-label personal ou estúdio) | Personal com marca e estúdios | Implantação de R$ 490 + R$ 199 a 399/mês | 2º trimestre de 2027 |
 | **Licença do método para academias** | Academias de bairro e estúdios de SC | R$ 390 a 990/mês por unidade, ou R$ 4 a 6 por aluno ativo | A partir de jul/27 |
 | **Corporativo** | Empresas de 50 a 500 pessoas | R$ 12 a 20 por pessoa/mês, contrato anual | 2º semestre de 2027; primeiro cliente pode ser o Grupo RGO |
@@ -93,7 +93,7 @@ As linhas B2B cancelam menos que o B2C:
   - sem CREF validado, o personal não publica treino;
   - o aluno vê na tela: "Prescrito por Fulano, CREF …".
 - **LGPD:** a DEGRAU é operadora e o personal ou a academia é controlador dos dados dos alunos dele, o que exige um contrato de tratamento de dados.
-- **Recebimento (decisão do Rubens, 29/11/2026):** **quem recebe do aluno é sempre a SPE DEGRAU FIT**, pela conta Asaas dela, sem subconta e sem split. O personal recebe da SPE uma parte do resultado apurado dos alunos dele. Isso dispensa as subcontas e o limite de 10 do Asaas. Os efeitos estão na seção 9.
+- **Recebimento (decisão do Rubens, 29/11/2026):** quem recebe do aluno é sempre a SPE DEGRAU FIT, pela conta Asaas dela, sem subconta e sem split. O personal tem empresa e emite nota à SPE por sessão atendida (seção 9).
 - **Fases:**
   1. **4 semanas:** organizações, convite de aluno, biblioteca, app com a marca do personal e assinatura Pro.
   2. **8 semanas:** editor com CREF, avaliação física, cobrança do aluno com split e painel "quem sumiu, quem atrasou".
@@ -136,41 +136,37 @@ Precisa de aditivo à SCP com o advogado e o contador. O Eduardo **não pode apa
 
 Os links completos estão nos relatórios dos especialistas, registrados na conversa de 29/11/2026.
 
-## 9. Modelo "a SPE recebe e apura o resultado" (decisão de 29/11/2026)
-**Como funciona:**
-1. O aluno do personal paga a SPE DEGRAU FIT, que emite a nota fiscal.
-2. Todo mês a SPE apura o resultado dos alunos de cada personal: receita menos impostos, taxas do Asaas e custos diretos.
-3. A SPE repassa ao personal a parte combinada desse resultado.
+## 9. Como o personal é pago (decisão do Rubens, 29/11/2026)
+- **O aluno paga sempre a SPE DEGRAU FIT**, pela conta Asaas dela, e a SPE emite a nota fiscal ao aluno.
+- **O personal tem empresa (CNPJ) e cobra da SPE por sessão atendida** (por exemplo, cada treino de 30 minutos). Ele emite a nota fiscal de serviço para a SPE, e a SPE paga.
+- Não há SCP nem percentual do resultado para os personais. A SCP continua só com o Eduardo.
+- **Sem subconta nem split no Asaas.**
 
-**Vantagens:**
-- tecnologia mais simples, sem subcontas nem split;
-- controle total da cobrança e do cancelamento em um clique;
-- a SPE conhece todos os alunos.
+**Exemplo de conta por sessão de 30 minutos** (valores a definir):
 
-**Pontos para o contador e o advogado:**
-1. **Imposto sobre a receita cheia.**
-   - No Lucro Presumido, a SPE paga cerca de 14,5% sobre tudo o que o aluno paga (IRPJ, CSLL, PIS/Cofins e ISS). O que ela repassa ao personal não reduz esse imposto.
-   - **Exemplo:**
-     - O aluno paga R$ 200.
-     - Saem cerca de R$ 29 de impostos e R$ 6 do Asaas, o que dá um resultado de R$ 165.
-     - Com 75% para o personal, ele recebe R$ 124 e a SPE fica com R$ 41.
-   - **Conclusão:** o repasse precisa ser calculado sobre o resultado (depois dos impostos), nunca sobre o valor bruto.
-2. **Como pagar o personal**, sem tributar duas vezes:
-   - **Personal com empresa (nota fiscal):** simples, mas ele paga imposto de novo sobre o que recebe (Simples de cerca de 6%).
-   - **Personal pessoa física (RPA):** a SPE paga 20% de INSS e ele tem IR e INSS. É o mais caro.
-   - **Uma SCP única com vários sócios participantes** (os personais), cada um com o resultado dos próprios alunos: o lucro distribuído não paga IR até o limite da Lei 15.270/2025. Precisa de CNPJ da SCP e contabilidade separada, e tem o mesmo risco de a Receita tratar como remuneração disfarçada. Para reduzir esse risco, usar a mesma solução do Eduardo: uma parte paga como honorário com INSS e o resto como lucro.
-3. **Responsabilidade perante o aluno (CDC) e o CREF:**
-   - a SPE vende o serviço e responde pelo atendimento do personal;
-   - a SPE precisa de responsável técnico e de contrato com cada personal;
-   - cada personal fica sob o CREF dele, com autonomia técnica.
-4. **Risco de vínculo de emprego** se o personal tiver subordinação, horário e exclusividade. Prevenir com o contrato: autonomia, carteira de alunos própria e sem horário imposto.
-5. **Atratividade para o personal:**
-   - sozinho, com a MFIT, ele ficaria com cerca de R$ 148 dos R$ 200 (paga seu imposto e R$ 40 do app);
-   - na DEGRAU fica com cerca de R$ 124;
-   - a diferença só se justifica se a DEGRAU levar alunos, marca, método e cobrança sem dor de cabeça;
-   - **alternativa para quem já tem os próprios alunos:** usar só o app (assinatura Pro), sem a SPE receber pelos alunos dele.
+| | R$ |
+|---|---|
+| Aluno paga à SPE | 70,00 |
+| Impostos da SPE (Lucro Presumido, cerca de 14,5%) | – 10,15 |
+| Taxa do Asaas (cerca de 3%) | – 2,10 |
+| Pago ao personal (nota fiscal da empresa dele) | – 40,00 |
+| **Fica com a SPE** | **17,75 (cerca de 25%)** |
 
-**Decisões:**
-1. A forma de pagar os personais: nota fiscal, ou a SCP única com vários participantes.
-2. O percentual do resultado que fica com o personal (sugestão: de 70% a 75%).
+**Cuidados:**
+- **Contrato de prestação de serviços com a empresa de cada personal:**
+  - valor por sessão;
+  - CREF ativo, com autonomia técnica, sem horário imposto e sem exclusividade, para não virar vínculo de emprego;
+  - sigilo e LGPD (dados de saúde dos alunos);
+  - responsabilidade pelo atendimento.
+- **O personal só recebe pelas sessões registradas como feitas no app.** A agenda e o check-in da sessão viram a base do pagamento do mês.
+- **Retenções na nota do personal:** o contador confirma se há retenção de IR, PIS/Cofins/CSLL ou ISS para serviço de educação física.
+- **Responsabilidade perante o aluno:** a SPE vende o serviço e responde perante o aluno (CDC). Por isso precisa ter responsável técnico, regras de qualidade e canal de reclamação.
+- **O app passa a ter:**
+  - agenda de sessões com o personal;
+  - registro da sessão feita, pelo personal e confirmada pelo aluno;
+  - relatório mensal por personal (sessões × valor), que serve de base para a nota fiscal dele.
+
+**Ainda a decidir:**
+1. Quanto o aluno paga por sessão ou por pacote (ex.: 4 ou 8 sessões por mês).
+2. Quanto o personal recebe por sessão.
 3. Se o personal que já tem os próprios alunos pode usar só o app, pela assinatura Pro.
