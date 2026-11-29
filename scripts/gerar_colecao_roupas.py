@@ -94,7 +94,7 @@ def acessorios(d, W, H):
     d.rectangle([ox + 56 * k, oy + 90 * k, ox + 92 * k, oy + 93 * k], fill=LIME)
 
 def det_camiseta(d, ox, oy, k):
-    barras(d, ox + 30 * k, oy + 26 * k, 6 * k, [OFF, OFF, LIME])
+    barras(d, ox + 60 * k, oy + 26 * k, 6 * k, [OFF, OFF, LIME])  # peito esquerdo de quem veste
 
 def det_conquista(n, nome):
     def f(d, ox, oy, k):
@@ -104,7 +104,7 @@ def det_conquista(n, nome):
     return f
 
 card("Camiseta Base", "Unissex · dry-fit", camiseta(GRAF, det_camiseta),
-     ["Poliamida com elastano, toque gelado, secagem rápida.", "Grafite, off-white e verde-limão. Símbolo no peito."], "01-camiseta-base.png")
+     ["Poliamida com elastano, toque gelado, secagem rápida.", "Grafite, off-white e verde-limão. Símbolo no peito esquerdo."], "01-camiseta-base.png")
 card("Legging Degraus", "Feminina · cintura alta", legging,
      ["Três faixas refletivas subindo pela lateral, como degraus.", "Compressão média, não transparente, bolso lateral para celular."], "02-legging-degraus.png")
 card("Top Base", "Feminino · médio impacto", top,
