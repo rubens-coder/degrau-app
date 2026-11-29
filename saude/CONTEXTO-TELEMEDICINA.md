@@ -197,3 +197,68 @@ Foram pedidos três estudos. Os resultados serão acrescentados aqui:
 - **Cor de apoio:** pêssego #FFB59E. Sobre off-white, usar a versão escura #A63D24. O verde-limão continua sendo a cor dos botões.
 - **Símbolo:** as três barras mais um "degrau zero" à esquerda, em pêssego ou tracejado. Na versão para empresas, uma linha por cima (o corrimão).
 - **Evitar:** cruz, estetoscópio, eletrocardiograma, azul-hospital, jaleco em consultório e antes e depois.
+
+---
+## 12. Resultado do estudo 2 · Jurídico e tributário dos serviços para empresas
+Parecer preliminar. A validação final é do contador e de advogado com OAB/SC.
+
+1. **Não virar plano de saúde (Lei 9.656/1998).**
+   - **Por quê:** mensalidade por funcionário com consulta garantida e "ilimitada" chama a atenção da ANS. A AGU já tratou esse tipo de produto como cartão de desconto (Parecer 53/2024), mas reabriu o tema (Parecer 10/2025).
+   - **Programas de prevenção** (laboral, palestras, NR-1, motorista): preço fixo por programa ou por hora.
+   - **Teleconsulta:** cobrada por uso depois de feita, com teto mensal de consultas.
+   - **Coberturas:** nunca incluir exames, internação nem reembolso.
+   - **Contrato e linguagem:** o contrato diz que "não é plano de saúde". Não usar as palavras "plano", "cobertura" e "ilimitado".
+   - Certeza média.
+2. **Registros.**
+   - **CRM-SC** da empresa, com diretor técnico médico. Confirmar no CRM que a Dra. Marilena pode ser diretora técnica sem RQE.
+   - **CREF3/SC.**
+   - **CRN-10 e CRP-12**, se a empresa contratar nutricionista e psicólogo. Psicólogo on-line precisa de cadastro no e-Psi.
+   - **Prefeitura:** confirmar alvará sanitário e cadastro no CNES.
+   - **PCMSO:** só médico do trabalho (NR-7; Resolução CFM 2.376/2024). Perguntar ao CRM se ela pode fazer o ASO como examinadora.
+3. **Imposto no Lucro Presumido.**
+   - **Presunção:** 32% para todos os serviços. A presunção de 8% de serviço hospitalar não vale para consulta.
+   - **Receita acima de R$ 5 milhões por ano:** 35,2%, pela LC 224/2025, que está suspensa em algumas decisões judiciais.
+   - **ISS em Joinville:**
+
+     | Serviço | Item da LC 116 |
+     |---|---|
+     | Medicina | 4.01 |
+     | Nutrição | 4.10 |
+     | Psicologia | 4.16 |
+     | Atividade física | 6.04 |
+     | Treinamento | 8.02 |
+     | Assessoria | 17.01 |
+
+   - **Retenções quando o cliente é empresa:**
+     - IRRF de 1,5% e 4,65% de PIS, Cofins e CSLL sobre medicina, psicologia e nutrição.
+     - Ginástica não aparece na lista. Certeza média.
+     - **INSS de 11% por cessão de mão de obra:** evitar com contrato por entrega (aulas e horários definidos e gestão da DEGRAU, sem profissional à disposição do cliente). Vale pedir uma Solução de Consulta à Receita.
+   - Cada serviço em linha própria no contrato e na nota.
+4. **Reforma tributária (2027).**
+   - **Consulta médica:** redução de 60% de IBS/CBS (LC 214/2025, art. 130, Anexo III). Certeza alta.
+   - **Educação física:** redução de 30% (art. 127), estendida a empresas fiscalizadas pelo CREF (§3º). Certeza média; conferir o texto consolidado com a LC 227/2026.
+   - **Crédito para o cliente:** pode ser barrado como "uso e consumo pessoal" do empregado. Ajuda ligar o programa ao PGR da NR-1 ou a acordo coletivo.
+5. **LGPD.**
+   - **Controladora:** a DEGRAU, dos dados clínicos.
+   - **Base legal:** tutela da saúde (art. 11, II, f). Consentimento só para o que for extra, e o funcionário pode recusar sem sofrer nada.
+   - **A empresa cliente vê:** só dados agregados e anônimos, com mínimo sugerido de 10 pessoas por recorte.
+   - **A empresa cliente nunca vê:** diagnóstico, CID, frequência ou nome de quem foi atendido (Código de Ética Médica, arts. 73 e 76).
+   - **Prontuário:** guardado por 20 anos.
+6. **Cláusulas essenciais do contrato com empresas.**
+   - Objeto por serviço, com preço próprio.
+   - "Não é plano de saúde".
+   - Responsáveis técnicos, com autonomia clínica.
+   - PCMSO e ASO fora do escopo, ou com médico do trabalho parceiro.
+   - **LGPD:**
+     - papéis de cada parte e anonimização;
+     - aviso de incidente em 48 horas;
+     - destino dos dados no fim do contrato.
+   - Execução por entrega, sem subordinação.
+   - Retenções e ISS por serviço.
+   - Urgência encaminhada ao SAMU ou ao SUS.
+   - Seguro de responsabilidade civil, reajuste e rescisão.
+
+**Ainda a conferir:**
+- art. 111 da IN RFB 2.110/2022 (lista de cessão de mão de obra);
+- alíquotas e retenção de ISS de Joinville;
+- código NBS de psicologia e nutrição no Anexo III.
