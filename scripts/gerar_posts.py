@@ -95,7 +95,7 @@ slide("01-manifesto-1.png", "Treino que *sobe* com você.", "Chega de começar e
 slide("01-manifesto-2.png", "Você não desiste por *preguiça*.", "Desiste porque começa forte demais, sem plano, e mede tudo pela balança.", page="2/5")
 slide("01-manifesto-3.png", "Seu nível. Seu tempo. *Seu lugar.*", "Em casa, na academia, no hotel ou no parque, de 20 a 45 minutos. O treino vai aonde você vai.", page="3/5")
 slide("01-manifesto-4.png", "A cada 4 semanas, *um degrau acima.*", "Você registra, a gente acompanha, e a planilha nova chega no ponto certo para você continuar evoluindo.", page="4/5")
-slide("01-manifesto-5.png", "DEGRAU. *Um por vez.*", "Lançamento em janeiro de 2027. \\n Comenta *LISTA* para entrar na lista de fundadores.", dark=False, tsize=128, page="5/5")
+slide("01-manifesto-5.png", "DEGRAU. *Um por vez.*", "Abertura: sábado, 12/12, às 9h. \\n Comenta *LISTA* para entrar na lista de fundadores.", dark=False, tsize=128, page="5/5")
 
 # ---------- POST 2 · Como funciona (carrossel, 6 telas) ----------
 passos = [
@@ -165,7 +165,7 @@ img, d = canvas(dark=False)
 bars(d, M, 300, 260, [GRAF, GRAF, "#FFFFFF"])
 d.text((M, 680), "DEGRAU", font=BLACK(190), fill=GRAF)
 d.text((M, 880), "um por vez.", font=XB(84), fill=GRAF)
-d.text((M, 1030), "TREINO ONLINE · LANÇAMENTO JANEIRO 2027", font=SEMI(34), fill="#2B2F14")
+d.text((M, 1030), "TREINO ONLINE · ABERTURA 12/12 ÀS 9H", font=SEMI(34), fill="#2B2F14")
 footer(d, dark=False, page="em breve")
 save(img, "09-em-breve.png")
 
