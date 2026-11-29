@@ -6,9 +6,9 @@ def r(a, b): return [f"{a}-{i}" for i in range(1, b + 1)]
 
 POSTS = [
  # (data, hora, tipo, arquivos, título, legenda)
- ("2026-12-01","18:30","Feed · carrossel", r("01-manifesto",5), "Manifesto",
+ ("2026-11-29","20:00","Feed · carrossel · PUBLICAR HOJE (3º)", r("01-manifesto",5), "Manifesto",
   "Treino que sobe com você. 📈\nA DEGRAU nasceu para quem já começou e parou várias vezes. Aqui o treino respeita o seu nível, o seu tempo e o lugar onde você treina, e a cada 4 semanas sobe um degrau.\nAbertura: sábado, 12/12, às 9h.\n👉 Comenta LISTA para entrar na lista de fundadores.\n#UmPorVez #treinoonline #treinoemcasa"),
- ("2026-12-02","18:30","Feed · carrossel", r("02-como-funciona",6), "Como funciona",
+ ("2026-11-29","19:30","Feed · carrossel · PUBLICAR HOJE (2º)", r("02-como-funciona",6), "Como funciona",
   "Como funciona a DEGRAU, em 5 passos:\n1️⃣ Teste de nível\n2️⃣ Treino do seu degrau\n3️⃣ Vídeo de cada exercício\n4️⃣ Check-in semanal de 1 minuto\n5️⃣ Planilha nova a cada 4 semanas\nEm casa, na academia ou no hotel, de 20 a 45 minutos.\nComenta LISTA para ser avisado no lançamento 👇\n#UmPorVez #personalonline #treinoonline"),
  ("2026-12-03","18:30","Feed · carrossel", r("03-ciclo",5), "Ciclo de 4 semanas",
   "Fazer sempre o mesmo treino faz o corpo parar de responder.\nAqui cada ciclo tem 4 semanas: aprender, somar, desafiar e recuperar. Depois, degrau novo. É assim que você evolui sem estacionar e sem se machucar.\nSalva para lembrar 📌\n#UmPorVez #treinointeligente #periodizacao"),
@@ -16,7 +16,7 @@ POSTS = [
   "Base, Ritmo, Força, Performance e Topo.\nVocê começa onde está e só sobe quando estiver pronto. Nada de começar forte demais e parar na segunda semana.\nEm qual degrau você acha que começa? Conta aqui 👇\n#UmPorVez #treinoemcasa #iniciantenotreino"),
  ("2026-12-05","18:30","Feed · imagem", ["05-frase"], "Frase",
   "Constância ganha de intensidade. Sempre.\nTrês treinos curtos por semana, todo mês, mudam mais que uma semana heroica e depois nada.\nDeixa um 🔁 se você concorda.\n#UmPorVez #constancia #treino"),
- ("2026-12-07","18:30","Feed · imagem", ["06-responsavel-tecnico"], "Quem está por trás",
+ ("2026-11-29","19:00","Feed · imagem · PUBLICAR HOJE (1º)", ["06-responsavel-tecnico"], "Quem está por trás",
   "Por trás de cada treino da DEGRAU tem um profissional de verdade: Eduardo Geremias Lopes, Profissional de Educação Física, CREF3/SC 009244, nosso responsável técnico.\nTodos os planos, exercícios e regras de evolução passam por ele.\nSábado, 12/12, às 9h, ele faz a live de abertura 🎥\n#UmPorVez #educacaofisica #personaltrainer"),
  ("2026-12-08","18:30","Feed · imagem", ["07-fundadores"], "50 vagas de fundador",
   "As primeiras 50 pessoas que entrarem na DEGRAU vão ter preço de fundador enquanto mantiverem a assinatura.\nAbertura: sábado, 12/12, às 9h. Comenta LISTA que eu te aviso antes de todo mundo. 🔔\n#UmPorVez #treinoonline #lancamento"),
@@ -56,6 +56,7 @@ def fmt(d):
 
 def img(f): return f'<a href="/conteudo/img/{f}.jpg" download><img src="/conteudo/img/{f}.jpg" alt="{f}" loading="lazy"></a>'
 
+POSTS.sort(key=lambda p: (p[0], p[1]))
 cards = []
 for i, (d, h, t, fs, tit, leg) in enumerate(POSTS, 1):
     cards.append(f'''<article class="post" id="post-{i}" data-data="{d}" data-hora="{h}" data-tipo="{html.escape(t)}">
@@ -84,6 +85,8 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 </style></head><body><div class="wrap">
 <h1>DEGRAU · calendário do Instagram (@degrau.fit)</h1>
 <p class="muted">Página interna (não aparece no Google). Cada bloco tem data, horário, tipo, as imagens na ordem certa e a legenda pronta. Clique numa imagem para baixar.</p>
+<h2>Hoje (29/11)</h2>
+<p>Publicar agora, nesta ordem, pelo instagram.com ou pelo app: <b>1º Quem está por trás</b>, <b>2º Como funciona</b>, <b>3º Manifesto</b>. O último publicado fica no topo da grade.</p>
 <h2>Instruções para agendar (Meta Business Suite)</h2>
 <ol>
 <li>Abra business.facebook.com → Planner, conta @degrau.fit.</li>

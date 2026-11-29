@@ -173,8 +173,8 @@ function telaTeste(){
   +'<div class="card"><h3>Prontidão para atividade física (PAR-Q)</h3><p class="small muted">Responda com sinceridade. É para a sua segurança.</p>'
   + PARQ.map(function(q,i){ return '<div class="yn"><span>'+(i+1)+'. '+q+'</span><span class="b"><button type="button" data-q="'+i+'" data-v="nao">Não</button><button type="button" data-q="'+i+'" data-v="sim">Sim</button></span></div>'; }).join('')
   +'</div>'
-  +'<div class="card"><label class="opt"><input type="checkbox" name="saude" required> Autorizo a DEGRAU a guardar e usar meus dados de saúde (respostas, medidas, treinos) só para montar e acompanhar meu treino, conforme a LGPD.</label>'
-  +'<label class="opt"><input type="checkbox" name="termos" required> Li e aceito os termos de uso e o termo de responsabilidade. Entendo que o programa é geral e não substitui avaliação médica.</label></div>'
+  +'<div class="card"><label class="opt"><input type="checkbox" name="saude" required> Autorizo a DEGRAU a guardar e usar meus dados de saúde (respostas, medidas, treinos) só para montar e acompanhar meu treino, conforme a <a href="/privacidade" target="_blank" style="color:var(--lime)">Política de privacidade</a>.</label>'
+  +'<label class="opt"><input type="checkbox" name="termos" required> Tenho 18 anos ou mais. Li e aceito os <a href="/termos" target="_blank" style="color:var(--lime)">termos de uso e o termo de responsabilidade</a>. Entendo que o programa é geral e não substitui avaliação médica.</label></div>'
   +'<div id="m"></div><button class="btn" type="submit">Ver meu degrau →</button></form>';
   var parq = {};
   $('#cb-pres').onchange = function(){ $('#l-trein').hidden = !this.checked; };
@@ -184,6 +184,8 @@ function telaTeste(){
   $('#f').onsubmit = async function(e){
     e.preventDefault(); var d = new FormData(e.target), m = $('#m');
     if (Object.keys(parq).length < PARQ.length){ m.innerHTML = '<div class="err">Responda todas as perguntas do PAR-Q.</div>'; return; }
+    var nasc = new Date(d.get('nascimento')+'T12:00:00'), idade = (Date.now() - nasc) / 31557600000;
+    if (!(idade >= 18)){ m.innerHTML = '<div class="err">A DEGRAU é para maiores de 18 anos.</div>'; return; }
     var parqOk = Object.values(parq).every(function(v){ return v === 'nao'; });
     var reg = { user_id:S.user.id, nome:d.get('nome'), email:S.user.email, whatsapp:(d.get('whatsapp')||'').replace(/\D/g,'') || null,
       nascimento:d.get('nascimento'), peso_inicial:parseFloat(String(d.get('peso')).replace(',','.'))||null, altura_cm:parseInt(d.get('altura'))||null,

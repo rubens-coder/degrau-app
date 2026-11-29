@@ -1,0 +1,2 @@
+-- DEGRAU · 011 · Acesso continua até o fim do período pago após cancelar (termos, item 6)
+-- fn_aluno_acesso: aceita assinatura INACTIVE com proximo_vencimento >= hoje e pagamento confirmado; devolve acesso_ate.
