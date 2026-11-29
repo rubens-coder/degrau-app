@@ -67,6 +67,12 @@ td textarea{width:100%;min-width:160px;min-height:38px;font-size:13px;resize:ver
 .note{color:var(--gray);font-size:13px}
 .soon{color:var(--gray);font-size:13px;margin-top:8px}
 .empty{color:var(--gray);text-align:center;padding:32px}
+.mod{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.mod.ok{border-color:#3d5a14}
+.mod table td,.mod table th{padding:6px 8px}
+.mod .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.al{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.al .tp{color:var(--warn);font-weight:700;font-size:12px;text-transform:uppercase}
 footer{color:var(--gray);font-size:12px;padding:40px 0}
 </style>
 </head>
@@ -157,6 +163,39 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         <thead><tr><th>Pessoa</th><th>Contato</th><th>Treina / objetivo</th><th>Origem</th><th>Entrou</th><th>Situação</th><th>Anotações</th></tr></thead>
         <tbody id="linhas"><tr><td colspan="7" class="empty">Carregando…</td></tr></tbody>
       </table></div>
+    </div>
+
+
+    <div class="card" style="margin-top:28px" id="sec-aprov">
+      <div class="toolbar"><h2 style="margin:0">Aprovação técnica</h2><span class="note" id="aprov-resumo"></span></div>
+      <p class="note" style="margin-bottom:12px">Só o responsável técnico (papel <b>técnico</b>) aprova. Planilha sem aprovação não aparece para o aluno.</p>
+      <div class="chips" id="aprov-filtros" style="margin-bottom:12px"></div>
+      <div id="aprov-lista"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar"><h2 style="margin:0">Alertas para o responsável técnico</h2><span class="note" id="alertas-resumo"></span></div>
+      <div id="alertas-lista"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar"><h2 style="margin:0">Alunos</h2><span class="note" id="alunos-resumo"></span></div>
+      <div class="table"><table>
+        <thead><tr><th>Aluno</th><th>Plano</th><th>Degrau</th><th>Treinos no ciclo</th><th>Último treino</th><th>Ações</th></tr></thead>
+        <tbody id="alunos-linhas"><tr><td colspan="6" class="empty">Carregando…</td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="sec-equipe">
+      <h2>Equipe</h2>
+      <div id="equipe-lista"></div>
+      <form id="f-equipe" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px" hidden>
+        <input name="email" type="email" placeholder="e-mail da pessoa" required style="flex:2;min-width:200px">
+        <input name="nome" placeholder="nome" style="flex:1;min-width:140px">
+        <select name="papel"><option value="tecnico">Técnico (aprova treino)</option><option value="atendimento">Atendimento / treinador</option><option value="admin">Administrador</option></select>
+        <button class="btn sm" type="submit">Adicionar</button>
+      </form>
+      <p class="note" style="margin-top:8px">A pessoa precisa primeiro criar a conta em degrau.fit/app. Depois você adiciona aqui.</p>
     </div>
 
     <footer>DEGRAU · painel interno. Dados pessoais protegidos pela LGPD: não compartilhe prints com terceiros.</footer>
@@ -278,13 +317,97 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     $('atualizado').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo'});
   }
 
+
+  /* ---------- APROVAÇÃO TÉCNICA / ALERTAS / ALUNOS / EQUIPE ---------- */
+  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, filtroAprov = 'pendentes';
+  var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
+  async function carregarTecnico(){
+    var r = await Promise.all([ sb.rpc('fn_meu_papel'), sb.from('modelos_treino').select('*').order('local').order('semana').order('treino'),
+      sb.from('exercicios').select('codigo,nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
+      sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe') ]);
+    PAPEL = r[0].data; MODELOS = r[1].data || []; (r[2].data||[]).forEach(function(e){ EXN[e.codigo] = e.nome; });
+    EQUIPE = r[5].data || [];
+    renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
+  }
+  function renderAprov(){
+    var pend = MODELOS.filter(function(m){ return !m.aprovado_em; }).length;
+    $('aprov-resumo').textContent = pend + ' pendente(s) de ' + MODELOS.length;
+    $('aprov-filtros').innerHTML = [['pendentes','Pendentes'],['aprovados','Aprovados'],['todos','Todos']].map(function(f){
+      return '<button class="chip'+(filtroAprov===f[0]?' on':'')+'" data-af="'+f[0]+'">'+f[1]+'</button>'; }).join('');
+    var lista = MODELOS.filter(function(m){ return filtroAprov==='todos' || (filtroAprov==='pendentes' ? !m.aprovado_em : !!m.aprovado_em); });
+    var tec = PAPEL === 'tecnico';
+    $('aprov-lista').innerHTML = lista.length ? lista.map(function(m){
+      var itens = m.itens.map(function(i){ return '<tr><td>'+esc(EXN[i.ex]||i.ex)+'</td><td>'+i.series+' × '+esc(i.reps)+'</td><td>'+i.descanso+' s</td></tr>'; }).join('');
+      var fin = m.finalizador ? '<p class="note">Finalizador: '+esc(EXN[m.finalizador.ex]||m.finalizador.ex)+' · '+m.finalizador.rodadas+' rodadas de '+m.finalizador.trabalho+' / '+m.finalizador.pausa+'</p>' : '';
+      var st = m.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovado em '+new Date(m.aprovado_em).toLocaleDateString('pt-BR')+'</span>'
+             : m.ajuste_pedido ? '<span class="tag" style="color:var(--warn)">ajuste pedido: '+esc(m.ajuste_pedido)+'</span>' : '<span class="tag">pendente</span>';
+      return '<div class="mod'+(m.aprovado_em?' ok':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana+'</b>'+st+'</div>'
+        + '<div class="table"><table><thead><tr><th>Exercício</th><th>Séries × reps</th><th>Descanso</th></tr></thead><tbody>'+itens+'</tbody></table></div>'+fin
+        + (tec && !m.aprovado_em ? '<div class="acoes"><button class="btn sm" data-aprovar="'+m.id+'">✔ Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button></div>' : '')
+        + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
+    if (!tec && pend) $('aprov-lista').insertAdjacentHTML('afterbegin', '<p class="note" style="margin-bottom:8px">Você está como <b>'+esc(PAPEL)+'</b>: pode ver, mas quem aprova é o responsável técnico.</p>');
+  }
+  function renderAlertas(al, alunos){
+    var nomes = {}; alunos.forEach(function(a){ nomes[a.user_id] = a.nome; });
+    $('alertas-resumo').textContent = al.length + ' em aberto';
+    var TP = {parq:'PAR-Q', dor:'Dor', sumiu:'Sumiu', peso_rapido:'Peso', outro:'Outro'};
+    $('alertas-lista').innerHTML = al.length ? al.map(function(a){
+      return '<div class="al"><div><div class="tp">'+TP[a.tipo]+'</div><b>'+esc(nomes[a.user_id]||'Aluno')+'</b><div class="note">'+esc(a.detalhe)+' · '+new Date(a.criado_em).toLocaleDateString('pt-BR')+'</div></div>'
+        + '<div><button class="btn ghost sm" data-resolver="'+a.id+'">Resolvido</button></div></div>'; }).join('') : '<p class="note">Nenhum alerta em aberto. 👍</p>';
+  }
+  function renderAlunos(al){
+    $('alunos-resumo').textContent = al.length + ' aluno(s)';
+    var hoje = new Date();
+    var treinadores = EQUIPE.map(function(e){ return '<option value="'+e.user_id+'">'+esc(e.nome || e.email)+'</option>'; }).join('');
+    $('alunos-linhas').innerHTML = al.length ? al.map(function(a){
+      var plano = a.plano === 'presencial' ? 'Presencial' + (a.treinador ? ' · '+esc(a.treinador) : '') : a.assinatura ? 'Assinante' : (a.cortesia_ate && new Date(a.cortesia_ate+'T23:59') >= hoje) ? 'Cortesia até '+a.cortesia_ate.split('-').reverse().join('/') : 'Sem plano';
+      var acoes = '';
+      if (a.pede_presencial && a.plano !== 'presencial') acoes += '<div class="note" style="color:var(--warn)">Diz que treina presencial'+(a.treinador_informado?' com '+esc(a.treinador_informado):'')+'</div><select data-trein="'+a.user_id+'"><option value="">Validar com o treinador…</option>'+treinadores+'</select> ';
+      if (a.situacao === 'aguardando_liberacao_medica') acoes += '<button class="btn ghost sm" data-liberar="'+a.user_id+'">Liberação médica recebida</button> ';
+      acoes += '<button class="btn ghost sm" data-cortesia="'+a.user_id+'">Cortesia</button>';
+      return '<tr><td><div class="n">'+esc(a.nome)+'</div><div class="e">'+esc(a.email)+'</div>'+(a.situacao!=='ativo'?'<span class="tag" style="color:var(--warn)">'+esc(a.situacao.replace(/_/g,' '))+'</span>':'')+'</td>'
+        + '<td><span class="tag">'+plano+'</span></td><td>'+a.degrau+' · ciclo '+a.ciclo+'</td><td>'+a.treinos_ciclo+'</td>'
+        + '<td class="e">'+(a.ultimo_treino ? a.ultimo_treino.split('-').reverse().join('/') : '–')+'</td><td>'+acoes+'</td></tr>'; }).join('')
+      : '<tr><td colspan="6" class="empty">Nenhum aluno ainda.</td></tr>';
+  }
+  function renderEquipe(){
+    var P = {admin:'Administrador', tecnico:'Técnico', atendimento:'Atendimento / treinador'};
+    $('equipe-lista').innerHTML = EQUIPE.map(function(e){ return '<div class="bar-row" style="grid-template-columns:1fr auto"><span><b>'+esc(e.nome||'—')+'</b> <span class="note">'+esc(e.email)+'</span></span><span class="tag">'+P[e.papel]+'</span></div>'; }).join('');
+    $('f-equipe').hidden = PAPEL !== 'admin';
+  }
+  document.addEventListener('click', async function(e){
+    var t = e.target, v;
+    if ((v = t.getAttribute('data-af'))){ filtroAprov = v; renderAprov(); }
+    if ((v = t.getAttribute('data-aprovar'))){ var obs = prompt('Observação técnica (opcional):') ; if (obs === null) return;
+      var r = await sb.rpc('fn_aprovar_modelo', { p_id: +v, p_obs: obs || null }); if (r.error) return alert(r.error.message); carregarTecnico(); }
+    if ((v = t.getAttribute('data-ajuste'))){ var tx = prompt('O que precisa ajustar?'); if (!tx) return;
+      var r2 = await sb.rpc('fn_pedir_ajuste_modelo', { p_id: +v, p_texto: tx }); if (r2.error) return alert(r2.error.message); carregarTecnico(); }
+    if ((v = t.getAttribute('data-resolver'))){ var nt = prompt('O que foi feito? (opcional)'); if (nt === null) return;
+      var me = (await sb.auth.getUser()).data.user;
+      await sb.from('alertas').update({ resolvido_em: new Date().toISOString(), resolvido_por: me.id, nota: nt || null }).eq('id', +v); carregarTecnico(); }
+    if ((v = t.getAttribute('data-liberar'))){ if (!confirm('Confirma que o aluno apresentou liberação médica?')) return;
+      var r3 = await sb.from('alunos').update({ situacao:'ativo', parq_ok:true }).eq('user_id', v); if (r3.error) return alert(r3.error.message); carregarTecnico(); }
+    if ((v = t.getAttribute('data-cortesia'))){ var dt = prompt('Cortesia até (AAAA-MM-DD). Ex.: desafio até 2027-01-24', '2027-01-24'); if (!dt) return;
+      var r4 = await sb.from('alunos').update({ cortesia_ate: dt }).eq('user_id', v); if (r4.error) return alert(r4.error.message); carregarTecnico(); }
+  });
+  document.addEventListener('change', async function(e){
+    var v = e.target.getAttribute('data-trein'); if (!v || !e.target.value) return;
+    var r = await sb.from('alunos').update({ plano:'presencial', treinador_id: e.target.value, pede_presencial:false }).eq('user_id', v);
+    if (r.error) return alert(r.error.message); carregarTecnico();
+  });
+  $('f-equipe').addEventListener('submit', async function(e){
+    e.preventDefault(); var d = new FormData(e.target);
+    var r = await sb.rpc('fn_promover_gestor', { p_email: d.get('email'), p_papel: d.get('papel'), p_nome: d.get('nome') || null });
+    alert(r.error ? r.error.message : (r.data === 'ok' ? 'Adicionado à equipe.' : r.data)); e.target.reset(); carregarTecnico();
+  });
+
   async function iniciar(){
     var s = (await sb.auth.getSession()).data.session;
     if (!s){ mostrar('v-login'); return; }
     var g = await sb.rpc('fn_eh_gestor');
     if (g.error || !g.data){ mostrar('v-negado'); return; }
     mostrar('v-painel');
-    carregar();
+    carregar(); carregarTecnico();
   }
 
   $('f-login').addEventListener('submit', async function(e){
@@ -296,7 +419,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     iniciar();
   });
   document.querySelectorAll('[data-sair]').forEach(function(b){ b.addEventListener('click', async function(){ await sb.auth.signOut(); mostrar('v-login'); }); });
-  $('b-atualizar').addEventListener('click', carregar);
+  $('b-atualizar').addEventListener('click', function(){ carregar(); carregarTecnico(); });
   $('busca').addEventListener('input', render);
   $('filtros').addEventListener('click', function(e){ var f = e.target.getAttribute('data-f'); if (f){ filtro = f; render(); } });
   $('linhas').addEventListener('change', function(e){
