@@ -54,7 +54,7 @@ def fmt(d):
     import datetime; w = datetime.date(int(a), int(m), int(dd)).weekday()
     return f"{dias[w]} {dd}/{m}"
 
-def img(f): return f'<a href="img/{f}.jpg" download><img src="img/{f}.jpg" alt="{f}" loading="lazy"></a>'
+def img(f): return f'<a href="/conteudo/img/{f}.jpg" download><img src="/conteudo/img/{f}.jpg" alt="{f}" loading="lazy"></a>'
 
 cards = []
 for i, (d, h, t, fs, tit, leg) in enumerate(POSTS, 1):
