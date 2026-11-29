@@ -93,7 +93,7 @@ def slide(name, title, body=None, dark=True, tsize=112, page=None, kicker=None, 
 # ---------- POST 1 · Manifesto (carrossel, 5 telas) ----------
 slide("01-manifesto-1.png", "Treino que *sobe* com você.", "Chega de começar e parar. Aqui você evolui um degrau por vez.", tsize=128, page="1/5")
 slide("01-manifesto-2.png", "Você não desiste por *preguiça*.", "Desiste porque começa forte demais, sem plano, e mede tudo pela balança.", page="2/5")
-slide("01-manifesto-3.png", "Seu nível. Seu tempo. *Seu lugar.*", "Em casa ou na academia, de 20 a 45 minutos. O treino é montado para a sua rotina, não o contrário.", page="3/5")
+slide("01-manifesto-3.png", "Seu nível. Seu tempo. *Seu lugar.*", "Em casa, na academia, no hotel ou no parque, de 20 a 45 minutos. O treino vai aonde você vai.", page="3/5")
 slide("01-manifesto-4.png", "A cada 4 semanas, *um degrau acima.*", "Você registra, a gente acompanha, e a planilha nova chega no ponto certo para você continuar evoluindo.", page="4/5")
 slide("01-manifesto-5.png", "DEGRAU. *Um por vez.*", "Lançamento em janeiro de 2027. \\n Comenta *LISTA* para entrar na lista de fundadores.", dark=False, tsize=128, page="5/5")
 
