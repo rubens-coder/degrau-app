@@ -170,3 +170,38 @@ Os links completos estão nos relatórios dos especialistas, registrados na conv
 1. Quanto o aluno paga por sessão ou por pacote (ex.: 4 ou 8 sessões por mês).
 2. Quanto o personal recebe por sessão.
 3. Se o personal que já tem os próprios alunos pode usar só o app, pela assinatura Pro.
+
+## 10. Convênio com academias ("Academia Parceira DEGRAU")
+**Faz sentido.** Quem escolhe "academia" no teste de nível já recebe o treino de academia. Falta só o lugar para treinar, e a parceria resolve isso.
+
+**Como pode funcionar (do mais simples ao mais completo):**
+1. **Desconto para o aluno DEGRAU:** isenção de matrícula ou desconto na mensalidade da academia parceira.
+   - A academia ganha aluno novo, que já chega com treino e motivação.
+   - A DEGRAU ganha um benefício para vender a assinatura.
+2. **Comissão por indicação:** a academia paga à DEGRAU uma parte da primeira mensalidade (ex.: 30% a 50%) de cada aluno que se matricular pelo cupom DEGRAU.
+3. **DEGRAU para os alunos da academia** (é a "licença do método" da seção 2): a academia oferece o app aos alunos dela, com preço especial ou incluído no plano, para reduzir a desistência.
+
+**No app:**
+- "Academias parceiras perto de você", com cupom e endereço;
+- marcação de onde o aluno treina, para medir quantos usam cada parceira.
+
+**O que pode dar conflito, e como evitar:**
+
+| Conflito | Como evitar |
+|---|---|
+| Academia ver a DEGRAU como concorrente (treino on-line "tira" o instrutor dela) | Apresentar como ferramenta para o aluno não desistir: o instrutor da academia continua orientando no salão |
+| Personal externo: muitas academias proíbem ou cobram taxa de personal de fora | O convênio define se os personais da DEGRAU podem atender lá dentro e em que condições |
+| Responsabilidade técnica dentro da academia | O treino é da DEGRAU (CREF do Eduardo); a segurança do espaço e dos aparelhos é da academia (o CREF dela). Escrever isso no convênio |
+| Lesão dentro da academia | Cada um responde pelo que é seu; seguro de responsabilidade civil dos dois lados |
+| Dados dos alunos (LGPD) | Nada é compartilhado sem o consentimento do aluno; a academia só recebe nome e cupom de quem se matricular |
+| Concorrência com Wellhub e TotalPass na mesma academia | Conferir se a academia tem cláusula de exclusividade com eles (a confirmar caso a caso) |
+| O B2C perder alunos se a academia der a DEGRAU de graça | Na opção 3, o acesso dura só enquanto o aluno estiver matriculado e não inclui os planos com acompanhamento |
+| Conflito de interesse do Eduardo, que tem alunos presenciais | Saber se ele tem estúdio próprio ou parceria com alguma academia antes de convidar concorrentes dele |
+| Comissão escondida do aluno | Deixar claro no app que a DEGRAU tem parceria com a academia (transparência, CDC) |
+
+**Piloto sugerido:** 3 academias de bairro em Joinville, perto dos alunos do Eduardo, a partir de fev/27, com isenção de matrícula para o aluno DEGRAU e comissão por indicação. Medir matrículas, quantos continuam treinando e quanto a academia ganhou.
+
+**Decisões:**
+1. Aprovar o piloto com 3 academias.
+2. Quais academias convidar (o Eduardo sugere).
+3. Com comissão por indicação ou só desconto para o aluno no começo.
