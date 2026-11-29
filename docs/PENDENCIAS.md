@@ -1,0 +1,21 @@
+# DEGRAU · Pendências (atualizado em 29/11/2026)
+
+## Canva (pasta "DEGRAU – Kit visual") · atualizar quando houver créditos de IA
+- [ ] **Guia de marca**: trocar o lema "Um degrau por vez." por **"DEGRAU · um por vez."** (capa e slide do logo).
+- [ ] **Logo**: incluir a assinatura "um por vez." embaixo do nome.
+- [ ] **Guia de marca**: incluir "onde você estiver: casa, academia, hotel, parque" no conceito.
+- [ ] **6 modelos de post**: trocar "Casa ou academia" por "Casa, academia ou hotel" e a data do desafio/abertura (abertura 12/12 às 9h; desafio 04/01).
+- [ ] **Carrossel "5 erros"**: conferir data e chamada final.
+- [ ] Gerar as 3 peças que faltaram por falta de crédito: **modelos de Stories**, **capas dos destaques** e **capa de Reels** (hoje existem versões feitas fora do Canva em degrau.fit/conteudo).
+- [ ] Cadastrar o **Brand Kit** no Canva (verde-limão #C8F135, grafite #15171C, off-white #F5F5F0, Archivo Black + Inter, logo).
+- [ ] Vídeos com os personagens do guia (rapaz na escada e moça do agachamento) para os Reels 🎥, com aprovação do Eduardo.
+
+## Até 09/12 (reunião de decisão)
+- [ ] Eduardo cria conta, entra como Técnico e aprova as planilhas do Degrau 1.
+- [ ] Contador: CNAEs, regime, CREF da G3 e NFS-e.
+- [ ] Asaas de verdade no CNPJ da G3 e zerar os dados de teste.
+- [ ] Termos e privacidade: preencher razão social, CNPJ, endereço, e-mails e DPO; revisão do advogado.
+- [ ] Supabase: Site URL = https://degrau.fit e Redirect URLs = https://degrau.fit/**.
+- [ ] E-mail @degrau.fit (Google Workspace, código TXT).
+- [ ] Gravação dos Reels de exercício (R1 a R7) até 20/12.
+- [ ] Acesso grátis automático do Desafio Sobe 21 (cortesia até 24/01).
