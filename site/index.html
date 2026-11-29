@@ -38,6 +38,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
 .btn.sm{padding:10px 18px;font-size:14px}
+@media (max-width:520px){nav .btn.sm{display:none} nav .wrap{gap:12px}}
 /* hero */
 .hero{padding:72px 0 96px;border-top:0;position:relative;overflow:hidden}
 .hero .badge{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
@@ -103,6 +104,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--gray);font-si
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .note{font-size:13px;color:var(--gray);margin-top:14px}
 </style>
+<link rel="alternate" hreflang="pt-BR" href="https://degrau.fit/">
+<link rel="alternate" hreflang="en" href="https://degrau.fit/en/">
+<link rel="alternate" hreflang="fr" href="https://degrau.fit/fr/">
+<link rel="alternate" hreflang="de" href="https://degrau.fit/de/">
 </head>
 <body>
 
@@ -112,7 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>
       DEGRAU
     </a>
-    <a class="btn sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista</a>
+    <span style="display:flex;gap:14px;align-items:center"><span class="langs" style="display:flex;gap:10px;align-items:center"><a href="/" hreflang="pt" style="color:#C8F135;font-weight:800;text-decoration:none;font-size:13px">PT</a><a href="/en/" hreflang="en" style="color:#9AA0A8;text-decoration:none;font-size:13px">EN</a><a href="/fr/" hreflang="fr" style="color:#9AA0A8;text-decoration:none;font-size:13px">FR</a><a href="/de/" hreflang="de" style="color:#9AA0A8;text-decoration:none;font-size:13px">DE</a></span><a class="btn sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista</a></span>
   </div>
 </nav>
 

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gründerliste · DEGRAU</title>
+<meta name="description" content="Trag dich in die DEGRAU-Gründerliste ein und mach ab dem 4. Januar 2027 bei der kostenlosen Sobe-21-Challenge mit.">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:32px 20px 64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--off);font-family:"Archivo Black";font-size:22px;margin-bottom:40px}
+.logo svg{height:24px}
+h1{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:clamp(36px,8vw,52px);line-height:1.02;margin-bottom:16px}
+.hl{color:var(--lime)}
+.lead{color:#C4C8CE;margin-bottom:28px}
+ul.perks{list-style:none;display:grid;gap:8px;margin-bottom:32px;color:#C4C8CE;font-size:15px}
+ul.perks li::before{content:"↗ ";color:var(--lime);font-weight:700}
+form{display:grid;gap:18px;background:var(--graf2);border:1px solid var(--line);border-radius:20px;padding:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--lime)}
+.opt{font-weight:400;color:var(--gray);font-size:13px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#C4C8CE}
+.chk input{margin-top:4px;accent-color:var(--lime);width:18px;height:18px;flex:none}
+button{background:var(--lime);color:var(--graf);font:700 17px Inter,sans-serif;border:0;border-radius:999px;padding:16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.msg{border-radius:14px;padding:16px;font-weight:600;display:none}
+.msg.ok{display:block;background:var(--lime);color:var(--graf)}
+.msg.err{display:block;background:#3a1d14;color:#FFB79A}
+.done h1{margin-top:8px}
+.small{font-size:13px;color:var(--gray);margin-top:16px}
+a{color:var(--lime)}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://degrau.fit/lista">
+<link rel="alternate" hreflang="en" href="https://degrau.fit/en/lista">
+<link rel="alternate" hreflang="fr" href="https://degrau.fit/fr/lista">
+<link rel="alternate" hreflang="de" href="https://degrau.fit/de/lista">
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="/de/">
+    <svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>
+    DEGRAU
+  </a>
+  <div style="margin:-24px 0 24px"><span class="langs" style="display:flex;gap:10px;align-items:center"><a href="/lista" hreflang="pt" style="color:#9AA0A8;text-decoration:none;font-size:13px">PT</a><a href="/en/lista" hreflang="en" style="color:#9AA0A8;text-decoration:none;font-size:13px">EN</a><a href="/fr/lista" hreflang="fr" style="color:#9AA0A8;text-decoration:none;font-size:13px">FR</a><a href="/de/lista" hreflang="de" style="color:#C8F135;font-weight:800;text-decoration:none;font-size:13px">DE</a></span></div>
+
+  <div id="intro">
+    <h1>Gründer- <span class="hl">liste</span></h1>
+    <p class="lead">Start am 12. Dezember. Wer auf der Liste steht, erfährt es zuerst.</p>
+    <ul class="perks">
+      <li>Kostenlose Sobe-21-Challenge ab 4. Januar</li>
+      <li>Vorrang bei den 50 Plätzen zum Gründerpreis</li>
+      <li>Unverbindlich: Die Liste ist kein Abo</li>
+    </ul>
+  </div>
+
+  <form id="f" novalidate>
+    <label>Dein Name
+      <input type="text" name="nome" autocomplete="name" required minlength="2" maxlength="120">
+    </label>
+    <label>E-mail
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>WhatsApp <span class="opt">mit Vorwahl (optional, für Challenge-Infos)</span>
+      <input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(47) 99999-9999">
+    </label>
+    <label>Wo wirst du am meisten trainieren?
+      <select name="local_treino" required>
+        <option value="">Auswählen…</option>
+        <option value="casa_sem_equipamento">Zu Hause, ohne Geräte</option>
+        <option value="casa_com_equipamento">Zu Hause, mit Hanteln oder Band</option>
+        <option value="academia">Im Fitnessstudio</option>
+        <option value="viagem_hotel">Ich reise viel (Hotel)</option>
+        <option value="ar_livre">Draußen (Park)</option>
+        <option value="varia">Wechselnd</option>
+      </select>
+    </label>
+    <label>Dein Hauptziel
+      <select name="objetivo" required>
+        <option value="">Auswählen…</option>
+        <option value="emagrecer">Abnehmen</option>
+        <option value="fortalecer">Stärker werden</option>
+        <option value="os_dois">Beides</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" name="quer_desafio" checked> Ich will bei der Sobe-21-Challenge mitmachen (kostenlos)</label>
+    <label class="chk"><input type="checkbox" name="aceite" required> Ich bin einverstanden, dass DEGRAU mich per E-Mail und WhatsApp zum Start kontaktiert. Ich kann mich jederzeit austragen. <a href="/privacidade" target="_blank">Datenschutz (PT)</a></label>
+    <div id="msg" class="msg" role="alert"></div>
+    <button id="b" type="submit">Eintragen →</button>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <div class="msg ok">Fertig! Du stehst auf der Gründerliste. 🎉</div>
+    <h1>Jetzt nur noch <span class="hl">aufsteigen.</span></h1>
+    <p class="lead">Wir sagen dir zuerst Bescheid. Folge uns bis dahin auf Instagram für Trainings und Tipps.</p>
+    <p><a href="https://www.instagram.com/degrau.fit" target="_blank" rel="noopener">@degrau.fit folgen →</a></p>
+  </div>
+
+  <p class="small">Deine Daten werden nur genutzt, um dich über den Start von DEGRAU zu informieren, und nicht weitergegeben. Fachlich verantwortlich: Eduardo Geremias Lopes · CREF3/SC 009244.</p>
+</div>
+
+<script>
+(function(){
+  var URL_RPC = "https://qfqfohsjrjvowryovldz.supabase.co/rest/v1/rpc/fn_lista_espera_inscrever";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmcWZvaHNqcmp2b3dyeW92bGR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTA4MTUsImV4cCI6MjExMTQ4NjgxNX0.6Lrqr89Do1pGp4dGHH5N9BHJjcWk-3Ub08cp3dzhSWo";
+  var q = new URLSearchParams(location.search);
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), b = document.getElementById('b');
+  function erro(t){ msg.className = 'msg err'; msg.textContent = t; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    var d = new FormData(f);
+    var nome = (d.get('nome')||'').trim(), email = (d.get('email')||'').trim();
+    var zap = (d.get('whatsapp')||'').replace(/\D/g,'');
+    if (nome.length < 2) return erro('Bitte gib deinen Namen ein.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro('Bitte prüfe die E-Mail.');
+    if (zap && (zap.length < 10 || zap.length > 13)) return erro('Bitte prüfe die WhatsApp-Nummer.');
+    if (!d.get('local_treino')) return erro('Wähle, wo du trainierst.');
+    if (!d.get('objetivo')) return erro('Wähle dein Ziel.');
+    if (!d.get('aceite')) return erro('Bitte bestätige die Einwilligung.');
+    b.disabled = true; b.textContent = 'Wird gesendet…';
+    fetch(URL_RPC, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'apikey': KEY, 'Authorization': 'Bearer ' + KEY},
+      body: JSON.stringify({
+        p_nome: nome, p_email: email, p_whatsapp: zap || null,
+        p_local_treino: d.get('local_treino'), p_objetivo: d.get('objetivo'),
+        p_quer_desafio: !!d.get('quer_desafio'), p_aceite: true,
+        p_origem: q.get('origem') || document.referrer || null,
+        p_utm_source: q.get('utm_source'), p_utm_medium: q.get('utm_medium'),
+        p_utm_campaign: q.get('utm_campaign'), p_utm_content: q.get('utm_content')
+      })
+    }).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      f.hidden = true; document.getElementById('intro').hidden = true;
+      document.getElementById('done').hidden = false; window.scrollTo(0,0);
+    }).catch(function(){
+      erro('Senden ist gerade nicht möglich. Versuch es gleich nochmal oder schreib uns auf Instagram @degrau.fit.');
+      b.disabled = false; b.textContent = 'Eintragen →';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEGRAU · L'entraînement en ligne qui monte avec vous</title>
+<meta name="description" content="Entraînement en ligne par abonnement, où que vous soyez : à la maison, à la salle, à l'hôtel ou au parc. Un programme à votre niveau qui change toutes les 4 semaines. Ouverture le 12 décembre à 9 h (heure de Brasília).">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="DEGRAU · une marche à la fois.">
+<meta property="og:description" content="L'entraînement en ligne qui monte avec vous. Ouverture le 12 décembre.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3,.display{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,104px)}
+h2{font-size:clamp(32px,5.5vw,60px);margin-bottom:20px}
+h3{font-size:22px;margin-bottom:8px}
+.hl{color:var(--lime)}
+.lead{color:#C4C8CE;font-size:clamp(18px,2.2vw,21px);max-width:620px}
+.kicker{color:var(--lime);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(21,23,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Archivo Black";font-size:22px}
+.logo svg{height:24px;width:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--graf);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
+.btn.sm{padding:10px 18px;font-size:14px}
+@media (max-width:520px){nav .btn.sm{display:none} nav .wrap{gap:12px}}
+/* hero */
+.hero{padding:72px 0 96px;border-top:0;position:relative;overflow:hidden}
+.hero .badge{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.hero .lead{margin:24px 0 36px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.stairs{position:absolute;right:-20px;bottom:0;display:flex;align-items:flex-end;gap:14px;opacity:.95;pointer-events:none}
+.stairs span{display:block;width:clamp(36px,6vw,84px);border-radius:12px 12px 0 0;background:var(--graf2)}
+.stairs span:last-child{background:var(--lime)}
+@media (max-width:760px){.stairs{opacity:.25}}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;color:var(--gray);font-size:15px}
+.facts b{display:block;color:var(--off);font-size:20px}
+/* grids */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card p{color:#B9BDC4}
+.num{font-family:"Archivo Black";color:var(--lime);font-size:15px;margin-bottom:14px;letter-spacing:.1em}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin-top:36px}
+.lv{background:var(--graf2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.lv b{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(13px,1.6vw,18px)}
+.lv small{color:var(--gray);font-size:12px}
+.lv:nth-child(1){height:120px}.lv:nth-child(2){height:170px}.lv:nth-child(3){height:220px}.lv:nth-child(4){height:270px}
+.lv:nth-child(5){height:320px;background:var(--lime);color:var(--graf);border-color:var(--lime)}.lv:nth-child(5) small{color:#3a4010}
+.lv-desc{margin-top:20px;color:var(--gray);font-size:15px}
+@media (max-width:640px){.levels{grid-template-columns:1fr;align-items:stretch}.lv{height:auto!important;flex-direction:row;justify-content:space-between;align-items:center}}
+/* cycle */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.week{border-top:4px solid var(--line);padding-top:18px}
+.week:nth-child(3){border-color:var(--lime)}
+.week span{color:var(--gray);font-size:14px;font-weight:600}
+/* challenge */
+.challenge{background:var(--lime);color:var(--graf);border-radius:28px;padding:clamp(32px,6vw,64px);display:grid;gap:24px}
+.challenge .lead{color:#2B2F14}
+.challenge .btn{background:var(--graf);color:var(--lime)}
+.date{display:inline-block;background:var(--graf);color:var(--lime);font-family:"Archivo Black";padding:10px 18px;border-radius:12px;font-size:20px}
+/* plans */
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan .price{font-family:"Archivo Black";font-size:40px}
+.plan .price small{font-family:Inter;font-size:15px;color:var(--gray);font-weight:500}
+.plan ul{list-style:none;display:grid;gap:8px;color:#C4C8CE;font-size:15px}
+.plan li::before{content:"↗ ";color:var(--lime);font-weight:700}
+.plan.feat{border-color:var(--lime);position:relative}
+.tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--graf);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.founder{margin-top:20px;border:1.5px dashed var(--lime);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* coach */
+.coach{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.avatar{width:140px;height:140px;border-radius:50%;background:var(--graf2);border:3px solid var(--lime);display:grid;place-items:center;font-family:"Archivo Black";font-size:44px;color:var(--lime)}
+.cref{display:inline-block;margin-top:14px;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+@media (max-width:640px){.coach{grid-template-columns:1fr}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#B9BDC4;margin-top:10px;max-width:760px}
+/* final */
+.final{text-align:center}
+.final .lead{margin:16px auto 32px}
+.final .cta-row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--gray);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.note{font-size:13px;color:var(--gray);margin-top:14px}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://degrau.fit/">
+<link rel="alternate" hreflang="en" href="https://degrau.fit/en/">
+<link rel="alternate" hreflang="fr" href="https://degrau.fit/fr/">
+<link rel="alternate" hreflang="de" href="https://degrau.fit/de/">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="DEGRAU">
+      <svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>
+      DEGRAU
+    </a>
+    <span style="display:flex;gap:14px;align-items:center"><span class="langs" style="display:flex;gap:10px;align-items:center"><a href="/" hreflang="pt" style="color:#9AA0A8;text-decoration:none;font-size:13px">PT</a><a href="/en/" hreflang="en" style="color:#9AA0A8;text-decoration:none;font-size:13px">EN</a><a href="/fr/" hreflang="fr" style="color:#C8F135;font-weight:800;text-decoration:none;font-size:13px">FR</a><a href="/de/" hreflang="de" style="color:#9AA0A8;text-decoration:none;font-size:13px">DE</a></span><a class="btn sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Rejoindre la liste</a></span>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <span class="badge">Ouverture · samedi 12 décembre, 9 h</span>
+    <h1>L'entraînement qui <span class="hl">monte</span><br>avec vous.</h1>
+    <p class="lead">Entraînement en ligne par abonnement, où que vous soyez : à la maison, à la salle, à l'hôtel ou au parc. Vous commencez à votre niveau et, toutes les 4 semaines, vous montez d'une marche. <strong>Une marche à la fois.</strong></p>
+    <div class="cta-row">
+      <a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Rejoindre la liste des fondateurs →</a>
+      <a class="btn ghost" href="#como-funciona">Comment ça marche</a>
+    </div>
+    <div class="facts">
+      <div><b>20 à 45 min</b>par séance</div>
+      <div><b>Où que vous soyez</b>maison, salle, hôtel</div>
+      <div><b>Nouveau programme</b>toutes les 4 semaines</div>
+      <div><b>CREF3/SC 009244</b>responsable technique</div>
+    </div>
+  </div>
+  <div class="stairs" aria-hidden="true"><span style="height:90px"></span><span style="height:170px"></span><span style="height:250px"></span><span style="height:330px"></span></div>
+</header>
+
+<section id="por-que">
+  <div class="wrap">
+    <p class="kicker">Pourquoi DEGRAU</p>
+    <h2>Vous n'abandonnez pas par <span class="hl">paresse.</span></h2>
+    <p class="lead">Vous abandonnez parce que vous commencez trop fort, sans plan, et que vous mesurez tout sur la balance. DEGRAU est faite pour ceux qui ont déjà commencé et arrêté plusieurs fois.</p>
+    <div class="grid g3" style="margin-top:40px">
+      <div class="card"><p class="num">01</p><h3>À votre niveau</h3><p>Pas d'entraînement d'athlète pour les débutants. Vous apprenez le mouvement avant d'augmenter la charge.</p></div>
+      <div class="card"><p class="num">02</p><h3>Où que vous soyez</h3><p>À la maison, à la salle, à l'hôtel ou au parc. En voyage ? Passez à la séance du jour sans matériel, sur la même marche. De 20 à 45 minutes.</p></div>
+      <div class="card"><p class="num">03</p><h3>Toujours en progrès</h3><p>Toutes les 4 semaines, l'entraînement change, au bon moment. C'est ainsi que le corps continue de répondre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <p class="kicker">Comment ça marche</p>
+    <h2>5 étapes <span class="hl">simples</span></h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><p class="num">ÉTAPE 1</p><h3>Test de niveau</h3><p>9 questions, 3 minutes : objectif, expérience, lieu d'entraînement, temps disponible et santé.</p></div>
+      <div class="card"><p class="num">ÉTAPE 2</p><h3>La séance de votre marche</h3><p>Votre programme est conçu pour votre niveau et pour l'endroit où vous vous entraînez.</p></div>
+      <div class="card"><p class="num">ÉTAPE 3</p><h3>Vidéo de chaque exercice</h3><p>De face et de profil, avec l'erreur la plus fréquente et les versions plus facile et plus difficile.</p></div>
+      <div class="card"><p class="num">ÉTAPE 4</p><h3>Bilan hebdomadaire</h3><p>1 minute par semaine : séances faites, charge, tour de taille, fatigue et douleur. Nous suivons votre évolution.</p></div>
+      <div class="card"><p class="num">ÉTAPE 5</p><h3>Un nouveau programme toutes les 4 semaines</h3><p>Plus exigeant, au bon niveau pour vous. Sans stagner et sans vous blesser.</p></div>
+      <div class="card" style="background:transparent;border-style:dashed"><p class="num">DANS L'APPLI</p><h3>Tout sur votre téléphone</h3><p>Séance du jour, chronomètre, suivi des charges et graphique de votre évolution. S'installe directement depuis le navigateur du téléphone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="degraus">
+  <div class="wrap">
+    <p class="kicker">Les 5 marches</p>
+    <h2>Vous commencez là où vous êtes.<br><span class="hl">Et vous montez quand vous êtes prêt.</span></h2>
+    <div class="levels">
+      <div class="lv"><small>Marche 1</small><b>Base</b></div>
+      <div class="lv"><small>Marche 2</small><b>Rythme</b></div>
+      <div class="lv"><small>Marche 3</small><b>Force</b></div>
+      <div class="lv"><small>Marche 4</small><b>Performance</b></div>
+      <div class="lv"><small>Marche 5</small><b>Sommet</b></div>
+    </div>
+    <p class="lv-desc">De votre toute première séance jusqu'à la périodisation complète. Pour monter, vous terminez les cycles et réussissez un test simple de force et de régularité.</p>
+
+    <h3 style="margin-top:64px">Chaque marche est un cycle de 4 semaines</h3>
+    <div class="weeks">
+      <div class="week"><span>Semaine 1</span><h3>Apprendre</h3><p class="lv-desc" style="margin:0">Charge légère, priorité à la technique.</p></div>
+      <div class="week"><span>Semaine 2</span><h3>Progresser</h3><p class="lv-desc" style="margin:0">Un peu plus de volume.</p></div>
+      <div class="week"><span>Semaine 3</span><h3>Se dépasser</h3><p class="lv-desc" style="margin:0">La semaine la plus intense du cycle.</p></div>
+      <div class="week"><span>Semaine 4</span><h3>Récupérer</h3><p class="lv-desc" style="margin:0">Le corps assimile. Ensuite, nouvelle marche.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="desafio">
+  <div class="wrap">
+    <div class="challenge">
+      <p class="kicker" style="color:#2B2F14">Gratuit</p>
+      <h2 style="margin:0">Défi Sobe 21</h2>
+      <p class="lead">21 jours d'entraînement guidé, gratuits, pour commencer 2027 en montant la première marche. À la maison, sans matériel.</p>
+      <div><span class="date">Début le 4 janvier 2027</span></div>
+      <div><a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Je participe →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="wrap">
+    <p class="kicker">Formules</p>
+    <h2>Choisissez votre <span class="hl">rythme</span></h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card plan">
+        <h3>Essentiel</h3>
+        <div class="price">R$ 49,90 <small>/mois</small></div>
+        <ul><li>Le programme de votre marche</li><li>Nouveau toutes les 4 semaines</li><li>Vidéos de tous les exercices</li><li>Bilans et graphiques d'évolution</li></ul>
+        <a class="btn" href="/app?lang=fr&plano=essencial" style="justify-content:center">S'abonner</a>
+      </div>
+      <div class="card plan feat">
+        <span class="tag">Le plus complet</span>
+        <h3>Accompagné</h3>
+        <div class="price">R$ 119 <small>/mois</small></div>
+        <ul><li>Tout l'Essentiel</li><li>Ajustement du programme toutes les 2 semaines par un professionnel</li><li>Questions par WhatsApp, réponse sous 24 h</li></ul>
+        <a class="btn" href="/app?lang=fr&plano=acompanhado" style="justify-content:center">S'abonner</a>
+      </div>
+      <div class="card plan">
+        <h3>Premium</h3>
+        <div class="price">R$ 249 <small>/mois</small></div>
+        <ul><li>Tout l'Accompagné</li><li>Appel vidéo mensuel de 30 min</li><li>Correction de l'exécution par vidéo</li></ul>
+        <a class="btn" href="/app?lang=fr&plano=premium" style="justify-content:center">S'abonner</a>
+      </div>
+    </div>
+    <div class="founder">
+      <div><strong class="hl">50 places fondateur :</strong> Essentiel à <strong>39,90 R$/mois</strong> tant que vous gardez l'abonnement.</div>
+      <a class="btn sm" href="/app?lang=fr&plano=fundador">Réserver ma place</a>
+    </div>
+    <p class="note">Prix en réais brésiliens (BRL). Pour l'instant, le paiement n'est disponible qu'au Brésil (carte brésilienne ou Pix, via Asaas) ; hors du Brésil, rejoignez la liste et nous vous préviendrons. Sans engagement : résiliable à tout moment, avec 7 jours de rétractation et remboursement intégral. L'appli est pour l'instant en portugais.</p>
+  </div>
+</section>
+
+<section id="quem">
+  <div class="wrap coach">
+    <div class="avatar" aria-hidden="true">EL</div>
+    <div>
+      <p class="kicker">Qui est derrière</p>
+      <h2 style="margin-bottom:12px">Eduardo Geremias Lopes</h2>
+      <p class="lead">Professionnel de l'éducation physique et responsable technique de DEGRAU. Chaque programme, exercice et règle de progression passe par lui avant de vous parvenir.</p>
+      <span class="cref">CREF3/SC 009244</span>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>Questions <span class="hl">fréquentes</span></h2>
+    <details><summary>Je débute. DEGRAU est-elle pour moi ?</summary><p>Oui. La Marche 1 est faite pour ceux qui ne se sont jamais entraînés ou qui reprennent après une longue pause. Vous commencez doucement, apprenez le mouvement et ne montez que lorsque vous êtes prêt.</p></details>
+    <details><summary>Faut-il une salle ou du matériel ?</summary><p>Non. Il y a des séances sans matériel, avec haltères ou élastique, et en salle. Vous choisissez lors du test de niveau.</p></details>
+    <details><summary>Et quand je voyage ?</summary><p>Vous restez sur votre marche. Dans l'appli, touchez « Je voyage » et la séance du jour devient une version sans matériel pour la chambre d'hôtel, ou une version pour la salle de l'hôtel. Sans perdre votre série.</p></details>
+    <details><summary>Combien de temps par jour ?</summary><p>De 20 à 45 minutes, 2 à 5 fois par semaine. Vous indiquez votre temps disponible et la séance s'adapte.</p></details>
+    <details><summary>Combien de kilos promettez-vous ?</summary><p>Nous ne promettons ni kilos ni délais, car chaque corps réagit à son rythme. Nous garantissons un programme qui évolue avec vous et le suivi de vos progrès : force, mensurations, énergie et régularité.</p></details>
+    <details><summary>Y a-t-il un régime ?</summary><p>DEGRAU s'occupe de l'entraînement. Un plan alimentaire individuel relève d'un nutritionniste. Dans nos contenus, nous parlons d'habitudes générales : sommeil, eau et vraie nourriture.</p></details>
+    <details><summary>J'ai une douleur, une blessure ou un problème de santé. Puis-je participer ?</summary><p>Avant de commencer, chaque membre répond à un questionnaire d'aptitude à l'activité physique (Q-AAP). En cas de signal d'alerte, un avis médical est nécessaire avant de commencer.</p></details>
+    <details><summary>Puis-je résilier quand je veux ?</summary><p>Oui. Les formules mensuelles sont sans engagement et la résiliation se fait dans l'appli. Pendant les 7 premiers jours, vous avez droit à un remboursement intégral.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>DEGRAU. <span class="hl">Une marche à la fois.</span></h2>
+    <p class="lead">Ouverture le 12 décembre. Rejoignez la liste pour être prévenu en premier, avec le tarif fondateur.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Rejoindre la liste →</a>
+      <a class="btn ghost" href="https://www.instagram.com/degrau.fit" target="_blank" rel="noopener">Suivre @degrau.fit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 DEGRAU · Entraînement en ligne<br>Responsable technique : Eduardo Geremias Lopes · CREF3/SC 009244 (Brésil)</div>
+    <div>Les conseils de ce site sont généraux et ne remplacent pas un avis médical ou professionnel individuel.<br><a href="/termos">Conditions d'utilisation (PT)</a> · <a href="/privacidade">Confidentialité (PT)</a></div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
