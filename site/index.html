@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEGRAU · Treino online que sobe com você</title>
+<meta name="description" content="Treino online por assinatura, em casa ou na academia. Planilha do seu nível que muda a cada 4 semanas. Lançamento em janeiro de 2027.">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="DEGRAU · um por vez.">
+<meta property="og:description" content="Treino online que sobe com você. Lançamento em janeiro de 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3,.display{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,104px)}
+h2{font-size:clamp(32px,5.5vw,60px);margin-bottom:20px}
+h3{font-size:22px;margin-bottom:8px}
+.hl{color:var(--lime)}
+.lead{color:#C4C8CE;font-size:clamp(18px,2.2vw,21px);max-width:620px}
+.kicker{color:var(--lime);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(21,23,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Archivo Black";font-size:22px}
+.logo svg{height:24px;width:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--graf);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
+.btn.sm{padding:10px 18px;font-size:14px}
+/* hero */
+.hero{padding:72px 0 96px;border-top:0;position:relative;overflow:hidden}
+.hero .badge{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.hero .lead{margin:24px 0 36px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.stairs{position:absolute;right:-20px;bottom:0;display:flex;align-items:flex-end;gap:14px;opacity:.95;pointer-events:none}
+.stairs span{display:block;width:clamp(36px,6vw,84px);border-radius:12px 12px 0 0;background:var(--graf2)}
+.stairs span:last-child{background:var(--lime)}
+@media (max-width:760px){.stairs{opacity:.25}}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;color:var(--gray);font-size:15px}
+.facts b{display:block;color:var(--off);font-size:20px}
+/* grids */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card p{color:#B9BDC4}
+.num{font-family:"Archivo Black";color:var(--lime);font-size:15px;margin-bottom:14px;letter-spacing:.1em}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin-top:36px}
+.lv{background:var(--graf2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.lv b{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(13px,1.6vw,18px)}
+.lv small{color:var(--gray);font-size:12px}
+.lv:nth-child(1){height:120px}.lv:nth-child(2){height:170px}.lv:nth-child(3){height:220px}.lv:nth-child(4){height:270px}
+.lv:nth-child(5){height:320px;background:var(--lime);color:var(--graf);border-color:var(--lime)}.lv:nth-child(5) small{color:#3a4010}
+.lv-desc{margin-top:20px;color:var(--gray);font-size:15px}
+@media (max-width:640px){.levels{grid-template-columns:1fr;align-items:stretch}.lv{height:auto!important;flex-direction:row;justify-content:space-between;align-items:center}}
+/* cycle */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.week{border-top:4px solid var(--line);padding-top:18px}
+.week:nth-child(3){border-color:var(--lime)}
+.week span{color:var(--gray);font-size:14px;font-weight:600}
+/* challenge */
+.challenge{background:var(--lime);color:var(--graf);border-radius:28px;padding:clamp(32px,6vw,64px);display:grid;gap:24px}
+.challenge .lead{color:#2B2F14}
+.challenge .btn{background:var(--graf);color:var(--lime)}
+.date{display:inline-block;background:var(--graf);color:var(--lime);font-family:"Archivo Black";padding:10px 18px;border-radius:12px;font-size:20px}
+/* plans */
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan .price{font-family:"Archivo Black";font-size:40px}
+.plan .price small{font-family:Inter;font-size:15px;color:var(--gray);font-weight:500}
+.plan ul{list-style:none;display:grid;gap:8px;color:#C4C8CE;font-size:15px}
+.plan li::before{content:"↗ ";color:var(--lime);font-weight:700}
+.plan.feat{border-color:var(--lime);position:relative}
+.tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--graf);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.founder{margin-top:20px;border:1.5px dashed var(--lime);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* coach */
+.coach{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.avatar{width:140px;height:140px;border-radius:50%;background:var(--graf2);border:3px solid var(--lime);display:grid;place-items:center;font-family:"Archivo Black";font-size:44px;color:var(--lime)}
+.cref{display:inline-block;margin-top:14px;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+@media (max-width:640px){.coach{grid-template-columns:1fr}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#B9BDC4;margin-top:10px;max-width:760px}
+/* final */
+.final{text-align:center}
+.final .lead{margin:16px auto 32px}
+.final .cta-row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--gray);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.note{font-size:13px;color:var(--gray);margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="DEGRAU">
+      <svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>
+      DEGRAU
+    </a>
+    <a class="btn sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <span class="badge">Lançamento · janeiro de 2027</span>
+    <h1>Treino que <span class="hl">sobe</span><br>com você.</h1>
+    <p class="lead">Treino online por assinatura, em casa ou na academia. Você começa no seu nível e, a cada 4 semanas, sobe um degrau. <strong>Um por vez.</strong></p>
+    <div class="cta-row">
+      <a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Quero entrar na lista de fundadores →</a>
+      <a class="btn ghost" href="#como-funciona">Como funciona</a>
+    </div>
+    <div class="facts">
+      <div><b>20 a 45 min</b>por treino</div>
+      <div><b>Casa ou academia</b>você escolhe</div>
+      <div><b>Planilha nova</b>a cada 4 semanas</div>
+      <div><b>CREF3/SC 009244</b>responsável técnico</div>
+    </div>
+  </div>
+  <div class="stairs" aria-hidden="true"><span style="height:90px"></span><span style="height:170px"></span><span style="height:250px"></span><span style="height:330px"></span></div>
+</header>
+
+<section id="por-que">
+  <div class="wrap">
+    <p class="kicker">Por que a DEGRAU</p>
+    <h2>Você não desiste por <span class="hl">preguiça.</span></h2>
+    <p class="lead">Desiste porque começa forte demais, sem plano, e mede tudo pela balança. A DEGRAU foi feita para quem já começou e parou várias vezes.</p>
+    <div class="grid g3" style="margin-top:40px">
+      <div class="card"><p class="num">01</p><h3>No seu nível</h3><p>Nada de treino de atleta para quem está começando. Você aprende o movimento antes de aumentar a carga.</p></div>
+      <div class="card"><p class="num">02</p><h3>Na sua rotina</h3><p>Em casa, sem equipamento, ou na academia. De 20 a 45 minutos, de 2 a 5 dias por semana.</p></div>
+      <div class="card"><p class="num">03</p><h3>Sempre evoluindo</h3><p>A cada 4 semanas o treino muda, no ponto certo. É assim que o corpo continua respondendo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <p class="kicker">Como funciona</p>
+    <h2>5 passos <span class="hl">simples</span></h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><p class="num">PASSO 1</p><h3>Teste de nível</h3><p>9 perguntas, 3 minutos: objetivo, experiência, onde treina, quanto tempo tem e como está sua saúde.</p></div>
+      <div class="card"><p class="num">PASSO 2</p><h3>O treino do seu degrau</h3><p>Sua planilha chega montada para o seu nível e para o lugar onde você treina.</p></div>
+      <div class="card"><p class="num">PASSO 3</p><h3>Vídeo de cada exercício</h3><p>De frente e de lado, com o erro mais comum e as versões mais fácil e mais difícil.</p></div>
+      <div class="card"><p class="num">PASSO 4</p><h3>Check-in semanal</h3><p>1 minuto por semana: treinos feitos, carga, cintura, cansaço e dor. A gente acompanha a sua evolução.</p></div>
+      <div class="card"><p class="num">PASSO 5</p><h3>Planilha nova a cada 4 semanas</h3><p>Mais desafiadora, no ponto certo para você. Sem estacionar e sem se machucar.</p></div>
+      <div class="card" style="background:transparent;border-style:dashed"><p class="num">NO APP</p><h3>Tudo no celular</h3><p>Treino do dia, cronômetro, registro de carga e o gráfico da sua evolução. Instala direto pela tela do celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="degraus">
+  <div class="wrap">
+    <p class="kicker">Os 5 degraus</p>
+    <h2>Você começa onde está.<br><span class="hl">E sobe quando estiver pronto.</span></h2>
+    <div class="levels">
+      <div class="lv"><small>Degrau 1</small><b>Base</b></div>
+      <div class="lv"><small>Degrau 2</small><b>Ritmo</b></div>
+      <div class="lv"><small>Degrau 3</small><b>Força</b></div>
+      <div class="lv"><small>Degrau 4</small><b>Performance</b></div>
+      <div class="lv"><small>Degrau 5</small><b>Topo</b></div>
+    </div>
+    <p class="lv-desc">Do primeiro treino da vida até a periodização completa. Para subir, você completa os ciclos e passa num teste simples de força e constância.</p>
+
+    <h3 style="margin-top:64px">Cada degrau é um ciclo de 4 semanas</h3>
+    <div class="weeks">
+      <div class="week"><span>Semana 1</span><h3>Aprender</h3><p class="lv-desc" style="margin:0">Carga leve, foco na técnica.</p></div>
+      <div class="week"><span>Semana 2</span><h3>Somar</h3><p class="lv-desc" style="margin:0">Um pouco mais de volume.</p></div>
+      <div class="week"><span>Semana 3</span><h3>Desafiar</h3><p class="lv-desc" style="margin:0">A semana mais forte do ciclo.</p></div>
+      <div class="week"><span>Semana 4</span><h3>Recuperar</h3><p class="lv-desc" style="margin:0">O corpo assimila. Depois, degrau novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="desafio">
+  <div class="wrap">
+    <div class="challenge">
+      <p class="kicker" style="color:#2B2F14">Grátis</p>
+      <h2 style="margin:0">Desafio Sobe 21</h2>
+      <p class="lead">21 dias de treino guiado, de graça, para começar 2027 subindo o primeiro degrau. Em casa, sem equipamento.</p>
+      <div><span class="date">Começa 04/01/2027</span></div>
+      <div><a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Quero participar →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="wrap">
+    <p class="kicker">Planos</p>
+    <h2>Escolha o seu <span class="hl">ritmo</span></h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card plan">
+        <h3>Essencial</h3>
+        <div class="price">R$ 49,90 <small>/mês</small></div>
+        <ul><li>Planilha do seu degrau</li><li>Nova a cada 4 semanas</li><li>Vídeos de todos os exercícios</li><li>Check-in e gráficos de evolução</li></ul>
+      </div>
+      <div class="card plan feat">
+        <span class="tag">Mais completo</span>
+        <h3>Acompanhado</h3>
+        <div class="price">R$ 119 <small>/mês</small></div>
+        <ul><li>Tudo do Essencial</li><li>Ajuste do treino a cada 2 semanas pelo profissional</li><li>Dúvidas pelo WhatsApp em até 24h</li></ul>
+      </div>
+      <div class="card plan">
+        <h3>Premium</h3>
+        <div class="price">R$ 249 <small>/mês</small></div>
+        <ul><li>Tudo do Acompanhado</li><li>Videochamada mensal de 30 min</li><li>Correção de execução por vídeo</li></ul>
+      </div>
+    </div>
+    <div class="founder">
+      <div><strong class="hl">50 vagas de fundador:</strong> Essencial por <strong>R$ 39,90/mês</strong> enquanto mantiver a assinatura.</div>
+      <a class="btn sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Garantir minha vaga</a>
+    </div>
+    <p class="note">Também haverá plano anual. Valores de lançamento, sujeitos a confirmação na abertura das vendas. Sem fidelidade: cancele quando quiser, e com 7 dias de arrependimento com devolução integral.</p>
+  </div>
+</section>
+
+<section id="quem">
+  <div class="wrap coach">
+    <div class="avatar" aria-hidden="true">EL</div>
+    <div>
+      <p class="kicker">Quem está por trás</p>
+      <h2 style="margin-bottom:12px">Eduardo Geremias Lopes</h2>
+      <p class="lead">Profissional de Educação Física e responsável técnico da DEGRAU. Todos os planos, exercícios e regras de evolução passam pelo olhar dele antes de chegar até você.</p>
+      <span class="cref">CREF3/SC 009244</span>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <p class="kicker">Dúvidas</p>
+    <h2>Perguntas <span class="hl">frequentes</span></h2>
+    <details><summary>Sou iniciante. A DEGRAU serve para mim?</summary><p>Sim. O Degrau 1 foi feito justamente para quem nunca treinou ou está voltando depois de muito tempo. Você começa leve, aprende o movimento e só sobe quando estiver pronto.</p></details>
+    <details><summary>Preciso de academia ou de equipamento?</summary><p>Não. Há treinos para casa sem nenhum equipamento, para casa com halteres ou elástico e para academia. Você escolhe no teste de nível.</p></details>
+    <details><summary>Quanto tempo por dia?</summary><p>De 20 a 45 minutos, de 2 a 5 vezes por semana. Você informa o tempo que tem e o treino se adapta.</p></details>
+    <details><summary>Vocês prometem quantos quilos?</summary><p>Não prometemos quilos nem prazos, porque cada corpo responde num ritmo. O que garantimos é um plano que evolui com você e o acompanhamento da sua evolução: força, medidas, disposição e constância.</p></details>
+    <details><summary>Tem dieta?</summary><p>A DEGRAU cuida do treino. Plano alimentar individual é trabalho do nutricionista. Nos conteúdos falamos de hábitos gerais, como sono, água e comida de verdade.</p></details>
+    <details><summary>Tenho dor, lesão ou algum problema de saúde. Posso fazer?</summary><p>Antes de começar, todo aluno responde um questionário de prontidão para atividade física (PAR-Q). Se houver qualquer sinal de alerta, você precisa de liberação médica antes de iniciar.</p></details>
+    <details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade nos planos mensais, e o cancelamento é feito pelo próprio app. Nos primeiros 7 dias, você tem direito a arrependimento com devolução integral.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>DEGRAU. <span class="hl">Um por vez.</span></h2>
+    <p class="lead">Lançamento em janeiro de 2027. Entre na lista e seja avisado antes de todo mundo, com preço de fundador.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista pelo Instagram →</a>
+      <a class="btn ghost" href="https://www.instagram.com/degrau.fit" target="_blank" rel="noopener">Seguir @degrau.fit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 DEGRAU · Treino online<br>Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</div>
+    <div>As orientações deste site são gerais e não substituem avaliação médica ou profissional individual.</div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
