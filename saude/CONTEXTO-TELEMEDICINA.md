@@ -1,4 +1,4 @@
-# Contexto · Plataforma de telemedicina (nome provisório "DEGRAU Saúde")
+# Contexto · DEGRAU Cuida (telemedicina e saúde preventiva)
 Atualizado em 29/11/2026. Documento para levar a outra conversa ou projeto. Não trata do Eduardo nem da SCP da DEGRAU FIT.
 
 ## 1. O que é
@@ -6,7 +6,7 @@ Atualizado em 29/11/2026. Documento para levar a outra conversa ou projeto. Não
 - **Médica:** Dra. Marilena Celino Cavalcante, **CRM-SC 8733**, clínica geral, **sem RQE**.
 - **Ligação com a DEGRAU FIT** (treino on-line, degrau.fit): o aluno que marca alerta no questionário de saúde (PAR-Q) precisa de liberação médica, e a teleconsulta resolve isso dentro do app.
 - **Futuro:** serviços para empresas (indústria, comércio, transporte), começando por um piloto na Ícaro Express.
-- **Nome:** "DEGRAU Saúde" é provisório e o Rubens aceita outro. Há especialistas de marca estudando opções; ver a seção 9.
+- **Nome:** **DEGRAU Cuida**, aprovado pelo Rubens em 29/11/2026, com a assinatura "Cuidar antes. Um degrau por vez.". Estudo completo na seção 11.
 
 ## 2. Empresa e enquadramento
 - **Quem opera:** a SPE **DEGRAU FIT Ltda.** (nome a confirmar), com a **RGO Participações como sócia única** e capital de R$ 100 mil. A sede é no mesmo endereço da G3 Serviços, em Joinville/SC. O administrador é o Rubens Gonçalves de Oliveira Junior, que não é sócio.
@@ -262,3 +262,44 @@ Parecer preliminar. A validação final é do contador e de advogado com OAB/SC.
 - art. 111 da IN RFB 2.110/2022 (lista de cessão de mão de obra);
 - alíquotas e retenção de ISS de Joinville;
 - código NBS de psicologia e nutrição no Anexo III.
+
+---
+## 13. No ar em 29/11/2026 (ambiente de testes)
+
+**Páginas:**
+
+| Endereço | O que é |
+|---|---|
+| **degrau.fit/cuida** | página de apresentação |
+| **degrau.fit/cuida/app** | app do paciente: conta, dados com CPF, escolha do horário, termo de consentimento v1, pagamento pelo Asaas, questionário antes da consulta, minhas consultas e cancelamento |
+| **degrau.fit/cuida/medica** | painel da médica: agenda do dia, abrir horários, ficha com dados e questionário, prontuário (só acréscimo, com registro de acesso), link da sala e marcar como realizada, falta ou cancelada |
+
+**Funções do servidor (projeto degrau-saude):**
+- **cuida-pagamento:** cria a cobrança avulsa no Asaas, com externalReference "cuida:<consulta>". No cancelamento, apaga a cobrança pendente ou pede o estorno integral, conforme a regra.
+- **cuida-webhook:** confirma a consulta quando o pagamento entra. Se o pagamento chegar depois de a reserva vencer e o horário já tiver sido ocupado, faz o estorno automático.
+- O webhook da DEGRAU FIT passou a ignorar as cobranças "cuida:", para não misturar receitas.
+
+**Agenda de teste:** 90 horários (seg a sex, 14h às 17h, de 30/11 a 11/12).
+
+**Para funcionar de ponta a ponta, falta configurar:**
+1. **Segredos no Supabase degrau-saude** (Edge Functions → Secrets):
+   - ASAAS_API_KEY: a chave do sandbox, a mesma da DEGRAU;
+   - ASAAS_WEBHOOK_TOKEN: um token novo.
+2. **Webhook novo no Asaas sandbox:**
+   - URL: https://osysojtcgtlqqsctrbqh.supabase.co/functions/v1/cuida-webhook;
+   - token igual ao do item 1;
+   - eventos de Cobranças.
+3. **Supabase degrau-saude → Authentication → URL Configuration:**
+   - Site URL: https://degrau.fit/cuida/app;
+   - Redirect URLs: https://degrau.fit/**.
+4. **Contas:** a Dra. Marilena cria a conta em degrau.fit/cuida/app e o Rubens também; depois, ligar a conta dela ao cadastro de médica e a dele ao papel de gestor (feito pelo Claude, por SQL).
+
+**Próximas etapas:**
+1. Sala de vídeo integrada (hoje a médica cola um link de sala segura).
+2. Receita e atestado digitais com ICP-Brasil.
+3. Remarcação dentro do app.
+4. Estorno automático quando a médica cancela.
+5. Conferir no banco da DEGRAU FIT o "sou aluno" (hoje o paciente só declara).
+6. Lembretes por e-mail e WhatsApp.
+7. Painel do gestor.
+8. Ofertas para empresas.
