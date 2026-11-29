@@ -129,7 +129,40 @@ def cenas(W, H, k):
     return [(0, 3.2, c_abertura), (3.2, 6.6, c_preguica), (6.6, 10.0, c_porque), (10.0, 13.6, c_nivel),
             (13.6, 17.4, c_onde), (17.4, 21.4, c_sobe), (21.4, 24.8, c_cref), (24.8, 30.0, c_final)]
 
-def render(W, H, nome):
+FOTOS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video_fotos")
+FUNDOS = [(0, 3.2, "014"), (3.2, 6.6, "088"), (6.6, 10.0, "000"), (10.0, 13.6, "112"),
+          (13.6, 17.4, "112"), (17.4, 21.4, "012"), (21.4, 24.8, "114")]
+_cache = {}
+def fundo(W, H, t):
+    for a, b, n in FUNDOS:
+        if a <= t < b:
+            if n not in _cache:
+                _cache[n] = Image.open(os.path.join(FOTOS_DIR, f"img-{n}.png")).convert("RGB")
+            im = _cache[n]
+            p = (t - a) / (b - a)
+            z = 1.0 + 0.12 * p                      # zoom lento
+            esc = max(W / im.width, H / im.height) * z
+            nw, nh = int(im.width * esc), int(im.height * esc)
+            # foco: no vertical, centraliza na pessoa (terço central/direito da imagem)
+            fx = {"014": 0.55, "012": 0.55, "088": 0.45, "112": 0.55, "000": 0.75, "114": 0.6}[n]
+            x = int((nw - W) * fx + (p - 0.5) * 30)
+            y = int((nh - H) * 0.5)
+            img = im.resize((nw, nh), Image.LANCZOS).crop((x, y, x + W, y + H))
+            # escurece para o texto ler bem (mais embaixo e em cima)
+            if ("ov", W, H) not in _cache:
+                ov = Image.new("L", (W, H))
+                for yy in range(H):
+                    ov.paste(int(150 + 80 * abs(yy / H - 0.55) * 2), (0, yy, W, yy + 1))
+                _cache[("ov", W, H)] = ov
+            ov = _cache[("ov", W, H)]
+            img = Image.composite(Image.new("RGB", (W, H), GRAF), img, ov)
+            alpha = fade(t, a, b, 0.3)
+            if alpha < 1:
+                img = Image.blend(Image.new("RGB", (W, H), GRAF), img, alpha)
+            return img
+    return Image.new("RGB", (W, H), GRAF)
+
+def render(W, H, nome, fotos=False):
     k = min(W / 1080, H / 1920) if H > W else H / 1080 * 0.9
     sc = cenas(W, H, k)
     dur = 30.0
@@ -139,7 +172,7 @@ def render(W, H, nome):
                            "-movflags", "+faststart", path], stdin=subprocess.PIPE)
     for n in range(int(dur * FPS)):
         t = n / FPS
-        img = Image.new("RGB", (W, H), GRAF)
+        img = fundo(W, H, t) if fotos else Image.new("RGB", (W, H), GRAF)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         for a, b, fn in sc:
@@ -158,3 +191,4 @@ def render(W, H, nome):
     print("ok", path)
 
 render(1080, 1920, "DEGRAU-institucional-9x16.mp4")
+render(1080, 1920, "DEGRAU-institucional-pessoas-9x16.mp4", fotos=True)
