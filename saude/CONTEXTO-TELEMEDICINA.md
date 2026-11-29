@@ -115,3 +115,44 @@ Foram pedidos três estudos. Os resultados serão acrescentados aqui:
 1. Portfólio de serviços para empresas, com foco em prevenção: ginástica laboral, riscos psicossociais da NR-1, saúde do motorista, piloto na Ícaro.
 2. Riscos jurídicos e tributários do B2B: não virar plano de saúde, limites da médica sem RQE (não pode ser médica do trabalho do PCMSO, a confirmar), retenções, LGPD.
 3. Nome e marca ligados ao conceito DEGRAU, com identidade visual derivada.
+
+---
+## 10. Resultado do estudo 1 · Serviços para empresas (saúde preventiva)
+
+**Regras que valem para tudo**
+- **NR-7:** o responsável pelo PCMSO precisa ser **médico do trabalho**. A Dra. Marilena **não pode coordenar nem assinar o PCMSO**, mas **pode fazer o exame clínico e assinar o ASO como médica examinadora** dentro do PCMSO de um médico do trabalho parceiro. Certeza alta na regra; conferir a numeração dos itens no texto oficial.
+- **NR-1:** a parte de saúde mental (riscos psicossociais) entrou no PGR, com fiscalização desde **26/05/2026**.
+- **Lei 14.831/2024 (selo de saúde mental):** ainda sem regulamento final. Vender como "preparação para a certificação", nunca como "certificamos".
+- **Telemedicina (CFM 2.314/2022):** o atendimento presencial continua sendo a referência. Exige termo de consentimento e prontuário, e caso crônico precisa de acompanhamento presencial.
+
+**Portfólio** (preços estimados; cotar com concorrentes de Joinville antes de publicar)
+
+| # | Serviço | Quem faz | Preço de referência |
+|---|---|---|---|
+| 1 | Diagnóstico de saúde mental para o PGR (NR-1) | psicólogo parceiro (CRP) | R$ 3 mil a 15 mil por projeto, ou R$ 30 a 80 por funcionário |
+| 2 | Teleconsulta clínica como porta de entrada | Dra. Marilena | R$ 8 a 25 por pessoa/mês, ou R$ 90 a 180 a consulta |
+| 3 | Check-up preventivo e acompanhamento de pressão, diabetes e obesidade | médica, enfermagem e nutricionista parceiro | R$ 40 a 90 por pessoa na campanha; R$ 30 a 60/mês por pessoa em risco |
+| 4 | DEGRAU Movimento (ginástica laboral e treino no app) | educadores físicos (CREF) | R$ 680 a 1.000 por turma/mês; app R$ 10 a 30 por pessoa/mês |
+| 5 | Saúde do Motorista (sono, fadiga, alimentação, teleconsulta na estrada) | médica, educador físico e psicólogo | R$ 25 a 50 por motorista/mês |
+| 6 | Apoio emocional on-line | psicólogos parceiros | R$ 6 a 20 por pessoa/mês |
+| 7 | Palestras, SIPAT e campanhas | todos | R$ 800 a 3.000 por evento |
+| 8 | Exames ocupacionais (ASO) com médico do trabalho parceiro | parceiro coordena; Dra. Marilena examina | PCMSO R$ 3 a 10 por pessoa/mês; ASO R$ 50 a 120 |
+
+**Painel da empresa (LGPD)**
+- Só números agregados, com mínimo de 10 pessoas por recorte.
+- Nunca diagnóstico ou CID individual.
+- Consentimento separado do funcionário.
+
+**Piloto na Ícaro Express (90 dias, de 60 a 80 motoristas e pessoal de galpão)**
+- **Serviços:** 1, 2, 4 e 5, mais a campanha do 3.
+- **Metas:**
+  - diagnóstico de saúde mental em pelo menos 70% e incluído no PGR até o dia 45;
+  - rastreio de pressão, IMC e sono em pelo menos 80% dos motoristas;
+  - ginástica laboral com adesão de pelo menos 60% e queixa de dor 20% menor;
+  - faltas curtas 15% menores que no trimestre anterior;
+  - pelo menos 70% das teleconsultas resolvidas sem ir ao pronto-socorro;
+  - satisfação (NPS) de pelo menos 60.
+- **Cuidados:**
+  - contrato com preço de mercado, porque é venda entre empresas do grupo;
+  - dado de saúde individual nunca vai para o RH;
+  - o PCMSO da Ícaro continua com o médico do trabalho atual.
