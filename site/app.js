@@ -2,7 +2,7 @@
 (function () {
   var qs = location.search || '';
   document.querySelectorAll('a[href^="https://ig.me/m/degrau.fit"]').forEach(function (a) {
-    a.setAttribute('href', '/lista.html' + qs);
+    a.setAttribute('href', '/lista' + qs);
     a.removeAttribute('target');
   });
 })();
