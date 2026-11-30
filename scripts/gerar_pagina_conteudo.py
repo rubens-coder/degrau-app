@@ -129,7 +129,7 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 <li>Nunca prometa quilos ou prazos e nunca dê orientação de saúde ou dieta.</li>
 <li>Não altere textos técnicos (exercícios, saúde, CREF) nem configurações, senha ou pagamento da conta.</li>
 <li>Blocos marcados "AGUARDA OK DO EDUARDO" têm conteúdo técnico: só publique ou agende depois que o Rubens confirmar a aprovação do Eduardo.</li>
-<li>Reels: suba o arquivo .mp4 do bloco, use a capa indicada e escolha um áudio em alta da biblioteca do Instagram (volume baixo).</li>
+<li>Reels: suba o arquivo .mp4 do bloco e use a capa indicada. O vídeo já tem trilha própria da DEGRAU: mantenha o áudio original (não troque por música da biblioteca).</li>
 <li>Se algo der erro ou for diferente do esperado, pare e avise.</li>
 <li>Ao terminar cada bloco, diga "Publicado: bloco X" ou "Agendado: bloco X".</li>
 </ul>

@@ -81,7 +81,17 @@ def reel(nome, cards, fim, dur=2.4):
         last = out
     f += f"[{last}]fps=30,format=yuv420p[o]"
     cmd += ["-filter_complex", f, "-map", "[o]", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", os.path.join(A.OUT, nome + ".mp4")]
+    mudo = f"{tmp}/mudo.mp4"; cmd[-1] = mudo
     subprocess.run(cmd, check=True)
+    # trilha própria (scripts/trilha.py), sem música de terceiros
+    import trilha, wave, numpy as np
+    seg = sum(durs) - fade * (len(durs) - 1)
+    x = (trilha.gerar(seg, sum(map(ord, nome))) * 32767).astype(np.int16)
+    with wave.open(f"{tmp}/som.wav", "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(trilha.SR); w.writeframes(np.stack([x, x], 1).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mudo, "-i", f"{tmp}/som.wav", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+                    os.path.join(A.OUT, nome + ".mp4")], check=True)
     Image.open(arqs[0]).save(os.path.join(A.OUT, nome + "-capa.png"))
 
 reel("RA-preguica", [
