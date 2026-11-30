@@ -595,17 +595,17 @@ add_({ code: 'banco-lombar', group: 'costas', name: 'Banco de lombar (45°)', mu
     const H = P(A, 228, -45);
     const ta = 78;
     const pr = person({ hip: H, torsoAng: ta, front: -1, headTilt: 8, hand: P(P(H, 100, ta), 24, ta - 90), elbow: [1, -0.2], ankle: A, knee: [1, 1], footAng: 40, len: { th: 118, sh: 114, ua: 58, fa: 52 } });
-    const padC = P(P(H, 44, 45), 26, 225);
-    const padLow = P(padC, 22, 45);
+    const padC = P(P(H, 30, 135), 34, 45);
+    const padLow = P(padC, 30, 135);
     let s = floor(120, 600);
     s += tube([[A[0] + 4, A[1] + 16], [A[0] + 30, G]], 14) + tube([padLow, [padLow[0] + 10, G]], 16) + tube([[A[0] + 30, G - 30], [padLow[0] + 8, G - 30]], 10);
     s += lime([[A[0] - 22, A[1] - 4], [A[0] + 22, A[1] + 22]], 14);
-    s += pr.far;
-    s += pad(P(padC, 36, 225), P(padC, 36, 45), 28);
-    s += pr.body + pr.legN + pr.armN;
+    s += pr.far + pr.body + pr.legN;
+    s += pad(P(padC, 34, 135), P(padC, 22, -45), 30);
+    s += pr.armN;
     s += arcArrow(H, 190, 40, -38);
-    s += marker(1, padC, [300, 250]);
-    s += marker(2, [A[0] - 22, A[1] - 4], [130, 340]);
+    s += marker(1, P(padC, 30, 135), [318, 462]);
+    s += marker(2, [A[0] - 22, A[1] - 4], [120, 470]);
     return s;
   } });
 

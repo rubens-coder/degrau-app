@@ -8,7 +8,7 @@ Lista de 44 aparelhos e estações comuns nas academias brasileiras. Serve de ba
 Regras da lista:
 - Nomes genéricos, em português. Nenhum nome de modelo, marca ou logo de fabricante.
 - "Parecido com" diz só o **tipo de linha** que costuma ter aquele aparelho (por exemplo, linha de placas selecionáveis, linha articulada carregada com anilhas). Não promete modelo exato. Cada academia tem o seu, e o app precisa funcionar com qualquer um.
-- Desenhos marcados com ✏️ já têm protótipo em SVG.
+- Desenhos marcados com ✏️ já têm protótipo em SVG (hoje, todos). Prévia em `site/media/aparelhos/index.html`; os desenhos saem de `scripts/gerar_aparelhos.js`.
 
 Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução** (3 passos) · **Erro comum** · **Mais fácil / Mais difícil** · **Parecido com**.
 
@@ -24,7 +24,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** amplitude menor e carga leve. **Mais difícil:** unilateral (uma perna) ou pausa de 2 s embaixo.
 - **Parecido com:** leg press inclinado carregado com anilhas, em trilho.
 
-### Leg press horizontal · `leg-press-horizontal`
+### Leg press horizontal · `leg-press-horizontal` ✏️
 - **Músculos:** quadríceps, glúteos.
 - **Regulagens:** distância do banco até a plataforma, encosto, pegadores.
 - **Execução:** 1) Ajuste o banco para começar com joelhos perto de 90°. 2) Empurre a plataforma até quase estender as pernas. 3) Volte devagar, sem deixar a carga bater.
@@ -32,7 +32,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, pés um pouco mais altos. **Mais difícil:** unilateral.
 - **Parecido com:** leg press sentado de placas selecionáveis.
 
-### Agachamento no Smith · `smith-agachamento`
+### Agachamento no Smith · `smith-agachamento` ✏️
 - **Músculos:** quadríceps, glúteos, posteriores da coxa.
 - **Regulagens:** altura dos ganchos, travas de segurança (batentes), posição dos pés.
 - **Execução:** 1) Barra no alto das costas, pés um pouco à frente da linha da barra. 2) Gire a barra para soltar e desça mantendo o peito aberto. 3) Suba empurrando o chão com o pé inteiro.
@@ -40,7 +40,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** agachar até um banco. **Mais difícil:** pausa embaixo ou pés mais juntos.
 - **Parecido com:** barra guiada (Smith) com contrapeso.
 
-### Hack (agachamento guiado) · `hack-agachamento`
+### Hack (agachamento guiado) · `hack-agachamento` ✏️
 - **Músculos:** quadríceps, glúteos.
 - **Regulagens:** trava de segurança, apoio dos ombros, posição dos pés.
 - **Execução:** 1) Costas no encosto, ombros sob os apoios, pés na largura do quadril. 2) Solte a trava e desça controlando. 3) Suba sem travar os joelhos.
@@ -64,7 +64,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** amplitude menor. **Mais difícil:** volta em 3 a 4 s.
 - **Parecido com:** linha de placas selecionáveis (deitada).
 
-### Cadeira flexora · `cadeira-flexora`
+### Cadeira flexora · `cadeira-flexora` ✏️
 - **Músculos:** posteriores da coxa.
 - **Regulagens:** encosto, apoio das coxas, rolo do tornozelo, amplitude.
 - **Execução:** 1) Joelho alinhado ao eixo, coxa presa pelo apoio. 2) Dobre os joelhos levando o rolo para baixo e para trás. 3) Volte devagar.
@@ -72,7 +72,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** unilateral.
 - **Parecido com:** linha de placas selecionáveis (sentada).
 
-### Cadeira adutora · `cadeira-adutora`
+### Cadeira adutora · `cadeira-adutora` ✏️
 - **Músculos:** adutores (parte interna da coxa).
 - **Regulagens:** abertura inicial, posição dos apoios.
 - **Execução:** 1) Sente com as costas apoiadas e as pernas abertas na amplitude confortável. 2) Feche as pernas até os apoios quase se tocarem. 3) Abra devagar.
@@ -80,7 +80,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** abertura menor. **Mais difícil:** pausa de 2 s com as pernas fechadas.
 - **Parecido com:** linha de placas selecionáveis (adução/abdução combinada ou separada).
 
-### Cadeira abdutora · `cadeira-abdutora`
+### Cadeira abdutora · `cadeira-abdutora` ✏️
 - **Músculos:** glúteo médio e mínimo.
 - **Regulagens:** abertura inicial, posição dos apoios.
 - **Execução:** 1) Sente com as costas apoiadas, pernas juntas nos apoios. 2) Abra as pernas para os lados. 3) Feche devagar sem deixar a carga bater.
@@ -88,7 +88,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** amplitude menor. **Mais difícil:** tronco levemente inclinado à frente, com pausa.
 - **Parecido com:** linha de placas selecionáveis.
 
-### Panturrilha em pé (máquina) · `panturrilha-em-pe`
+### Panturrilha em pé (máquina) · `panturrilha-em-pe` ✏️
 - **Músculos:** panturrilha (gastrocnêmio).
 - **Regulagens:** altura dos apoios de ombro.
 - **Execução:** 1) Ponta dos pés no degrau, ombros sob os apoios, joelhos estendidos sem travar. 2) Suba na ponta dos pés o mais alto que conseguir. 3) Desça até sentir alongar.
@@ -96,7 +96,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** sem carga, segurando em algo. **Mais difícil:** unilateral ou pausa em cima.
 - **Parecido com:** linha de placas selecionáveis ou carregada com anilhas.
 
-### Panturrilha sentado · `panturrilha-sentado`
+### Panturrilha sentado · `panturrilha-sentado` ✏️
 - **Músculos:** panturrilha (sóleo).
 - **Regulagens:** apoio das coxas, trava.
 - **Execução:** 1) Sente com a ponta dos pés no degrau e as coxas sob o apoio. 2) Solte a trava e suba na ponta dos pés. 3) Desça até alongar.
@@ -104,7 +104,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** pausa de 2 s embaixo.
 - **Parecido com:** linha carregada com anilhas.
 
-### Glúteo na máquina (coice) · `gluteo-maquina`
+### Glúteo na máquina (coice) · `gluteo-maquina` ✏️
 - **Músculos:** glúteo máximo; posteriores da coxa.
 - **Regulagens:** apoio do peito ou cotovelos, posição do pé na plataforma.
 - **Execução:** 1) Apoie o tronco e coloque um pé na plataforma. 2) Empurre a perna para trás até estender o quadril. 3) Volte devagar sem arquear a lombar.
@@ -112,7 +112,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** amplitude menor. **Mais difícil:** pausa de 2 s em cima.
 - **Parecido com:** linha de placas selecionáveis.
 
-### Elevação pélvica (máquina ou banco) · `elevacao-pelvica`
+### Elevação pélvica (máquina ou banco) · `elevacao-pelvica` ✏️
 - **Músculos:** glúteo máximo.
 - **Regulagens:** altura do banco/encosto, cinto ou almofada da carga.
 - **Execução:** 1) Parte de cima das costas no apoio, pés firmes e joelhos a 90° em cima. 2) Suba o quadril até alinhar com o tronco. 3) Desça controlando.
@@ -130,7 +130,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve e pegada mais fechada. **Mais difícil:** volta em 3 s ou pausa embaixo.
 - **Parecido com:** estação de polia alta com torre de placas.
 
-### Puxada articulada · `puxada-articulada`
+### Puxada articulada · `puxada-articulada` ✏️
 - **Músculos:** dorsais, bíceps.
 - **Regulagens:** banco, apoio das coxas, pegada.
 - **Execução:** 1) Sente, prenda as coxas e segure as pegadas acima da cabeça. 2) Puxe levando os cotovelos para baixo e para trás. 3) Volte devagar.
@@ -146,7 +146,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, pausa curta. **Mais difícil:** pausa de 2 s com a pegada no abdômen.
 - **Parecido com:** estação de polia baixa com banco.
 
-### Remada articulada · `remada-articulada`
+### Remada articulada · `remada-articulada` ✏️
 - **Músculos:** meio das costas, dorsais, bíceps.
 - **Regulagens:** altura do banco, apoio do peito, pegada (neutra ou pronada).
 - **Execução:** 1) Peito no apoio, braços estendidos nas pegadas. 2) Puxe levando os cotovelos para trás. 3) Volte devagar.
@@ -154,7 +154,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** unilateral.
 - **Parecido com:** linha articulada carregada com anilhas ou de placas.
 
-### Remada cavalinho (barra T) · `remada-cavalinho`
+### Remada cavalinho (barra T) · `remada-cavalinho` ✏️
 - **Músculos:** meio das costas, dorsais, lombar (estabilização).
 - **Regulagens:** apoio do peito (quando existe), pegada.
 - **Execução:** 1) Tronco inclinado, costas retas, pegada na barra. 2) Puxe em direção ao abdômen. 3) Desça sem arredondar as costas.
@@ -162,7 +162,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** versão com apoio de peito. **Mais difícil:** sem apoio, com pausa.
 - **Parecido com:** estação de barra T, com ou sem apoio de peito.
 
-### Pulldown com braços estendidos (polia) · `pulldown-bracos-estendidos`
+### Pulldown com braços estendidos (polia) · `pulldown-bracos-estendidos` ✏️
 - **Músculos:** dorsais.
 - **Regulagens:** altura da polia, pegada (barra ou corda).
 - **Execução:** 1) Em pé, tronco levemente inclinado, braços quase estendidos. 2) Leve a barra até as coxas, sem dobrar os cotovelos. 3) Volte devagar.
@@ -170,7 +170,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** pausa embaixo.
 - **Parecido com:** polia alta de estação de cabos.
 
-### Barra fixa assistida · `barra-assistida`
+### Barra fixa assistida · `barra-assistida` ✏️
 - **Músculos:** dorsais, bíceps.
 - **Regulagens:** carga de assistência (mais carga = mais ajuda), apoio dos joelhos ou pés.
 - **Execução:** 1) Joelhos no apoio, mãos na pegada. 2) Suba até o queixo passar a pegada. 3) Desça até estender os braços.
@@ -178,7 +178,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** mais assistência. **Mais difícil:** menos assistência até a barra livre.
 - **Parecido com:** estação de barra e paralela com contrapeso.
 
-### Banco de lombar (extensão 45°) · `banco-lombar`
+### Banco de lombar (extensão 45°) · `banco-lombar` ✏️
 - **Músculos:** eretores da espinha, glúteos, posteriores da coxa.
 - **Regulagens:** altura do apoio do quadril, apoio dos pés.
 - **Execução:** 1) Quadril no apoio, tronco alinhado. 2) Desça o tronco com as costas retas. 3) Suba até alinhar com as pernas, sem passar do ponto.
@@ -196,7 +196,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, amplitude menor. **Mais difícil:** pausa de 2 s no peito ou unilateral.
 - **Parecido com:** linha de placas selecionáveis ou articulada.
 
-### Supino inclinado máquina · `supino-inclinado-maquina`
+### Supino inclinado máquina · `supino-inclinado-maquina` ✏️
 - **Músculos:** peitoral (parte de cima), ombro da frente, tríceps.
 - **Regulagens:** altura do banco, posição das pegadas.
 - **Execução:** 1) Pegadas na altura da parte de cima do peito. 2) Empurre para cima e à frente. 3) Volte devagar.
@@ -204,7 +204,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** unilateral.
 - **Parecido com:** linha articulada carregada com anilhas.
 
-### Crucifixo máquina (voador) · `voador`
+### Crucifixo máquina (voador) · `voador` ✏️
 - **Músculos:** peitoral; ombro da frente.
 - **Regulagens:** altura do banco, abertura inicial dos braços.
 - **Execução:** 1) Braços abertos na altura do peito, cotovelos levemente dobrados. 2) Feche os braços à frente do peito. 3) Abra devagar até sentir alongar, sem passar da linha dos ombros.
@@ -220,7 +220,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, base mais firme. **Mais difícil:** unilateral ou pausa com as mãos juntas.
 - **Parecido com:** estação de cabos com duas torres e polias reguláveis.
 
-### Supino no Smith · `smith-supino`
+### Supino no Smith · `smith-supino` ✏️
 - **Músculos:** peitoral, tríceps, ombro da frente.
 - **Regulagens:** posição do banco, altura dos ganchos, batentes de segurança.
 - **Execução:** 1) Barra alinhada com o meio do peito. 2) Desça até perto do peito. 3) Empurre até quase estender.
@@ -228,7 +228,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** batentes altos (amplitude menor). **Mais difícil:** pausa no peito.
 - **Parecido com:** barra guiada (Smith).
 
-### Paralelas assistidas · `paralelas-assistidas`
+### Paralelas assistidas · `paralelas-assistidas` ✏️
 - **Músculos:** peitoral (parte de baixo), tríceps.
 - **Regulagens:** carga de assistência, apoio dos joelhos.
 - **Execução:** 1) Mãos nas barras, joelhos no apoio. 2) Desça dobrando os cotovelos até perto de 90°. 3) Suba empurrando.
@@ -246,7 +246,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, amplitude menor. **Mais difícil:** unilateral.
 - **Parecido com:** linha de placas selecionáveis ou articulada.
 
-### Elevação lateral máquina · `elevacao-lateral-maquina`
+### Elevação lateral máquina · `elevacao-lateral-maquina` ✏️
 - **Músculos:** ombro (parte do meio).
 - **Regulagens:** altura do banco (ombro alinhado ao eixo), apoio dos braços.
 - **Execução:** 1) Ombro alinhado ao eixo, braços nos apoios. 2) Suba os braços até a linha dos ombros. 3) Desça devagar.
@@ -254,7 +254,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** pausa de 1 s em cima.
 - **Parecido com:** linha de placas selecionáveis.
 
-### Crucifixo inverso máquina · `crucifixo-inverso`
+### Crucifixo inverso máquina · `crucifixo-inverso` ✏️
 - **Músculos:** ombro (parte de trás), meio das costas.
 - **Regulagens:** altura do banco, posição inicial das pegadas.
 - **Execução:** 1) Peito no encosto, braços à frente na altura dos ombros. 2) Abra os braços para trás. 3) Volte devagar.
@@ -262,7 +262,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** pausa com os braços abertos.
 - **Parecido com:** linha de placas selecionáveis (voador inverso).
 
-### Face pull na polia · `face-pull`
+### Face pull na polia · `face-pull` ✏️
 - **Músculos:** ombro (parte de trás), manguito rotador, meio das costas.
 - **Regulagens:** altura da polia (na linha do rosto), corda.
 - **Execução:** 1) Segure a corda com os braços estendidos. 2) Puxe em direção ao rosto, abrindo os cotovelos. 3) Volte devagar.
@@ -272,7 +272,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 
 ## Braços
 
-### Rosca na polia baixa · `rosca-polia`
+### Rosca na polia baixa · `rosca-polia` ✏️
 - **Músculos:** bíceps.
 - **Regulagens:** altura da polia, pegada (barra, corda ou alça).
 - **Execução:** 1) Em pé, cotovelos ao lado do corpo. 2) Suba a pegada dobrando os cotovelos. 3) Desça devagar até estender.
@@ -280,7 +280,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** unilateral ou volta em 3 s.
 - **Parecido com:** polia baixa de estação de cabos.
 
-### Rosca Scott máquina · `rosca-scott-maquina`
+### Rosca Scott máquina · `rosca-scott-maquina` ✏️
 - **Músculos:** bíceps.
 - **Regulagens:** altura do banco (axila no topo do apoio), pegada.
 - **Execução:** 1) Braços no apoio, axila encostada no topo. 2) Dobre os cotovelos subindo a pegada. 3) Desça devagar sem travar.
@@ -288,7 +288,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** amplitude menor. **Mais difícil:** unilateral.
 - **Parecido com:** linha de placas selecionáveis ou articulada.
 
-### Tríceps na polia alta · `triceps-polia`
+### Tríceps na polia alta · `triceps-polia` ✏️
 - **Músculos:** tríceps.
 - **Regulagens:** altura da polia, pegada (barra ou corda).
 - **Execução:** 1) Cotovelos ao lado do corpo, antebraços na horizontal. 2) Estenda os cotovelos levando a pegada para baixo. 3) Volte devagar sem afastar os cotovelos.
@@ -296,7 +296,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** unilateral ou pausa embaixo.
 - **Parecido com:** polia alta de estação de cabos.
 
-### Tríceps máquina (mergulho sentado) · `triceps-maquina`
+### Tríceps máquina (mergulho sentado) · `triceps-maquina` ✏️
 - **Músculos:** tríceps; peitoral como auxiliar.
 - **Regulagens:** altura do banco, posição das pegadas.
 - **Execução:** 1) Sente com as costas apoiadas e segure as pegadas ao lado do corpo. 2) Empurre para baixo até estender os braços. 3) Volte devagar.
@@ -306,7 +306,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 
 ## Core
 
-### Abdominal máquina · `abdominal-maquina`
+### Abdominal máquina · `abdominal-maquina` ✏️
 - **Músculos:** reto abdominal.
 - **Regulagens:** altura do banco, apoio dos pés, apoio do peito ou pegadas.
 - **Execução:** 1) Sente com o apoio no peito ou as mãos nas pegadas. 2) Enrole o tronco à frente contraindo o abdômen. 3) Volte devagar.
@@ -314,7 +314,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, amplitude menor. **Mais difícil:** pausa de 2 s contraído.
 - **Parecido com:** linha de placas selecionáveis.
 
-### Elevação de pernas na paralela (cadeira do capitão) · `elevacao-pernas-paralela`
+### Elevação de pernas na paralela (cadeira do capitão) · `elevacao-pernas-paralela` ✏️
 - **Músculos:** abdômen (parte de baixo), flexores do quadril.
 - **Regulagens:** nenhuma (apoio dos antebraços e costas).
 - **Execução:** 1) Antebraços nos apoios, costas encostadas. 2) Suba os joelhos até a altura do quadril. 3) Desça devagar sem balançar.
@@ -322,7 +322,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** joelhos dobrados e amplitude menor. **Mais difícil:** pernas estendidas.
 - **Parecido com:** estação de barra e paralela.
 
-### Rotação de tronco na polia (Pallof) · `pallof-polia`
+### Rotação de tronco na polia (Pallof) · `pallof-polia` ✏️
 - **Músculos:** oblíquos, transverso do abdômen (antirrotação).
 - **Regulagens:** altura da polia (na linha do peito), alça.
 - **Execução:** 1) De lado para a polia, alça junto ao peito. 2) Estenda os braços à frente sem deixar o tronco girar. 3) Volte a alça ao peito.
@@ -330,7 +330,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve, base larga. **Mais difícil:** base estreita ou ajoelhado em um joelho.
 - **Parecido com:** polia regulável de estação de cabos.
 
-### Banco de abdominal declinado · `banco-abdominal-declinado`
+### Banco de abdominal declinado · `banco-abdominal-declinado` ✏️
 - **Músculos:** reto abdominal.
 - **Regulagens:** inclinação do banco, apoio dos pés.
 - **Execução:** 1) Pés presos, costas no banco. 2) Enrole o tronco subindo até metade do caminho. 3) Desça devagar.
@@ -340,7 +340,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 
 ## Cardio e funcional
 
-### Esteira · `esteira`
+### Esteira · `esteira` ✏️
 - **Músculos:** pernas e sistema cardiorrespiratório.
 - **Regulagens:** velocidade, inclinação, botão de parada de emergência (clipe).
 - **Execução:** 1) Prenda o clipe de segurança e comece devagar. 2) Aumente a velocidade aos poucos, passada natural. 3) Reduza antes de parar.
@@ -348,7 +348,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** caminhada plana. **Mais difícil:** caminhada inclinada ou intervalos.
 - **Parecido com:** esteira ergométrica comercial.
 
-### Bicicleta ergométrica · `bike-ergometrica`
+### Bicicleta ergométrica · `bike-ergometrica` ✏️
 - **Músculos:** quadríceps, glúteos, cardiorrespiratório.
 - **Regulagens:** altura do banco (joelho quase estendido embaixo), distância do guidão, carga.
 - **Execução:** 1) Ajuste o banco na altura do quadril em pé. 2) Pedale com o joelho levemente dobrado no ponto mais baixo. 3) Controle a carga para conseguir conversar (ritmo leve) ou faça intervalos.
@@ -356,7 +356,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** intervalos.
 - **Parecido com:** bicicleta vertical ou horizontal comercial.
 
-### Elíptico (transport) · `eliptico`
+### Elíptico (transport) · `eliptico` ✏️
 - **Músculos:** pernas, braços, cardiorrespiratório.
 - **Regulagens:** carga, inclinação da rampa (quando tem).
 - **Execução:** 1) Pés inteiros nos pedais, mãos nas alças. 2) Movimento contínuo, empurrando e puxando as alças. 3) Mantenha o tronco reto.
@@ -364,7 +364,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** carga leve. **Mais difícil:** intervalos ou sem as mãos.
 - **Parecido com:** elíptico comercial.
 
-### Remo ergométrico · `remo-ergometrico`
+### Remo ergométrico · `remo-ergometrico` ✏️
 - **Músculos:** pernas, costas, braços, cardiorrespiratório.
 - **Regulagens:** resistência do ar (amortecedor), posição dos pés.
 - **Execução:** 1) Empurre com as pernas primeiro. 2) Incline o tronco levemente para trás e puxe a manopla até o abdômen. 3) Volte na ordem inversa: braços, tronco, pernas.
@@ -372,7 +372,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 - **Mais fácil:** resistência baixa e ritmo leve. **Mais difícil:** intervalos.
 - **Parecido com:** remo de resistência a ar ou magnética.
 
-### Escada (simulador de degraus) · `escada-ergometrica`
+### Escada (simulador de degraus) · `escada-ergometrica` ✏️
 - **Músculos:** glúteos, quadríceps, cardiorrespiratório.
 - **Regulagens:** velocidade, parada de emergência.
 - **Execução:** 1) Segure levemente nas laterais. 2) Suba com o pé inteiro em cada degrau. 3) Mantenha o tronco reto.
@@ -382,7 +382,7 @@ Legenda dos campos: **Músculos** (principais) · **Regulagens** · **Execução
 
 ---
 
-**Total:** 44 aparelhos. Protótipos desenhados: 8 (✏️).
+**Total:** 44 aparelhos. Protótipos desenhados: 44 (✏️).
 
 ## O que o Eduardo precisa revisar
 - Músculos principais e auxiliares de cada aparelho.
