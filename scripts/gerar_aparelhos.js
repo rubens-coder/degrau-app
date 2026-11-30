@@ -896,7 +896,7 @@ add_({ code: 'abdominal-maquina', group: 'core', name: 'Abdominal máquina', mus
     s += tube([[320, 440], [320, G]], 18) + tube([[240, 440], [490, 440]], 14) + tube([[240, 440], [240, 220]], 16) + tube([[490, 440], [490, 500]], 12);
     s += pr.far;
     s += pad([280, 428], [400, 428], 30) + pad([276, 410], [272, 220], 32);
-    s += lime([[240, 330], [300, 200], [352, 204]], 12) + pivot([240, 330], 12);
+    s += lime([[240, 330], [290, 214], [352, 210]], 12) + pivot([240, 330], 12);
     s += pr.body + pr.legN;
     s += roller([480, 490], 17);
     s += pr.armN;
@@ -914,7 +914,6 @@ add_({ code: 'elevacao-pernas-paralela', group: 'core', name: 'Elevação de per
     const pr = person({ hip: H, torsoAng: -90, headTilt: -6, hand: [414, 214], elbow: [-0.4, 1], ankle: [338, 498], knee: [1, 0], footAng: 0, len: { ua: 74, fa: 80 } });
     let s = floor(200, 560);
     s += tube([[270, 60], [270, G]], 16) + tube([[470, 230], [470, G]], 14) + tube([[270, 230], [470, 230]], 12);
-    s += tube([[270, 470], [330, 470]], 12) + rect(300, 470, 100, 16, 6, C.pad, C.off, 3);
     s += pr.far;
     s += pad([294, 110], [294, 300], 30);
     s += pr.body + pr.legN;
@@ -946,7 +945,7 @@ add_({ code: 'banco-abdominal-declinado', group: 'core', name: 'Banco de abdomin
   reg: ['Inclinação do banco: comece com pouca inclinação.', 'Apoio dos pés: pés presos sob os rolos.'],
   alt: 'pessoa deitada no banco declinado com os pés presos, seta em arco enrolando o tronco para cima', draw() {
     const H = [420, 380];
-    const pr = person({ hip: H, torsoAng: 162, headTilt: 0, hand: P(P(H, 100, 162), 22, 252), elbow: [0.3, -1], ankle: [530, 352], knee: [0.2, -1], footAng: 90 });
+    const pr = person({ hip: H, torsoAng: 162, headTilt: 0, hand: P(P(H, 104, 162), 22, 252), elbow: [0.5, -1], ankle: [530, 352], knee: [0.2, -1], footAng: 90, len: { ua: 52, fa: 48 } });
     let s = floor(150, 600);
     s += tube([[200, 470], [200, G]], 14) + tube([[480, 400], [500, G]], 14) + tube([[200, 470], [500, 400]], 10);
     s += pr.far;
@@ -1007,18 +1006,18 @@ add_({ code: 'bike-ergometrica', group: 'cardio', name: 'Bicicleta ergométrica'
 add_({ code: 'eliptico', group: 'cardio', name: 'Elíptico (transport)', mus: 'pernas, braços e fôlego',
   reg: ['Painel: carga e programa.', 'Rampa: inclinação dos pedais (quando tem).'],
   alt: 'pessoa em pé nos pedais do elíptico segurando as alças móveis, seta em elipse', draw() {
-    const H = [380, 230];
-    const pr = person({ hip: H, torsoAng: -88, headTilt: -6, hand: [474, 170], handF: [440, 196], elbow: [0, 1], ankle: [440, 438], ankleF: [330, 452], knee: [1, 0], kneeF: [1, 0], footAng: 0, footAngF: 0 });
+    const H = [380, 262];
+    const pr = person({ hip: H, torsoAng: -88, headTilt: -6, hand: [474, 200], handF: [440, 226], elbow: [0, 1], ankle: [440, 470], ankleF: [330, 484], knee: [1, 0], kneeF: [1, 0], footAng: 0, footAngF: 0 });
     let s = floor(180, 640);
-    s += tube([[200, 510], [590, 500]], 14) + tube([[540, 500], [560, 150]], 14);
+    s += tube([[200, 516], [590, 512]], 14) + tube([[540, 512], [560, 150]], 14);
     s += circ([560, 460], 46, C.plate, C.gray, 5);
     s += console_([560, 130], 80, 44, -10);
     s += pr.far;
-    s += lime([[300, 462], [560, 460]], 10) + lime([[300, 470], [360, 470]], 14) + lime([[420, 456], [480, 456]], 14);
+    s += lime([[300, 494], [560, 492]], 10) + lime([[300, 500], [360, 500]], 14) + lime([[420, 486], [480, 486]], 14);
     s += pr.body + pr.legN;
-    s += lime([[540, 330], [478, 150]], 12) + pivot([540, 330], 11);
+    s += lime([[540, 360], [478, 180]], 12) + pivot([540, 360], 11);
     s += pr.armN;
-    s += arcArrow([400, 470], 110, 160, 400, 36);
+    s += arcArrow([400, 486], 120, 160, 400, 30);
     s += marker(1, [560, 130], [650, 90]);
     s += marker(2, [590, 500], [660, 450]);
     return s;
