@@ -1,6 +1,6 @@
 """Aplica a identidade visual DEGRAU num clipe (ex.: os gerados no Canva).
 Gera duas versões:
-  - <nome>-reels-9x16.mp4 : vertical para Reels/Stories, com selo, título, faixa verde e cartão final.
+  - <nome>-reels-9x16.mp4 : vertical para Reels/Stories, com selo, título, faixa verde, cartão final e trilha própria.
   - <nome>-site-16x9.mp4  : horizontal para o site, discreta (selo pequeno + tratamento de cor), sem áudio, em loop.
 Uso: python3 scripts/marca_video.py ENTRADA.mp4 SAIDA_DIR "Título curto" "Linha de apoio"
 """
@@ -79,7 +79,25 @@ def main(entrada, saida, titulo, apoio):
          "-vf", "fps=30,format=yuv420p,fade=t=in:st=0:d=0.4", "-c:v", "libx264", "-crf", "20", f"{tmp}/b.mp4"])
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/a.mp4", "-i", f"{tmp}/b.mp4",
          "-filter_complex", "[0:v]setsar=1[x];[1:v]setsar=1[y];[x][y]concat=n=2:v=1[o]", "-map", "[o]", "-c:v", "libx264", "-crf", "20",
-         "-movflags", "+faststart", os.path.join(saida, f"{nome}-reels-9x16.mp4")])
+         "-movflags", "+faststart", f"{tmp}/mudo.mp4"])
+    # trilha própria da DEGRAU (scripts/trilha.py), mixada com o som ambiente do clipe quando houver
+    import trilha, wave, numpy as np
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/mudo.mp4"],
+                               capture_output=True, text=True).stdout.strip() or 10)
+    x = (trilha.gerar(dur, sum(map(ord, nome))) * 32767).astype(np.int16)
+    with wave.open(f"{tmp}/som.wav", "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(trilha.SR); w.writeframes(np.stack([x, x], 1).tobytes())
+    tem_audio = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", entrada],
+                                    capture_output=True, text=True).stdout.strip())
+    if tem_audio:
+        filtro = "[1:a]volume=0.35[amb];[2:a]volume=0.9[mus];[mus][amb]amix=inputs=2:duration=first:normalize=0[a]"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/mudo.mp4", "-i", entrada, "-i", f"{tmp}/som.wav",
+             "-filter_complex", filtro, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+             "-movflags", "+faststart", os.path.join(saida, f"{nome}-reels-9x16.mp4")])
+    else:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/mudo.mp4", "-i", f"{tmp}/som.wav", "-map", "0:v", "-map", "1:a",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+             os.path.join(saida, f"{nome}-reels-9x16.mp4")])
     # --- Site 16:9: discreto, leve, sem áudio
     overlay_site(1280, 720, f"{tmp}/ov_s.png")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", entrada, "-i", f"{tmp}/ov_s.png",
