@@ -53,6 +53,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero{padding:72px 0 96px;border-top:0;position:relative;overflow:hidden}
 .hero .badge{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
 .hero .lead{margin:24px 0 36px}
+/* onde você estiver */
+.onde{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.onde figure{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--graf2)}
+.onde img{width:100%;height:100%;object-fit:cover;display:block}
+.onde figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(180deg,transparent,rgba(21,23,28,.92));font-family:"Archivo Black";text-transform:uppercase;font-size:22px}
+.onde figcaption small{display:block;font-family:Inter;text-transform:none;font-size:14px;color:#C4C8CE;font-weight:500}
+@media (max-width:640px){.onde{grid-template-columns:1fr 1fr}.onde figure:last-child{grid-column:span 2;aspect-ratio:16/10}}
+/* selos */
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.selos span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#C4C8CE}
+.selos span::before{content:"✓ ";color:var(--lime);font-weight:800}
+/* barra fixa no celular */
+.barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(21,23,28,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.barra-cta.on{transform:none}
+.barra-cta small{color:var(--gray);font-size:12px;display:block}
+.barra-cta b{font-size:15px}
+.barra-cta .btn{padding:12px 18px;font-size:15px;white-space:nowrap}
+@media (max-width:760px){.barra-cta{display:flex} footer{padding-bottom:110px}}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .stairs{position:absolute;right:-20px;bottom:0;display:flex;align-items:flex-end;gap:14px;opacity:.95;pointer-events:none}
 .stairs span{display:block;width:clamp(36px,6vw,84px);border-radius:12px 12px 0 0;background:var(--graf2)}
@@ -133,7 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
 <header class="hero" id="topo">
   <div class="wrap">
-    <span class="badge">Abertura · sábado, 12/12, às 9h</span>
+    <span class="badge" id="badge-abertura">Abertura · sábado, 12/12, às 9h<span id="contagem"></span></span>
     <h1>Treino que <span class="hl">sobe</span><br>com você.</h1>
     <p class="lead">Treino online por assinatura, onde você estiver: em casa, na academia, no hotel ou no parque. Você começa no seu nível e, a cada 4 semanas, sobe um degrau. <strong>Um por vez.</strong></p>
     <div class="cta-row">
@@ -149,6 +167,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
   <div class="stairs" aria-hidden="true"><span style="height:90px"></span><span style="height:170px"></span><span style="height:250px"></span><span style="height:330px"></span></div>
 </header>
+
+<section id="onde">
+  <div class="wrap">
+    <p class="kicker">Onde você estiver</p>
+    <h2>O treino vai <span class="hl">com você.</span></h2>
+    <p class="lead">Mesmo degrau, mesmo plano: na academia, no quarto do hotel ou na sala de casa. Viajou? Um toque em "Estou viajando" e o treino do dia se adapta.</p>
+    <div class="onde">
+      <figure><img src="/media/onde-academia.webp" alt="Aluna fazendo agachamento com kettlebell na academia, com roupa DEGRAU" loading="lazy" width="540" height="960"><figcaption>Academia<small>com os aparelhos que você tem</small></figcaption></figure>
+      <figure><img src="/media/onde-hotel.webp" alt="Aluna treinando no quarto do hotel, sem equipamento" loading="lazy" width="540" height="960"><figcaption>Hotel<small>sem equipamento, sem barulho</small></figcaption></figure>
+      <figure><img src="/media/onde-casa.webp" alt="Aluna fazendo agachamento na sala de casa" loading="lazy" width="540" height="946"><figcaption>Casa<small>um tapetinho já basta</small></figcaption></figure>
+    </div>
+    <p class="note">Imagens ilustrativas geradas por IA.</p>
+  </div>
+</section>
 
 <section id="por-que">
   <div class="wrap">
@@ -242,6 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <div><strong class="hl">50 vagas de fundador:</strong> Essencial por <strong>R$ 39,90/mês</strong> enquanto mantiver a assinatura.</div>
       <a class="btn sm" href="/app?plano=fundador">Garantir minha vaga</a>
     </div>
+    <div class="selos"><span>7 dias com devolução integral</span><span>Cancela no app em 1 clique</span><span>Pagamento seguro pelo Asaas</span></div>
     <p class="note">Também haverá plano anual. Vendas abrem no sábado, 12/12, às 9h. Cartão de crédito ou Pix, pela página segura do Asaas. Sem fidelidade: cancele quando quiser, e com 7 dias de arrependimento com devolução integral.</p>
   </div>
 </section>
@@ -287,9 +320,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <footer>
   <div class="wrap">
     <div>© 2026 DEGRAU · Treino online<br>Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</div>
-    <div>As orientações deste site são gerais e não substituem avaliação médica ou profissional individual.<br><a href="/termos">Termos de uso</a> · <a href="/privacidade">Privacidade</a></div>
+    <div>As orientações deste site são gerais e não substituem avaliação médica ou profissional individual. Imagens de alunos são ilustrativas, geradas por IA.<br><a href="/termos">Termos de uso</a> · <a href="/privacidade">Privacidade</a></div>
   </div>
 </footer>
+
+<div class="barra-cta" id="barra-cta" role="region" aria-label="Vaga de fundador">
+  <div><small id="barra-sub">50 vagas · abre 12/12 às 9h</small><b>Fundador R$ 39,90/mês</b></div>
+  <a class="btn" id="barra-btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista</a>
+</div>
+<script>
+(function(){
+  var abertura = new Date('2026-12-12T09:00:00-03:00').getTime();
+  var c = document.getElementById('contagem'), badge = document.getElementById('badge-abertura');
+  var sub = document.getElementById('barra-sub'), bb = document.getElementById('barra-btn');
+  function tick(){
+    var ms = abertura - Date.now();
+    if (ms <= 0){
+      badge.textContent = 'Vendas abertas · vagas de fundador limitadas';
+      sub.textContent = '50 vagas de fundador';
+      bb.textContent = 'Garantir vaga'; bb.href = '/app?plano=fundador'; bb.removeAttribute('target');
+      return;
+    }
+    var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+    c.textContent = ' · faltam ' + (d ? d + 'd ' : '') + h + 'h ' + (d ? '' : m + 'min');
+    setTimeout(tick, 30000);
+  }
+  tick();
+  var barra = document.getElementById('barra-cta'), topo = document.getElementById('topo');
+  if ('IntersectionObserver' in window && barra && topo){
+    new IntersectionObserver(function(e){ barra.classList.toggle('on', !e[0].isIntersecting); }).observe(topo);
+  }
+})();
+</script>
 
 <script src="/app.js" defer></script>
 </body>
