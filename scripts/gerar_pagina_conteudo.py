@@ -62,14 +62,20 @@ POSTS = [
   "Todo iniciante na 1ª semana 😅\nMarca aquele amigo que já viveu isso 👇\nNa DEGRAU, um teste de nível de 3 minutos coloca você no degrau certo desde o primeiro treino.\nAbertura 12/12 às 9h.\n#UmPorVez #iniciante #academia #treinoemcasa"),
  ("2026-12-03","20:00","Story (pelo celular)", [], "Story: bastidores",
   "Foto ou vídeo curto da gravação dos exercícios com o Eduardo. Texto: \"Gravando os vídeos de cada exercício do app 🎥\"."),
+ ("2026-12-04","19:00","Reels · vídeo RC-kettlebell.mp4 (capa: RC-kettlebell-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RC-kettlebell-capa","video:RC-kettlebell"], "Força que sobe",
+  "Força que sobe, um degrau por vez. 💚\nTreino do dia pronto no app, no seu nível, sem adivinhação.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #kettlebell #academia #treino"),
  ("2026-12-04","20:00","Story (pelo celular)", [], "Story: respostas + enquete",
   "3 ou 4 telas com as respostas da caixinha (texto revisado pelo Eduardo). Depois, adesivo Enquete: \"Onde você vai treinar?\" Casa · Academia · Hotel."),
  ("2026-12-05","11:00","Story (pelo celular)", [], "Story: contagem regressiva",
   "Bastidor da semana + adesivo Contagem regressiva \"Abertura DEGRAU\" para 12/12 às 9h."),
  ("2026-12-06","10:00","Feed · carrossel · APROVADO PELO EDUARDO (30/11)", r("N3-comece",6), "Comece aqui",
   "Nunca treinou ou parou há muito tempo? Comece por aqui. 👇\n3 exercícios simples, 2 a 3 vezes por semana.\nSalva 📌 e marca quem vai começar com você.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #iniciante #treinoemcasa"),
+ ("2026-12-05","18:00","Reels · vídeo RD-corda.mp4 (capa: RD-corda-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RD-corda-capa","video:RD-corda"], "Hoje vale o esforço",
+  "Hoje vale o esforço. 🔥\nSeu degrau de hoje, na academia, em casa ou onde você estiver.\nSalva 📌 para o dia que bater a preguiça.\nAbertura 12/12 às 9h. Link na bio.\n#UmPorVez #cordanaval #treinofuncional #academia"),
  ("2026-12-06","19:00","Story (pelo celular)", [], "Story: faltam 6 dias",
   "Repost do carrossel \"Comece aqui\" + texto \"Faltam 6 dias para a abertura\" com adesivo Link para degrau.fit/lista."),
+ ("2026-12-07","19:00","Reels · vídeo RE-hotel.mp4 (capa: RE-hotel-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RE-hotel-capa","video:RE-hotel"], "Treino na mala",
+  "Viajou? O treino vai na mala. 🧳\nNo app, o modo \"Estou viajando\" troca o treino para o quarto do hotel, sem equipamento.\nManda para quem vive viajando a trabalho.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #treinonohotel #viagem #treinoemcasa"),
 ]
 STORIES_EXTRA = ["S04-restam-40","S04-restam-30","S04-restam-20","S04-restam-10","S04-restam-5","S05-ultimas-24h","S06-duvidas","S07-encerrado"]
 DESTAQUES = ["D1-comece-aqui","D2-como-funciona","D3-quem-somos","D4-desafio","D5-duvidas","D6-resultados"]
