@@ -182,7 +182,7 @@ add_({ code: 'leg-press-45', group: 'pernas', name: 'Leg press 45°', mus: 'quad
     s += lime([P(cb, 95, -45), horn], 12) + disc(horn, 40);
     s += lime([car1, car2], 20);
     for (const t of [0, 90]) s += circ(P(P(cb, t, -45), 13, 45), 9, C.dark, C.lime, 4);
-    s += lime([pB, car1], 14) + lime([P(pA, 30, 45), P(cb, 40, -45)], 10);
+    s += lime([pB, car1], 14);
     const lockA = P(cb, 0, -45), lockB = P(lockA, 42, 45);
     s += lime([lockA, lockB], 9);
     s += pr.far;
@@ -222,20 +222,20 @@ add_({ code: 'leg-press-horizontal', group: 'pernas', name: 'Leg press horizonta
 add_({ code: 'smith-agachamento', group: 'pernas', name: 'Agachamento no Smith', mus: 'quadríceps, glúteos e posteriores da coxa',
   reg: ['Ganchos: barra na altura dos ombros para tirar e devolver.', 'Batentes de segurança: um pouco abaixo do ponto mais baixo.'],
   alt: 'pessoa em pé com a barra guiada nas costas, seta para baixo', draw() {
-    const H = [380, 298];
-    const pr = person({ hip: H, torsoAng: -86, headTilt: -6, hand: [356, 166], elbow: [-1, 1], ankle: [392, 516], knee: [1, 0], footAng: 0 });
-    const bar = add(pr.S, [-20, 8]);
+    const H = [380, 290];
+    const pr = person({ hip: H, torsoAng: -86, headTilt: -6, hand: [352, 170], elbow: [-1, 1], ankle: [392, 518], knee: [1, 0], footAng: 0 });
+    const bar = add(pr.S, [-24, 12]);
     let s = floor(200, 600);
     s += tube([[230, 30], [230, G]], 14) + tube([[540, 30], [540, G]], 14) + tube([[220, 30], [550, 30]], 16);
     s += tube([[bar[0], 30], [bar[0], G]], 10);
-    s += lime([[bar[0] - 4, 250], [bar[0] + 22, 250]], 10);
-    s += lime([[bar[0] - 4, 330], [bar[0] + 22, 330]], 12);
+    s += lime([[bar[0] - 44, 240], [bar[0], 240]], 10);
+    s += lime([[bar[0] - 44, 330], [bar[0], 330]], 12);
     s += pr.far + pr.body + pr.legN;
-    s += disc(bar, 40);
+    s += disc(bar, 34);
     s += pr.armN;
     s += arrow([[480, 170], [480, 310]]);
-    s += marker(1, [bar[0] + 22, 250], [170, 230]);
-    s += marker(2, [bar[0] + 22, 330], [170, 330]);
+    s += marker(1, [bar[0] - 44, 240], [170, 220]);
+    s += marker(2, [bar[0] - 44, 330], [170, 340]);
     return s;
   } });
 
@@ -259,7 +259,7 @@ add_({ code: 'hack-agachamento', group: 'pernas', name: 'Hack (agachamento guiad
     s += pr.armN;
     s += arrow([P(pr.S, 90, ta + 90), P(P(pr.S, 90, ta + 90), 140, ta + 180)]);
     s += marker(1, P(back(-10), 40, ta + 160), [250, 470]);
-    s += marker(2, P(pr.S, 30, ta + 90), [450, 110]);
+    s += marker(2, P(pr.S, 4, ta - 90), [200, 120]);
     s += marker(3, [480, 505], [580, 440]);
     return s;
   } });
@@ -340,7 +340,7 @@ function aduAbdu(adutora) {
     const kx = adutora ? 104 : 46;
     const knees = [[cx - kx, 422], [cx + kx, 422]];
     const ankles = [[cx - kx - 10, 500], [cx + kx + 10, 500]];
-    const fp = fperson({ cx, shY: sh, hipY: hp, hands: [[cx - 70, 440], [cx + 70, 440]], elbows: [[-1, 0], [1, 0]], knees, ankles, ua: 74, fa: 70 });
+    const fp = fperson({ cx, shY: sh, hipY: hp, hands: [[cx - 60, 398], [cx + 60, 398]], elbows: [[-1, 0], [1, 0]], knees, ankles, ua: 74, fa: 70 });
     const padX = adutora ? 70 : 76; // distância do apoio ao centro
     let s = floor(230, 570);
     s += rect(cx - 62, 200, 124, 220, 16, C.pad, C.off, 4);
@@ -444,7 +444,7 @@ add_({ code: 'elevacao-pelvica', group: 'pernas', name: 'Elevação pélvica', m
     s += pr.armN;
     s += arrow([[470, 450], [470, 330]]);
     s += marker(1, [190, 470], [120, 470]);
-    s += marker(2, [396, 410], [330, 300]);
+    s += marker(2, [396, 410], [400, 290]);
     return s;
   } });
 
@@ -501,7 +501,7 @@ add_({ code: 'remada-sentada', group: 'costas', name: 'Remada sentada', mus: 'me
   alt: 'pessoa sentada com braços estendidos segurando o triângulo, seta em direção ao abdômen', draw() {
     const H = [250, 420];
     const handT = [410, 324];
-    const pr = person({ hip: H, torsoAng: -88, headTilt: -10, hand: handT, elbow: [0, 1], ankle: [450, 440], knee: [0.3, -1], footAng: -72 });
+    const pr = person({ hip: H, torsoAng: -88, headTilt: -10, hand: handT, elbow: [0, 1], ankle: [462, 446], knee: [0.3, -1], footAng: -72 });
     let s = floor(120, 690) + stack(590, 110, 80);
     s += tube([[170, 460], [170, G]], 16) + tube([[380, 460], [380, G]], 16);
     s += tube([[500, 505], [500, G]], 14) + tube([[500, 505], [590, 505]], 12);
@@ -528,13 +528,13 @@ add_({ code: 'remada-articulada', group: 'costas', name: 'Remada articulada', mu
     s += pr.far;
     s += pad([250, 428], [380, 428], 30);
     s += pr.body + pr.legN;
-    s += pad([400, 230], [400, 330], 30);
+    s += pad([366, 232], [366, 330], 30);
     s += lime([[560, 440], [520, 360], [476, 300]], 13) + pivot([560, 440], 12) + disc([590, 380], 40) + lime([[560, 440], [590, 380]], 10);
     s += pr.armN;
     s += lime([[474, 272], [474, 308]], 12);
     s += arrow([[480, 230], [440, 222], [400, 230]].map((p) => add(p, [40, -10])));
     s += marker(1, [300, 470], [220, 480]);
-    s += marker(2, [400, 240], [340, 150]);
+    s += marker(2, [366, 240], [300, 150]);
     return s;
   } });
 
@@ -557,8 +557,8 @@ add_({ code: 'remada-cavalinho', group: 'costas', name: 'Remada cavalinho (barra
 add_({ code: 'pulldown-bracos-estendidos', group: 'costas', name: 'Pulldown com braços estendidos', mus: 'dorsais',
   reg: ['Altura da polia: no alto.', 'Pegada: barra reta ou corda.'],
   alt: 'pessoa em pé, levemente inclinada, braços quase estendidos segurando a barra à frente, seta em arco até as coxas', draw() {
-    const H = [300, 300];
-    const pr = person({ hip: H, torsoAng: -80, headTilt: -10, hand: [480, 176], elbow: [0, 1], ankle: [316, 516], knee: [1, 0], footAng: 0 });
+    const H = [300, 290];
+    const pr = person({ hip: H, torsoAng: -80, headTilt: -10, hand: [480, 170], elbow: [0, 1], ankle: [312, 518], knee: [1, 0], footAng: 0 });
     let s = floor(200, 680) + stack(580, 50, 76);
     s += pulley([566, 82]) + cable([[566, 96], [486, 172]]);
     s += lime([[580, 82], [596, 82]], 18);
@@ -591,19 +591,21 @@ add_({ code: 'barra-assistida', group: 'costas', name: 'Barra fixa assistida', m
 add_({ code: 'banco-lombar', group: 'costas', name: 'Banco de lombar (45°)', mus: 'eretores da espinha, glúteos e posteriores da coxa',
   reg: ['Altura do apoio do quadril: borda logo abaixo do osso do quadril.', 'Apoio dos pés: calcanhares encaixados.'],
   alt: 'pessoa no banco inclinado com o tronco para baixo, seta em arco subindo até alinhar com as pernas', draw() {
-    const A = [210, 440];
-    const H = P(A, 230, -45);
-    const pr = person({ hip: H, torsoAng: 100, front: -1, headTilt: 10, hand: P(P(H, 110, 100), 30, 10), elbow: [1, 0], ankle: A, knee: [1, 1], footAng: 45, len: { th: 118, sh: 114 } });
-    const padC = P(H, 40, 45);
+    const A = [190, 424];
+    const H = P(A, 228, -45);
+    const ta = 78;
+    const pr = person({ hip: H, torsoAng: ta, front: -1, headTilt: 8, hand: P(P(H, 96, ta), 26, ta - 90), elbow: [1, 0.3], ankle: A, knee: [1, 1], footAng: 40, len: { th: 118, sh: 114 } });
+    const padC = P(P(H, 30, 45), 26, 225);
+    const padLow = P(padC, 22, 45);
     let s = floor(120, 600);
-    s += tube([[A[0] - 10, A[1] + 20], [A[0] + 10, G]], 14) + tube([[A[0] - 10, A[1] + 20], P(padC, 30, 45)], 14) + tube([P(padC, 30, 45), [P(padC, 30, 45)[0], G]], 14);
-    s += lime([[A[0] - 26, A[1] + 6], [A[0] + 20, A[1] + 26]], 14);
+    s += tube([[A[0] + 4, A[1] + 16], [A[0] + 30, G]], 14) + tube([padLow, [padLow[0] + 10, G]], 16) + tube([[A[0] + 30, G - 30], [padLow[0] + 8, G - 30]], 10);
+    s += lime([[A[0] - 22, A[1] - 4], [A[0] + 22, A[1] + 22]], 14);
     s += pr.far;
-    s += pad(P(padC, -40, -45), P(padC, 30, -45), 30);
+    s += pad(P(padC, 38, 225), P(padC, 38, 45), 30);
     s += pr.body + pr.legN + pr.armN;
-    s += arcArrow(H, 170, 98, 8);
-    s += marker(1, padC, [500, 260]);
-    s += marker(2, [A[0] - 26, A[1] + 6], [140, 360]);
+    s += arcArrow(H, 180, 84, -32);
+    s += marker(1, padC, [520, 360]);
+    s += marker(2, [A[0] - 22, A[1] - 4], [130, 340]);
     return s;
   } });
 
@@ -634,17 +636,17 @@ add_({ code: 'supino-inclinado-maquina', group: 'peito', name: 'Supino inclinado
     const H = [320, 404];
     const ta = -122;
     const pr = person({ hip: H, torsoAng: ta, headTilt: -10, hand: [300, 208], elbow: [0.4, 1], ankle: [450, 516], knee: [1, -1], footAng: 0, len: { ua: 80, fa: 74 } });
-    const piv = [210, 470];
-    let s = floor(120, 560);
-    s += tube([[320, 440], [320, G]], 18) + tube([[200, 440], [420, 440]], 14) + tube([[210, 440], [210, G]], 14);
+    const piv = [176, 110];
+    let s = floor(80, 560) + stack(80, 100, 64);
+    s += tube([[320, 440], [320, G]], 18) + tube([[176, 440], [420, 440]], 14) + tube([[176, 100], [176, 440]], 16);
     s += pr.far;
     s += pad([280, 428], [400, 428], 30) + pad(P(P(H, 34, ta - 90), -10, ta), P(P(H, 34, ta - 90), 170, ta), 34);
     s += pr.body + pr.legN;
-    s += lime([piv, [170, 300], [290, 194]], 13) + pivot(piv, 12) + disc([150, 380], 40) + lime([[290, 184], [306, 226]], 12);
+    s += lime([piv, [292, 186]], 13) + pivot(piv, 12) + lime([[290, 184], [306, 226]], 12);
     s += pr.armN;
     s += arrow([[340, 170], [400, 110]]);
     s += marker(1, [320, 470], [400, 490]);
-    s += marker(2, piv, [130, 500]);
+    s += marker(2, piv, [250, 60]);
     return s;
   } });
 
@@ -697,7 +699,7 @@ add_({ code: 'smith-supino', group: 'peito', name: 'Supino no Smith', mus: 'peit
     let s = floor(150, 650);
     s += tube([[180, 30], [180, G]], 14) + tube([[620, 30], [620, G]], 14) + tube([[170, 30], [630, 30]], 16);
     s += tube([[318, 30], [318, G]], 10);
-    s += lime([[300, 336], [336, 336]], 12);
+    s += lime([[276, 336], [318, 336]], 12);
     s += tube([[240, 440], [240, G]], 14) + tube([[480, 440], [480, G]], 14);
     s += pr.far;
     s += pad([210, 424], [500, 424], 30);
@@ -706,7 +708,7 @@ add_({ code: 'smith-supino', group: 'peito', name: 'Supino no Smith', mus: 'peit
     s += pr.armN;
     s += arrow([[400, 220], [400, 330]]);
     s += marker(1, [480, 470], [420, 500]);
-    s += marker(2, [336, 336], [260, 300]);
+    s += marker(2, [276, 336], [220, 290]);
     return s;
   } });
 
@@ -790,7 +792,7 @@ add_({ code: 'crucifixo-inverso', group: 'ombros', name: 'Crucifixo inverso máq
     s += lime([[470, 80], [490, 250]], 12) + pivot([470, 80], 12);
     s += pr.armN;
     s += lime([[488, 244], [488, 280]], 12);
-    s += arrow([[490, 214], [420, 196], [330, 210]]);
+    s += arrow([[510, 206], [460, 190], [404, 200]]);
     s += marker(1, [320, 470], [240, 490]);
     s += marker(2, [470, 80], [400, 60]);
     return s;
@@ -799,15 +801,15 @@ add_({ code: 'crucifixo-inverso', group: 'ombros', name: 'Crucifixo inverso máq
 add_({ code: 'face-pull', group: 'ombros', name: 'Face pull na polia', mus: 'ombro (parte de trás), manguito rotador e meio das costas',
   reg: ['Altura da polia: na linha do rosto.', 'Corda: segure com as palmas para dentro.'],
   alt: 'pessoa em pé de frente para a polia, braços estendidos segurando a corda, seta puxando em direção ao rosto', draw() {
-    const H = [320, 300];
-    const pr = person({ hip: H, torsoAng: -92, headTilt: -6, hand: [470, 132], elbow: [0, 1], ankle: [336, 516], knee: [1, 0], footAng: 0 });
+    const H = [320, 290];
+    const pr = person({ hip: H, torsoAng: -92, headTilt: -6, hand: [470, 124], elbow: [0, 1], ankle: [330, 518], knee: [1, 0], footAng: 0 });
     let s = floor(200, 680) + stack(580, 50, 76);
-    s += lime([[580, 124], [598, 124]], 18) + pulley([566, 124]) + cable([[552, 124], [480, 130]]);
+    s += lime([[580, 118], [598, 118]], 18) + pulley([566, 118]) + cable([[552, 118], [480, 122]]);
     s += pr.far + pr.body + pr.legN + pr.armN;
-    s += lime([[470, 120], [482, 130], [470, 146]], 9);
-    s += arrow([[480, 90], [430, 80], [380, 92]]);
-    s += marker(1, [598, 124], [660, 190]);
-    s += marker(2, [482, 130], [520, 230]);
+    s += lime([[470, 110], [482, 122], [470, 138]], 9);
+    s += arrow([[480, 82], [430, 72], [380, 84]]);
+    s += marker(1, [598, 118], [660, 190]);
+    s += marker(2, [482, 122], [520, 230]);
     return s;
   } });
 
@@ -815,15 +817,15 @@ add_({ code: 'face-pull', group: 'ombros', name: 'Face pull na polia', mus: 'omb
 add_({ code: 'rosca-polia', group: 'bracos', name: 'Rosca na polia baixa', mus: 'bíceps',
   reg: ['Altura da polia: embaixo.', 'Pegada: barra, corda ou alça.'],
   alt: 'pessoa em pé de frente para a polia baixa, cotovelos junto ao corpo, braços estendidos, seta em arco para cima', draw() {
-    const H = [330, 300];
-    const pr = person({ hip: H, torsoAng: -90, headTilt: -6, hand: [370, 312], elbow: [-1, 0], ankle: [340, 516], knee: [1, 0], footAng: 0 });
+    const H = [330, 290];
+    const pr = person({ hip: H, torsoAng: -90, headTilt: -6, hand: [370, 302], elbow: [-1, 0], ankle: [338, 518], knee: [1, 0], footAng: 0 });
     let s = floor(200, 680) + stack(580, 50, 76);
-    s += lime([[580, 500], [598, 500]], 18) + pulley([566, 500]) + cable([[552, 498], [376, 316]]);
+    s += lime([[580, 500], [598, 500]], 18) + pulley([566, 500]) + cable([[552, 498], [376, 306]]);
     s += pr.far + pr.body + pr.legN + pr.armN;
-    s += lime([[368, 300], [378, 328]], 12);
+    s += lime([[366, 290], [376, 318]], 12);
     s += arcArrow(pr.elbow, 100, 70, -40);
     s += marker(1, [598, 500], [660, 440]);
-    s += marker(2, [378, 328], [430, 400]);
+    s += marker(2, [376, 318], [430, 400]);
     return s;
   } });
 
@@ -833,13 +835,14 @@ add_({ code: 'rosca-scott-maquina', group: 'bracos', name: 'Rosca Scott máquina
     const H = [300, 404];
     const pr = person({ hip: H, torsoAng: -78, headTilt: 10, hand: [478, 370], elbow: [0.6, -1], ankle: [420, 516], knee: [1, -1], footAng: 0 });
     const e = pr.elbow;
-    const pa = P(pr.S, 24, 60), pb = P(e, 24, 120);
+    const nA = ang(pr.S, e) + 90;
+    const pa = P(P(pr.S, 26, nA), 14, ang(pr.S, e)), pb = P(P(e, 26, nA), 12, ang(pr.S, e));
     let s = floor(170, 580);
-    s += tube([[300, 440], [300, G]], 18) + tube([[240, 440], [460, 440]], 14) + tube([[460, 440], [440, 360]], 14);
+    s += tube([[300, 440], [300, G]], 18) + tube([[240, 440], [470, 440]], 14);
     s += pr.far;
     s += pad([250, 428], [370, 428], 30);
     s += pr.body + pr.legN;
-    s += pad(add(pa, [20, 6]), add(pb, [6, 6]), 30);
+    s += pad(pa, pb, 30) + tube([P(pb, 10, nA), [P(pb, 10, nA)[0], 440]], 12);
     s += lime([e, add(pr.hand, [10, 4])], 10) + pivot(add(e, [8, 20]), 11);
     s += pr.armN;
     s += lime([add(pr.hand, [-6, -16]), add(pr.hand, [8, 16])], 12);
@@ -852,15 +855,15 @@ add_({ code: 'rosca-scott-maquina', group: 'bracos', name: 'Rosca Scott máquina
 add_({ code: 'triceps-polia', group: 'bracos', name: 'Tríceps na polia alta', mus: 'tríceps',
   reg: ['Altura da polia: no alto.', 'Pegada: barra ou corda.'],
   alt: 'pessoa em pé de frente para a polia alta, cotovelos junto ao corpo e antebraços na horizontal, seta em arco para baixo', draw() {
-    const H = [330, 300];
-    const pr = person({ hip: H, torsoAng: -88, headTilt: -6, hand: [416, 226], elbow: [-0.3, 1], ankle: [344, 516], knee: [1, 0], footAng: 0 });
+    const H = [330, 290];
+    const pr = person({ hip: H, torsoAng: -88, headTilt: -6, hand: [416, 216], elbow: [-0.3, 1], ankle: [340, 518], knee: [1, 0], footAng: 0 });
     let s = floor(200, 680) + stack(580, 50, 76);
-    s += lime([[580, 82], [598, 82]], 18) + pulley([566, 82]) + cable([[556, 92], [420, 222]]);
+    s += lime([[580, 82], [598, 82]], 18) + pulley([566, 82]) + cable([[556, 92], [420, 212]]);
     s += pr.far + pr.body + pr.legN + pr.armN;
-    s += lime([[410, 210], [424, 240]], 12);
+    s += lime([[410, 200], [424, 230]], 12);
     s += arcArrow(pr.elbow, 100, -10, 75);
     s += marker(1, [598, 82], [660, 150]);
-    s += marker(2, [424, 210], [480, 160]);
+    s += marker(2, [424, 200], [490, 170]);
     return s;
   } });
 
@@ -873,8 +876,8 @@ add_({ code: 'triceps-maquina', group: 'bracos', name: 'Tríceps máquina (mergu
     s += tube([[330, 440], [330, G]], 18) + tube([[240, 440], [430, 440]], 14) + tube([[240, 440], [240, 200]], 16);
     s += pr.far;
     s += pad([290, 428], [420, 428], 30) + pad([284, 410], [278, 220], 32);
-    s += pr.body + pr.legN;
     s += lime([[240, 260], [370, 300]], 12) + pivot([240, 260], 12);
+    s += pr.body + pr.legN;
     s += pr.armN;
     s += lime([[366, 286], [366, 318]], 12);
     s += arrow([[430, 300], [430, 400]]);
@@ -893,8 +896,8 @@ add_({ code: 'abdominal-maquina', group: 'core', name: 'Abdominal máquina', mus
     s += tube([[320, 440], [320, G]], 18) + tube([[240, 440], [490, 440]], 14) + tube([[240, 440], [240, 220]], 16) + tube([[490, 440], [490, 500]], 12);
     s += pr.far;
     s += pad([280, 428], [400, 428], 30) + pad([276, 410], [272, 220], 32);
-    s += pr.body + pr.legN;
     s += lime([[240, 330], [300, 200], [352, 204]], 12) + pivot([240, 330], 12);
+    s += pr.body + pr.legN;
     s += roller([480, 490], 17);
     s += pr.armN;
     s += lime([[350, 210], [362, 240]], 12);
@@ -926,16 +929,16 @@ add_({ code: 'elevacao-pernas-paralela', group: 'core', name: 'Elevação de per
 add_({ code: 'pallof-polia', group: 'core', name: 'Pallof na polia (antirrotação)', mus: 'oblíquos e transverso do abdômen',
   reg: ['Altura da polia: na linha do peito.', 'Alça: segure com as duas mãos junto ao peito.'],
   alt: 'pessoa em pé de lado para a polia, alça junto ao peito, seta empurrando para a frente', draw() {
-    const H = [380, 300];
-    const pr = person({ hip: H, torsoAng: -90, headTilt: -6, hand: [420, 222], elbow: [0, 1], ankle: [392, 516], knee: [1, 0], footAng: 0 });
+    const H = [380, 290];
+    const pr = person({ hip: H, torsoAng: -90, headTilt: -6, hand: [420, 212], elbow: [0, 1], ankle: [388, 518], knee: [1, 0], footAng: 0 });
     let s = floor(140, 620);
     s += `<g opacity="0.6">${stack(170, 50, 70)}</g>`;
-    s += lime([[240, 222], [258, 222]], 18) + pulley([270, 222], 13) + cable([[282, 222], [420, 222]]);
+    s += lime([[240, 212], [258, 212]], 18) + pulley([270, 212], 13) + cable([[282, 212], [420, 212]]);
     s += pr.far + pr.body + pr.legN + pr.armN;
-    s += lime([[420, 208], [420, 236]], 12);
-    s += arrow([[460, 222], [580, 222]]);
-    s += marker(1, [258, 222], [200, 300]);
-    s += marker(2, [420, 236], [470, 300]);
+    s += lime([[420, 198], [420, 226]], 12);
+    s += arrow([[460, 212], [580, 212]]);
+    s += marker(1, [258, 212], [200, 300]);
+    s += marker(2, [420, 226], [470, 300]);
     return s;
   } });
 
@@ -943,7 +946,7 @@ add_({ code: 'banco-abdominal-declinado', group: 'core', name: 'Banco de abdomin
   reg: ['Inclinação do banco: comece com pouca inclinação.', 'Apoio dos pés: pés presos sob os rolos.'],
   alt: 'pessoa deitada no banco declinado com os pés presos, seta em arco enrolando o tronco para cima', draw() {
     const H = [420, 380];
-    const pr = person({ hip: H, torsoAng: 162, headTilt: 0, hand: P(P(H, 110, 162), 22, -60), elbow: [0, -1], ankle: [530, 352], knee: [0.2, -1], footAng: 90 });
+    const pr = person({ hip: H, torsoAng: 162, headTilt: 0, hand: P(P(H, 100, 162), 22, 252), elbow: [0.3, -1], ankle: [530, 352], knee: [0.2, -1], footAng: 90 });
     let s = floor(150, 600);
     s += tube([[200, 470], [200, G]], 14) + tube([[480, 400], [500, G]], 14) + tube([[200, 470], [500, 400]], 10);
     s += pr.far;
@@ -994,7 +997,7 @@ add_({ code: 'bike-ergometrica', group: 'cardio', name: 'Bicicleta ergométrica'
     s += lime([[470, 236], [500, 236]], 12) + console_([520, 206], 70, 40, -10);
     s += lime([[460, 300], [478, 290]], 10);
     s += pr.armN;
-    s += arcArrow(crank, 78, 200, 480);
+    s += arcArrow(crank, 64, 200, 470);
     s += marker(1, [300, 360], [210, 380]);
     s += marker(2, [500, 236], [560, 140]);
     s += marker(3, [478, 290], [590, 320]);
@@ -1036,7 +1039,7 @@ add_({ code: 'remo-ergometrico', group: 'cardio', name: 'Remo ergométrico', mus
     s += lime([[440, 494], [470, 430]], 16);
     s += pr.armN;
     s += lime([[470, 366], [478, 396]], 12);
-    s += arrow([[480, 270], [400, 258], [320, 270]]);
+    s += arrow([[480, 214], [400, 202], [320, 214]]);
     s += marker(1, [650, 420], [700, 360]);
     s += marker(2, [470, 430], [540, 360]);
     return s;
@@ -1053,7 +1056,7 @@ add_({ code: 'escada-ergometrica', group: 'cardio', name: 'Escada (simulador de 
     s += console_([580, 120], 84, 44, -10);
     s += pr.far + pr.body + pr.legN + pr.armN;
     s += circ([540, 280], 10, C.lime, C.dark, 3);
-    s += arrow([[300, 420], [370, 330]].map((p) => add(p, [-80, 0])));
+    s += arrow([[250, 440], [310, 360]]);
     s += marker(1, [580, 120], [660, 70]);
     s += marker(2, [540, 280], [640, 330]);
     return s;
