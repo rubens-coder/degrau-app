@@ -126,6 +126,11 @@ function animar(ex) {
   const keyTimes = list.map(([t]) => n1((t / total) * 1000) / 1000).join(';');
   let s = '';
   for (let j = 0; j < n; j++) s += elemento(poses[0][j], poses.map((p) => p[j]), n1(total), keyTimes);
+  if (ex.rot) {
+    // o grupo inteiro gira (ex.: prancha lateral subindo o quadril)
+    const vals = list.map(([, t]) => `${n1(ex.rot.a(t))} ${ex.rot.c[0]} ${ex.rot.c[1]}`);
+    s = `<g transform="rotate(${vals[0]})"><animateTransform attributeName="transform" type="rotate" dur="${n1(total)}s" repeatCount="indefinite" keyTimes="${keyTimes}" values="${vals.join(';')}"/>${s}</g>`;
+  }
   return { s, total };
 }
 
