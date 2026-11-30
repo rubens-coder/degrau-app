@@ -63,7 +63,7 @@ POSTS = [
  ("2026-12-03","20:00","Story (pelo celular)", [], "Story: bastidores",
   "Foto ou vídeo curto da gravação dos exercícios com o Eduardo. Texto: \"Gravando os vídeos de cada exercício do app 🎥\"."),
  ("2026-12-04","19:00","Reels · vídeo RC-kettlebell.mp4 (capa: RC-kettlebell-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RC-kettlebell-capa","video:RC-kettlebell"], "Força que sobe",
-  "Força que sobe, um degrau por vez. 💚\nDevagar, com a coluna reta: técnica antes de carga.\nTreino do dia pronto no app, no seu nível.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #kettlebell #academia #treino"),
+  "Força que sobe, um degrau por vez. 💚\nDevagar, coluna reta, quadril para trás: técnica antes de carga.\nTreino do dia pronto no app, no seu nível.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #kettlebell #academia #treino"),
  ("2026-12-04","20:00","Story (pelo celular)", [], "Story: respostas + enquete",
   "3 ou 4 telas com as respostas da caixinha (texto revisado pelo Eduardo). Depois, adesivo Enquete: \"Onde você vai treinar?\" Casa · Academia · Hotel."),
  ("2026-12-05","11:00","Story (pelo celular)", [], "Story: contagem regressiva",
