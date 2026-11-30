@@ -50,11 +50,11 @@ POSTS = [
   "Você não desistiu por preguiça. 💚\nVocê começou forte demais, sem plano, e mediu tudo pela balança.\nNa DEGRAU o treino começa no seu nível e sobe um degrau a cada 4 semanas.\nManda para alguém que já começou e parou várias vezes.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #treinoemcasa #comecardenovo"),
  ("2026-11-30","20:00","Story (pelo celular)", [], "Story: enquete",
   "Adesivo Enquete: \"Quantas vezes você já começou a treinar e parou?\" Opções: 1 vez · 2 ou 3 · Perdi a conta."),
- ("2026-12-01","18:30","Feed · carrossel · AGUARDA OK DO EDUARDO · convidar @ do Eduardo como colaborador", r("N1-hotel",7), "15 min no quarto do hotel",
+ ("2026-12-01","18:30","Feed · carrossel · APROVADO PELO EDUARDO (30/11) · convidar @ do Eduardo como colaborador", r("N1-hotel",7), "15 min no quarto do hotel",
   "Treino de 15 minutos no quarto do hotel, sem equipamento. 🧳\nSalva para a próxima viagem 📌 e manda para quem vive viajando.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #treinonohotel #treinoemcasa #viagem"),
  ("2026-12-01","20:00","Story (pelo celular)", [], "Story: quiz",
   "Adesivo Quiz: \"Para quem está começando, quantos treinos por semana já trazem resultado?\" Opções: 1 · 2 a 3 (correta) · 6 · Todo dia."),
- ("2026-12-02","18:30","Feed · carrossel · AGUARDA OK DO EDUARDO", r("N2-mitos",7), "Mito ou verdade",
+ ("2026-12-02","18:30","Feed · carrossel · APROVADO PELO EDUARDO (30/11)", r("N2-mitos",7), "Mito ou verdade",
   "Mito ou verdade? 5 frases que todo mundo já ouviu sobre treino. 🤔\nQual delas você acreditava? Conta nos comentários 👇\nRespostas revisadas pelo nosso responsável técnico, Eduardo Geremias Lopes (CREF3/SC 009244).\n#UmPorVez #mitoouverdade #treino"),
  ("2026-12-02","20:00","Story (pelo celular)", [], "Story: caixinha de perguntas",
   "Adesivo Caixa de perguntas: \"Pergunte ao Eduardo (CREF3/SC 009244)\". As respostas saem na sexta. Não responder dúvida de saúde individual: \"me chama no direct\"."),
@@ -66,7 +66,7 @@ POSTS = [
   "3 ou 4 telas com as respostas da caixinha (texto revisado pelo Eduardo). Depois, adesivo Enquete: \"Onde você vai treinar?\" Casa · Academia · Hotel."),
  ("2026-12-05","11:00","Story (pelo celular)", [], "Story: contagem regressiva",
   "Bastidor da semana + adesivo Contagem regressiva \"Abertura DEGRAU\" para 12/12 às 9h."),
- ("2026-12-06","10:00","Feed · carrossel · AGUARDA OK DO EDUARDO", r("N3-comece",6), "Comece aqui",
+ ("2026-12-06","10:00","Feed · carrossel · APROVADO PELO EDUARDO (30/11)", r("N3-comece",6), "Comece aqui",
   "Nunca treinou ou parou há muito tempo? Comece por aqui. 👇\n3 exercícios simples, 2 a 3 vezes por semana.\nSalva 📌 e marca quem vai começar com você.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #iniciante #treinoemcasa"),
  ("2026-12-06","19:00","Story (pelo celular)", [], "Story: faltam 6 dias",
   "Repost do carrossel \"Comece aqui\" + texto \"Faltam 6 dias para a abertura\" com adesivo Link para degrau.fit/lista."),
@@ -137,7 +137,7 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 </div>
 <h2>Esta semana (30/11 a 06/12)</h2>
 <p><a class="dl" href="/conteudo/degrau-semana-3011.zip" download>⬇ Baixar as artes e vídeos da semana (.zip)</a> <a class="dl" href="/conteudo/degrau-todas-as-artes.zip" download>⬇ Baixar todas as artes (.zip)</a></p>
-<p>2 Reels, 3 carrosséis novos e Stories todos os dias, além dos posts de pré-lançamento já programados (03, 04 e 05/12). Os carrosséis com exercício só vão ao ar com o OK do Eduardo.</p>
+<p>2 Reels, 3 carrosséis novos e Stories todos os dias, além dos posts de pré-lançamento já programados (03, 04 e 05/12). Os carrosséis com exercício já foram aprovados pelo Eduardo em 30/11.</p>
 <h2>Instruções para agendar (Meta Business Suite)</h2>
 <ol>
 <li>Abra business.facebook.com → Planner, conta @degrau.fit.</li>
