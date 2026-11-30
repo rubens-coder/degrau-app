@@ -174,9 +174,17 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div class="toolbar"><h2 style="margin:0">Últimas aulas</h2><span class="note" id="a-resumo"></span></div>
       <div id="a-lista"><p class="empty">Carregando…</p></div>
     </div>
-    <div class="card" style="margin-top:14px">
-      <h2 style="margin-top:0">Em breve</h2>
-      <p class="note">Avaliação física com gráfico de evolução e treino individual para os dias sem aula.</p>
+    <div class="card" style="margin-top:14px" id="sec-aval">
+      <h2 style="margin-top:0">Avaliação física</h2>
+      <div class="f-grid"><label>Aluno<select id="v-aluno"></select></label><label>Data<input type="date" id="v-data"></label></div>
+      <p class="note" style="margin-top:10px">Preencha só o que mediu. Medidas em cm, testes em repetições ou segundos.</p>
+      <div class="f-grid" id="v-campos" style="margin-top:8px"></div>
+      <p class="note" style="margin-top:10px"><b>Observações</b></p>
+      <textarea id="v-obs" rows="2" style="background:var(--graf);color:var(--off);border:1px solid var(--line);border-radius:8px;padding:9px;font:14px Inter;width:100%"></textarea>
+      <div style="margin-top:12px"><button class="btn" id="v-salvar">✔ Salvar avaliação</button></div>
+      <h3 style="margin-top:22px">Evolução</h3>
+      <div id="v-hist"><p class="note">Escolha um aluno para ver o histórico.</p></div>
+      <p class="note" style="margin-top:8px">A evolução mostra o aluno comparado com ele mesmo. Não prometemos quilos nem prazo.</p>
     </div>
     <footer>DEGRAU · área do personal. Dados de saúde dos alunos protegidos pela LGPD: use só para acompanhar o treino.</footer>
   </main>
@@ -233,6 +241,65 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     if (b.tipo === 'rounds') return (b.rodadas||'?') + ' rounds de ' + (b.trabalho||'?') + ' / pausa ' + (b.pausa||'?') + (b.descricao ? ' · ' + b.descricao : '');
     if (b.tipo === 'intervalo') return 'Intervalos ' + (b.trabalho||'?') + ' / ' + (b.pausa||'?') + ' × ' + (b.rodadas||'?') + (b.descricao ? ' · ' + b.descricao : '');
     return b.descricao || '';
+  }
+  var AV_CAMPOS = [
+    ['peso','Peso (kg)','0.1'],['cintura_cm','Cintura (cm)','0.5'],['quadril_cm','Quadril (cm)','0.5'],['braco_cm','Braço (cm)','0.5'],['coxa_cm','Coxa (cm)','0.5'],
+    ['gordura_pct','% de gordura','0.1'],['massa_magra_kg','Massa magra (kg)','0.1'],['fc_repouso','FC de repouso (bpm)','1'],
+    ['flexoes_1min','Flexões em 1 min','1'],['prancha_s','Prancha (segundos)','1'],['sentar_levantar_30s','Sentar e levantar em 30 s','1']];
+  var AV_GRAF = [['peso','Peso','kg'],['cintura_cm','Cintura','cm'],['gordura_pct','% de gordura','%'],['massa_magra_kg','Massa magra','kg'],['flexoes_1min','Flexões em 1 min',''],['prancha_s','Prancha','s'],['sentar_levantar_30s','Sentar e levantar','']];
+  var AVS = [];
+  function iniciarAval(){
+    var sel = $('v-aluno'), atual = sel.value;
+    sel.innerHTML = '<option value="">Escolha o aluno</option>' + ALUNOS.map(function(a){ return '<option value="'+a.user_id+'"'+(a.user_id===atual?' selected':'')+'>'+esc(a.nome)+'</option>'; }).join('');
+    if (!$('v-data').value) $('v-data').value = hojeISO();
+    if (!$('v-campos').innerHTML) $('v-campos').innerHTML = AV_CAMPOS.map(function(c){ return '<label>'+c[1]+'<input type="number" inputmode="decimal" step="'+c[2]+'" data-av="'+c[0]+'"></label>'; }).join('');
+    if (atual) carregarAval();
+  }
+  function grafico(lista, campo, unid){
+    var pts = lista.filter(function(a){ return a[campo] != null; }).map(function(a){ return { d: a.data, v: +a[campo] }; });
+    if (!pts.length) return '';
+    var W = 300, H = 90, pad = 14, min = Math.min.apply(null, pts.map(function(p){ return p.v; })), max = Math.max.apply(null, pts.map(function(p){ return p.v; }));
+    if (max === min){ max += 1; min -= 1; }
+    var xy = pts.map(function(p, i){ var x = pts.length === 1 ? W/2 : pad + i * (W - 2*pad) / (pts.length - 1); var y = H - pad - (p.v - min) / (max - min) * (H - 2*pad); return [x, y]; });
+    var ult = pts[pts.length-1].v, pri = pts[0].v, dif = Math.round((ult - pri) * 10) / 10;
+    return '<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>'+esc(AV_GRAF.filter(function(g){ return g[0]===campo; })[0][1])+'</b><span>'+String(ult).replace('.',',')+' '+unid+(pts.length>1 ? ' <span class="note">('+(dif>0?'+':'')+String(dif).replace('.',',')+' desde '+dt(pts[0].d)+')</span>' : '')+'</span></div>'
+      + '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:90px"><polyline fill="none" stroke="#C8F135" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+xy.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'"/>'
+      + xy.map(function(p){ return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#C8F135"/>'; }).join('')+'</svg></div>';
+  }
+  async function carregarAval(){
+    var uid = $('v-aluno').value;
+    if (!uid){ $('v-hist').innerHTML = '<p class="note">Escolha um aluno para ver o histórico.</p>'; return; }
+    var r = await sb.from('avaliacoes').select('*').eq('user_id', uid).order('data');
+    AVS = r.data || [];
+    var graf = AV_GRAF.map(function(g){ return grafico(AVS, g[0], g[2]); }).join('');
+    $('v-hist').innerHTML = AVS.length
+      ? '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">'+graf+'</div>'
+        + '<p class="note" style="margin-top:10px">'+AVS.length+' avaliação(ões): '+AVS.slice().reverse().map(function(a){ return '<a href="#" data-avd="'+a.data+'" style="color:var(--lime)">'+dt(a.data)+'</a>'; }).join(' · ')+'</p>'
+      : '<p class="note">Nenhuma avaliação deste aluno ainda.</p>';
+  }
+  function preencherAval(d){
+    var a = AVS.filter(function(x){ return x.data === d; })[0] || {};
+    $('v-data').value = d;
+    document.querySelectorAll('[data-av]').forEach(function(x){ x.value = a[x.dataset.av] != null ? a[x.dataset.av] : ''; });
+    $('v-obs').value = a.obs || '';
+  }
+  async function cliqueAval(t){
+    var v;
+    if ((v = t.getAttribute('data-avd'))){ preencherAval(v); $('sec-aval').scrollIntoView({behavior:'smooth'}); return true; }
+    if (t.id === 'v-salvar'){
+      var uid = $('v-aluno').value; if (!uid){ alert('Escolha o aluno.'); return true; }
+      var reg = { user_id: uid, data: $('v-data').value || hojeISO(), obs: $('v-obs').value || null, fonte: 'manual' }, algum = false;
+      document.querySelectorAll('[data-av]').forEach(function(x){ var n = parseFloat(String(x.value).replace(',','.')); reg[x.dataset.av] = isNaN(n) ? null : n; if (!isNaN(n)) algum = true; });
+      if (!algum){ alert('Preencha pelo menos uma medida ou teste.'); return true; }
+      reg.personal_id = (await sb.auth.getUser()).data.user.id; reg.atualizado_em = new Date().toISOString();
+      t.disabled = true;
+      var rs = await sb.from('avaliacoes').upsert(reg, { onConflict: 'user_id,data' });
+      t.disabled = false;
+      if (rs.error){ alert('Não salvou: ' + rs.error.message); return true; }
+      document.querySelectorAll('[data-av]').forEach(function(x){ x.value = ''; }); $('v-obs').value = '';
+      alert('Avaliação salva.'); carregarAval(); return true;
+    }
+    return false;
   }
   async function carregarAulas(){
     if (!EXS.length){ EXS = (await sb.from('exercicios').select('codigo,nome').order('nome')).data || []; renderBlocos(); }
@@ -296,11 +363,12 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         : (a.whatsapp ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/55' + esc(a.whatsapp) + '">WhatsApp</a>' : '') + '<button class="btn ghost sm" data-sai="' + a.user_id + '">Desvincular</button>';
       return '<div class="aluno"><div><div class="n">' + esc(a.nome) + '</div><div class="e">' + esc(a.email) + '</div>' + pills + '</div><div class="acoes">' + acoes + '</div></div>';
     }).join('') : '<p class="empty">Nenhum aluno ainda. Mande seu link de convite.</p>';
-    ALUNOS = al.filter(function(a){ return !a.pendente; }); renderAlunosAula(); carregarAulas();
+    ALUNOS = al.filter(function(a){ return !a.pendente; }); renderAlunosAula(); carregarAulas(); iniciarAval();
   }
   document.addEventListener('click', async function(e){
     var t = e.target, v;
     if (await cliqueAula(t)) return;
+    if (await cliqueAval(t)) return;
     if (t.id === 'b-copiar'){ try { await navigator.clipboard.writeText($('link').textContent); t.textContent = 'Copiado ✔'; } catch(_) { prompt('Copie o link:', $('link').textContent); } return; }
     if ((v = t.getAttribute('data-ok'))){ var r1 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: true }); if (r1.error) return alert(r1.error.message); carregar(); }
     if ((v = t.getAttribute('data-nao'))){ if (!confirm('Recusar este pedido?')) return; var r2 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: false }); if (r2.error) return alert(r2.error.message); carregar(); }
@@ -321,6 +389,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   });
   document.querySelectorAll('[data-sair]').forEach(function(b){ b.addEventListener('click', async function(){ await sb.auth.signOut(); mostrar('v-login'); }); });
   $('b-atualizar').addEventListener('click', carregar);
+  $('v-aluno').addEventListener('change', function(){ document.querySelectorAll('[data-av]').forEach(function(x){ x.value = ''; }); carregarAval(); });
   iniciar();
 })();
 </script>
