@@ -27,5 +27,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/gestao",
+      "destination": "/painel",
+      "permanent": false
+    },
+    {
+      "source": "/gest%C3%A3o",
+      "destination": "/painel",
+      "permanent": false
+    },
+    {
+      "source": "/gestão",
+      "destination": "/painel",
+      "permanent": false
+    }
   ]
 }
