@@ -18,149 +18,539 @@ body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-se
 .kicker{color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
 h1{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:1.05}
 h1 .hl{color:var(--lime)}
-.lead{color:var(--soft);max-width:720px;margin-top:12px}
+.lead{color:var(--soft);max-width:760px;margin-top:12px}
 .aviso{display:inline-block;margin-top:18px;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
-nav.grupos{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:28px -16px 0;padding:12px 16px;background:rgba(21,23,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.grupos a{color:var(--off);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px;color:var(--soft);align-items:center}
+nav.grupos{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;margin:24px -16px 0;padding:10px 16px;background:rgba(21,23,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.grupos a{color:var(--off);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+nav.grupos a small{color:var(--lime);font-weight:700;margin-left:4px}
 nav.grupos a:hover{border-color:var(--lime)}
-.grupo{padding-top:36px;scroll-margin-top:64px}
-.grupo h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:24px;border-left:4px solid var(--lime);padding-left:12px}
-h3.sub{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:16px;color:var(--soft);margin-top:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
+.grupo{padding-top:36px;scroll-margin-top:96px}
+.grupo h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:22px;border-left:4px solid var(--lime);padding-left:12px}
+h3.sub{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:15px;color:var(--soft);margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
 .card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .card figure{background:radial-gradient(120% 90% at 50% 20%,#262A32 0%,#1B1E24 70%);border-bottom:1px solid var(--line)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
-.info{padding:14px 16px 16px}
-.info h3{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:17px;line-height:1.15}
-.nivel{display:inline-block;background:var(--lime);color:var(--graf);font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.info{padding:12px 14px 16px}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.selos span{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;letter-spacing:.02em}
+.eq{border:1.5px solid var(--off);color:var(--off)}
+.eq-halter{border-color:var(--lime);color:var(--lime)}
+.eq-elastico{background:var(--lime);border:1.5px solid var(--lime);color:var(--graf)}
+.dg{border:1px solid var(--line);color:var(--soft)}
+.novo{background:var(--off);color:var(--graf)}
+.info h3{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:16px;line-height:1.15}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--gray);margin-top:4px}
 .mus{color:var(--soft);font-size:14px;margin-top:8px}
 .mus b{color:var(--off);font-weight:600}
+.inc{color:var(--gray);font-size:13px;margin-top:6px}
 footer{margin-top:48px;color:var(--gray);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <p class="kicker">Casa e hotel · animações · protótipo</p>
+  <p class="kicker">Casa, hotel e academia sem máquina · animações · protótipo</p>
   <h1>Como fazer <span class="hl">cada exercício</span></h1>
-  <p class="lead">23 animações próprias da DEGRAU, em loop: posição inicial, posição final e volta, com uma pausa curta em cada ponta. A figura mostra o caminho do movimento; halteres em verde. Sem aparelho, ou com halter e cadeira.</p>
+  <p class="lead">86 animações próprias da DEGRAU (63 novas, da tabela de trocas), em loop: posição inicial, posição final e volta, com pausa curta em cada ponta. Halteres, kettlebell, elástico e toalha aparecem em verde. Agrupadas pelos 11 padrões de movimento da tabela de trocas.</p>
   <span class="aviso">Rascunho: aguarda revisão do Eduardo Geremias Lopes, CREF3/SC 009244</span>
-  <nav class="grupos" aria-label="Grupos"><a href="#pernas">Pernas</a><a href="#empurrar">Empurrar</a><a href="#core">Core</a><a href="#cardio">Cardio leve</a><a href="#progressoes">Progressões</a></nav>
-  <section id="pernas" class="grupo"><h2>Pernas</h2><div class="grid">
+  <p class="legenda">Equipamento: <span class="selos"><span class="eq eq-corpo">Corpo</span><span class="eq eq-halter">Halter/KB</span><span class="eq eq-elastico">Elástico</span></span></p>
+  <nav class="grupos" aria-label="Padrões"><a href="#agachar">1. Agachar <small>7</small></a><a href="#avancar">2. Avançar <small>6</small></a><a href="#dobradica">3. Dobradiça de quadril <small>12</small></a><a href="#empurrar_h">4. Empurrar na horizontal <small>9</small></a><a href="#empurrar_v">5. Empurrar para cima <small>7</small></a><a href="#puxar_h">6. Puxar na horizontal <small>7</small></a><a href="#puxar_v">7. Puxar de cima <small>7</small></a><a href="#anti_extensao">8. Core: segurar o tronco reto <small>7</small></a><a href="#anti_rotacao">9. Core: resistir à rotação <small>9</small></a><a href="#panturrilha">10. Panturrilha <small>6</small></a><a href="#cardio">11. Cardio <small>9</small></a><a href="#progressoes">Progressões</a></nav>
+  <section id="agachar" class="grupo"><h2>1. Agachar</h2><div class="grid">
       <article class="card">
-        <figure><img src="agachamento_cadeira.svg" alt="Agachamento até a cadeira: Pessoa de pé na frente da cadeira leva o quadril para trás até encostar de leve no assento e volta a subir." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 1</span><h3>Agachamento até a cadeira</h3><p class="code">agachamento_cadeira</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
+        <figure><img src="agachamento_cadeira.svg" alt="Agachamento até a cadeira: Pessoa de pé na frente da cadeira leva o quadril para trás até encostar de leve no assento e volta a subir." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 1</span></p>
+        <h3>Agachamento até a cadeira</h3><p class="code">agachamento_cadeira</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
       </article>
       <article class="card">
-        <figure><img src="agachamento_goblet.svg" alt="Agachamento goblet: Pessoa segura um halter em pé junto ao peito e agacha com o tronco firme." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 3</span><h3>Agachamento goblet</h3><p class="code">agachamento_goblet</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e tronco.</p></div>
+        <figure><img src="agachamento_livre.svg" alt="Agachamento livre: Pessoa de pé agacha levando o quadril para trás até as coxas ficarem perto da horizontal e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-3</span><span class="dg">Nível 2</span></p>
+        <h3>Agachamento livre</h3><p class="code">agachamento_livre</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
       </article>
       <article class="card">
-        <figure><img src="passada_tras.svg" alt="Passada para trás com apoio: Pessoa com uma mão no encosto da cadeira dá um passo grande para trás e desce até os joelhos perto de 90°." width="800" height="600"></figure>
-        <div class="info"><h3>Passada para trás com apoio</h3><p class="code">passada_tras</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
+        <figure><img src="agachamento_goblet.svg" alt="Agachamento goblet: Pessoa segura um halter em pé junto ao peito e agacha com o tronco firme." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span><span class="dg">Nível 3</span></p>
+        <h3>Agachamento goblet</h3><p class="code">agachamento_goblet</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e tronco.</p></div>
       </article>
       <article class="card">
-        <figure><img src="ponte_gluteo.svg" alt="Ponte de glúteo: Pessoa deitada de barriga para cima, joelhos dobrados e pés no chão, sobe o quadril até alinhar ombros e joelhos e desce." width="800" height="600"></figure>
-        <div class="info"><h3>Ponte de glúteo</h3><p class="code">ponte_gluteo</p><p class="mus"><b>Trabalha:</b> glúteos e parte de trás da coxa.</p></div>
+        <figure><img src="agachamento_elastico.svg" alt="Agachamento com elástico sob os pés: Pessoa pisa no elástico, segura as pontas na frente dos ombros e agacha levando o quadril para trás." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Agachamento com elástico sob os pés</h3><p class="code">agachamento_elastico</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p><p class="inc">Vale também para: agachamento com elástico duplo (mais tensão).</p></div>
       </article>
       <article class="card">
-        <figure><img src="elevacao_pelvica.svg" alt="Elevação pélvica: Pessoa com as costas apoiadas no banco e o peso sobre o quadril sobe o quadril até alinhar com os joelhos e desce." width="800" height="600"></figure>
-        <div class="info"><h3>Elevação pélvica</h3><p class="code">elevacao_pelvica</p><p class="mus"><b>Trabalha:</b> glúteos.</p></div>
+        <figure><img src="agachamento_bulgaro.svg" alt="Agachamento búlgaro: Pessoa com o pé de trás apoiado no assento da cadeira desce o joelho de trás em direção ao chão e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="dg">Nível 4</span></p>
+        <h3>Agachamento búlgaro</h3><p class="code">agachamento_bulgaro</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
       </article>
       <article class="card">
-        <figure><img src="dobradica_quadril.svg" alt="Dobradiça de quadril: Pessoa em pé com as mãos na cintura leva o quadril para trás e inclina o tronco com as costas retas, depois volta." width="800" height="600"></figure>
-        <div class="info"><h3>Dobradiça de quadril</h3><p class="code">dobradica_quadril</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e lombar.</p></div>
+        <figure><img src="agachamento_bulgaro_halteres.svg" alt="Agachamento búlgaro com halteres: Pessoa com o pé de trás no assento da cadeira e um halter em cada mão desce o joelho de trás em direção ao chão e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Agachamento búlgaro com halteres</h3><p class="code">agachamento_bulgaro_halteres</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p><p class="inc">Vale também para: búlgaro com halteres do padrão avançar.</p></div>
       </article>
       <article class="card">
-        <figure><img src="abducao_quadril.svg" alt="Abdução de quadril deitado: Pessoa deitada de lado, perna de baixo dobrada, sobe a perna de cima esticada um pouco acima do quadril e desce." width="800" height="600"></figure>
-        <div class="info"><h3>Abdução de quadril deitado</h3><p class="code">abducao_quadril</p><p class="mus"><b>Trabalha:</b> lateral do glúteo.</p></div>
-      </article>
-      <article class="card">
-        <figure><img src="panturrilha.svg" alt="Elevação de panturrilha: Pessoa em pé com as mãos apoiadas na parede sobe na ponta dos pés, segura e desce devagar." width="800" height="600"></figure>
-        <div class="info"><h3>Elevação de panturrilha</h3><p class="code">panturrilha</p><p class="mus"><b>Trabalha:</b> panturrilhas e tornozelos.</p></div>
-      </article>
-  </div></section>
-  <section id="empurrar" class="grupo"><h2>Empurrar</h2><div class="grid">
-      <article class="card">
-        <figure><img src="flexao_inclinada.svg" alt="Flexão inclinada: Pessoa com as mãos numa mesa firme e o corpo reto como uma prancha dobra os cotovelos levando o peito perto do apoio e empurra de volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 2</span><h3>Flexão inclinada</h3><p class="code">flexao_inclinada</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
-      </article>
-      <article class="card">
-        <figure><img src="supino_halteres.svg" alt="Supino com halteres: Pessoa deitada no banco desce os halteres até a linha do peito, cotovelos um pouco abaixo do banco, e empurra para cima." width="800" height="600"></figure>
-        <div class="info"><h3>Supino com halteres</h3><p class="code">supino_halteres</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
-      </article>
-      <article class="card">
-        <figure><img src="desenvolvimento_halteres.svg" alt="Desenvolvimento com halteres sentado: Pessoa sentada com encosto, halteres na altura das orelhas, empurra para cima e desce até a altura das orelhas." width="800" height="600"></figure>
-        <div class="info"><h3>Desenvolvimento com halteres sentado</h3><p class="code">desenvolvimento_halteres</p><p class="mus"><b>Trabalha:</b> ombros e tríceps.</p></div>
+        <figure><img src="agachamento_bulgaro_elastico.svg" alt="Búlgaro com elástico: Pessoa pisa no elástico com o pé da frente, segura as pontas nos ombros e desce o joelho de trás." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Búlgaro com elástico</h3><p class="code">agachamento_bulgaro_elastico</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p><p class="inc">Vale também para: búlgaro com elástico do padrão avançar.</p></div>
       </article>
   </div></section>
-  <section id="core" class="grupo"><h2>Core</h2><div class="grid">
+  <section id="avancar" class="grupo"><h2>2. Avançar</h2><div class="grid">
       <article class="card">
-        <figure><img src="prancha.svg" alt="Prancha: Pessoa apoiada nos antebraços, cotovelos sob os ombros, tira os joelhos do chão e segura em linha reta da cabeça aos calcanhares." width="800" height="600"></figure>
-        <div class="info"><h3>Prancha</h3><p class="code">prancha</p><p class="mus"><b>Trabalha:</b> abdômen e tronco.</p></div>
+        <figure><img src="passada_tras.svg" alt="Passada para trás com apoio: Pessoa com uma mão no encosto da cadeira dá um passo grande para trás e desce até os joelhos perto de 90°." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Passada para trás com apoio</h3><p class="code">passada_tras</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
       </article>
       <article class="card">
-        <figure><img src="prancha_joelhos.svg" alt="Prancha com joelhos: Pessoa apoiada nos antebraços e joelhos leva o quadril à frente até formar uma linha reta dos joelhos à cabeça e segura." width="800" height="600"></figure>
-        <div class="info"><h3>Prancha com joelhos</h3><p class="code">prancha_joelhos</p><p class="mus"><b>Trabalha:</b> abdômen e tronco.</p></div>
+        <figure><img src="passada_tras_halteres.svg" alt="Passada para trás com halteres: Pessoa com um halter em cada mão dá um passo grande para trás e desce até os joelhos perto de 90°." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Passada para trás com halteres</h3><p class="code">passada_tras_halteres</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p><p class="inc">Vale também para: com halteres leves.</p></div>
       </article>
       <article class="card">
-        <figure><img src="dead_bug.svg" alt="Dead bug: Pessoa de barriga para cima, braços para o teto e joelhos a 90°, estica um braço e a perna oposta devagar, volta e troca." width="800" height="600"></figure>
-        <div class="info"><h3>Dead bug</h3><p class="code">dead_bug</p><p class="mus"><b>Trabalha:</b> abdômen profundo e controle da lombar.</p></div>
+        <figure><img src="passada_tras_elastico.svg" alt="Passada para trás com elástico: Pessoa pisa no elástico com o pé da frente, segura as pontas nos ombros e dá um passo grande para trás." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Passada para trás com elástico</h3><p class="code">passada_tras_elastico</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
       </article>
       <article class="card">
-        <figure><img src="perdigueiro.svg" alt="Perdigueiro: Pessoa em quatro apoios estica um braço à frente e a perna oposta para trás na linha do tronco, volta e troca." width="800" height="600"></figure>
-        <div class="info"><h3>Perdigueiro</h3><p class="code">perdigueiro</p><p class="mus"><b>Trabalha:</b> lombar, glúteos e equilíbrio.</p></div>
+        <figure><img src="afundo.svg" alt="Afundo parado: Pessoa com um pé à frente e outro atrás, mãos na cintura, desce o joelho de trás em direção ao chão e sobe sem mexer os pés." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Afundo parado</h3><p class="code">afundo</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p><p class="inc">Vale também para: búlgaro com 3 s na descida é o agachamento_bulgaro com outro ritmo.</p></div>
       </article>
       <article class="card">
-        <figure><img src="superman_y.svg" alt="Superman em Y: Pessoa deitada de barriga para baixo, braços à frente em Y, tira braços e peito um pouco do chão olhando para o chão, segura e desce." width="800" height="600"></figure>
-        <div class="info"><h3>Superman em Y</h3><p class="code">superman_y</p><p class="mus"><b>Trabalha:</b> costas, ombros e postura.</p></div>
+        <figure><img src="afundo_halteres.svg" alt="Afundo com halteres: Pessoa em passada parada, um halter em cada mão, desce o joelho de trás em direção ao chão e sobe." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Afundo com halteres</h3><p class="code">afundo_halteres</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="afundo_elastico.svg" alt="Afundo com elástico: Pessoa pisa no elástico com o pé da frente, segura as pontas nos ombros e faz o afundo parado." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Afundo com elástico</h3><p class="code">afundo_elastico</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
       </article>
   </div></section>
-  <section id="cardio" class="grupo"><h2>Cardio leve</h2><div class="grid">
+  <section id="dobradica" class="grupo"><h2>3. Dobradiça de quadril</h2><div class="grid">
       <article class="card">
-        <figure><img src="marcha.svg" alt="Marcha estacionária: Pessoa marcha no lugar subindo bem os joelhos e mexendo os braços no ritmo." width="800" height="600"></figure>
-        <div class="info"><h3>Marcha estacionária</h3><p class="code">marcha</p><p class="mus"><b>Trabalha:</b> coração e fôlego (sem impacto).</p></div>
+        <figure><img src="ponte_gluteo.svg" alt="Ponte de glúteo: Pessoa deitada de barriga para cima, joelhos dobrados e pés no chão, sobe o quadril até alinhar ombros e joelhos e desce." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Ponte de glúteo</h3><p class="code">ponte_gluteo</p><p class="mus"><b>Trabalha:</b> glúteos e parte de trás da coxa.</p></div>
       </article>
       <article class="card">
-        <figure><img src="polichinelo_sem_salto.svg" alt="Polichinelo sem salto: Pessoa de frente abre uma perna para o lado enquanto sobe os braços, volta e troca de lado." width="800" height="600"></figure>
-        <div class="info"><h3>Polichinelo sem salto</h3><p class="code">polichinelo_sem_salto</p><p class="mus"><b>Trabalha:</b> coração e fôlego (sem impacto).</p></div>
+        <figure><img src="dobradica_quadril.svg" alt="Dobradiça de quadril: Pessoa em pé com as mãos na cintura leva o quadril para trás e inclina o tronco com as costas retas, depois volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Dobradiça de quadril</h3><p class="code">dobradica_quadril</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e lombar.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="abducao_quadril.svg" alt="Abdução de quadril deitado: Pessoa deitada de lado, perna de baixo dobrada, sobe a perna de cima esticada um pouco acima do quadril e desce." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Abdução de quadril deitado</h3><p class="code">abducao_quadril</p><p class="mus"><b>Trabalha:</b> lateral do glúteo.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="terra_romeno_halteres.svg" alt="Terra romeno com halteres: Pessoa com um halter em cada mão leva o quadril para trás e desce os halteres rente às pernas com as costas retas, depois volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Terra romeno com halteres</h3><p class="code">terra_romeno_halteres</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e lombar.</p><p class="inc">Vale também para: dobradiça com halter leve.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="ponte_gluteo_peso.svg" alt="Ponte de glúteo com peso: Pessoa deitada com um halter sobre o quadril, segurando com as mãos, sobe o quadril até alinhar ombros e joelhos e desce." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Ponte de glúteo com peso</h3><p class="code">ponte_gluteo_peso</p><p class="mus"><b>Trabalha:</b> glúteos e parte de trás da coxa.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="ponte_gluteo_elastico.svg" alt="Ponte de glúteo com elástico nos joelhos: Pessoa deitada com um mini elástico acima dos joelhos sobe o quadril empurrando os joelhos para fora." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Ponte de glúteo com elástico nos joelhos</h3><p class="code">ponte_gluteo_elastico</p><p class="mus"><b>Trabalha:</b> glúteos (inclusive a lateral).</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="ponte_gluteo_unilateral.svg" alt="Ponte de glúteo com 1 perna: Pessoa deitada com um pé no chão e a outra perna esticada sobe o quadril até alinhar ombros e joelho." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Ponte de glúteo com 1 perna</h3><p class="code">ponte_gluteo_unilateral</p><p class="mus"><b>Trabalha:</b> glúteos e parte de trás da coxa.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="elevacao_pelvica.svg" alt="Elevação pélvica: Pessoa com as costas apoiadas no banco e o peso sobre o quadril sobe o quadril até alinhar com os joelhos e desce." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span></p>
+        <h3>Elevação pélvica</h3><p class="code">elevacao_pelvica</p><p class="mus"><b>Trabalha:</b> glúteos.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="bom_dia_elastico.svg" alt="Bom-dia com elástico: Pessoa pisa no elástico, passa a outra ponta atrás dos ombros e inclina o tronco à frente com as costas retas." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Bom-dia com elástico</h3><p class="code">bom_dia_elastico</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e lombar.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="elevacao_pelvica_unilateral.svg" alt="Elevação pélvica com 1 perna no sofá: Pessoa com as costas apoiadas no sofá, um pé no chão e a outra perna esticada, sobe o quadril até alinhar com o joelho." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Elevação pélvica com 1 perna no sofá</h3><p class="code">elevacao_pelvica_unilateral</p><p class="mus"><b>Trabalha:</b> glúteos.</p><p class="inc">Vale também para: elevação pélvica no sofá (2 pernas) usa a animação elevacao_pelvica, sem o peso.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="terra_romeno_unilateral.svg" alt="Terra romeno com 1 perna: Pessoa em uma perna, halter na mão, inclina o tronco à frente enquanto a outra perna vai para trás na mesma linha, e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Terra romeno com 1 perna</h3><p class="code">terra_romeno_unilateral</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e equilíbrio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="terra_romeno_unilateral_elastico.svg" alt="Terra romeno com elástico, 1 perna: Pessoa pisa no elástico com o pé de apoio e faz o terra romeno em uma perna segurando a ponta do elástico." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Terra romeno com elástico, 1 perna</h3><p class="code">terra_romeno_unilateral_elastico</p><p class="mus"><b>Trabalha:</b> parte de trás da coxa, glúteos e equilíbrio.</p></div>
+      </article>
+  </div></section>
+  <section id="empurrar_h" class="grupo"><h2>4. Empurrar na horizontal</h2><div class="grid">
+      <article class="card">
+        <figure><img src="flexao_parede.svg" alt="Flexão na parede: Pessoa de pé com as mãos na parede, corpo reto, dobra os cotovelos levando o peito perto da parede e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 1</span></p>
+        <h3>Flexão na parede</h3><p class="code">flexao_parede</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_inclinada.svg" alt="Flexão inclinada: Pessoa com as mãos numa mesa firme e o corpo reto como uma prancha dobra os cotovelos levando o peito perto do apoio e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 2</span></p>
+        <h3>Flexão inclinada</h3><p class="code">flexao_inclinada</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="supino_halteres_chao.svg" alt="Supino com halteres no chão: Pessoa deitada no chão, joelhos dobrados, desce os halteres até os cotovelos encostarem no chão e empurra para cima." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Supino com halteres no chão</h3><p class="code">supino_halteres_chao</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="supino_elastico.svg" alt="Supino em pé com elástico: Pessoa de costas para a porta, elástico preso nela na altura do peito, empurra as mãos para a frente e volta devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Supino em pé com elástico</h3><p class="code">supino_elastico</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p><p class="inc">Vale também para: supino com elástico, pausa de 1 s.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_joelhos.svg" alt="Flexão com joelhos: Pessoa com joelhos e mãos no chão, linha reta dos joelhos à cabeça, desce o peito perto do chão e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="dg">Nível 3</span></p>
+        <h3>Flexão com joelhos</h3><p class="code">flexao_joelhos</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_chao.svg" alt="Flexão no chão: Pessoa em prancha alta, mãos sob os ombros, desce o peito perto do chão com o corpo reto e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3-5</span><span class="dg">Nível 4</span></p>
+        <h3>Flexão no chão</h3><p class="code">flexao_chao</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="supino_halteres.svg" alt="Supino com halteres: Pessoa deitada no banco desce os halteres até a linha do peito, cotovelos um pouco abaixo do banco, e empurra para cima." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span></p>
+        <h3>Supino com halteres</h3><p class="code">supino_halteres</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_pes_elevados.svg" alt="Flexão com pés elevados: Pessoa com os pés no assento da cadeira e as mãos no chão desce o peito com o corpo reto e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Flexão com pés elevados</h3><p class="code">flexao_pes_elevados</p><p class="mus"><b>Trabalha:</b> peito (parte de cima), ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_elastico.svg" alt="Flexão com elástico nas costas: Pessoa em prancha alta com o elástico passando por cima das costas e preso nas mãos desce o peito e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Flexão com elástico nas costas</h3><p class="code">flexao_elastico</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+      </article>
+  </div></section>
+  <section id="empurrar_v" class="grupo"><h2>5. Empurrar para cima</h2><div class="grid">
+      <article class="card">
+        <figure><img src="prancha_toque_ombro.svg" alt="Prancha alta com toque no ombro: Pessoa em prancha alta, sem girar o quadril, tira uma mão do chão, toca o ombro oposto e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Prancha alta com toque no ombro</h3><p class="code">prancha_toque_ombro</p><p class="mus"><b>Trabalha:</b> ombros, abdômen e tronco.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="y_parede.svg" alt="Y na parede: Pessoa de costas para a parede desliza os braços para cima em Y sem tirar costas e braços da parede." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Y na parede</h3><p class="code">y_parede</p><p class="mus"><b>Trabalha:</b> ombros, parte de cima das costas e postura.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="desenvolvimento_halteres.svg" alt="Desenvolvimento com halteres sentado: Pessoa sentada com encosto, halteres na altura das orelhas, empurra para cima e desce até a altura das orelhas." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span></p>
+        <h3>Desenvolvimento com halteres sentado</h3><p class="code">desenvolvimento_halteres</p><p class="mus"><b>Trabalha:</b> ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="desenvolvimento_elastico.svg" alt="Desenvolvimento com elástico sob os pés: Pessoa pisa no elástico, segura as pontas na altura das orelhas e empurra para cima." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-5</span><span class="novo">novo</span></p>
+        <h3>Desenvolvimento com elástico sob os pés</h3><p class="code">desenvolvimento_elastico</p><p class="mus"><b>Trabalha:</b> ombros e tríceps.</p><p class="inc">Vale também para: em pé com elástico · com 1 braço.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_pike_cadeira.svg" alt="Flexão pike inclinada na cadeira: Pessoa com as mãos no assento da cadeira e o quadril alto dobra os cotovelos levando a cabeça em direção ao assento e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Flexão pike inclinada na cadeira</h3><p class="code">flexao_pike_cadeira</p><p class="mus"><b>Trabalha:</b> ombros e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="desenvolvimento_halteres_em_pe.svg" alt="Desenvolvimento em pé com halteres: Pessoa em pé, halteres na altura das orelhas, empurra para cima sem arquear a lombar e desce até as orelhas." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Desenvolvimento em pé com halteres</h3><p class="code">desenvolvimento_halteres_em_pe</p><p class="mus"><b>Trabalha:</b> ombros, tríceps e tronco.</p><p class="inc">Vale também para: desenvolvimento com 1 braço em pé.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="flexao_pike.svg" alt="Flexão pike no chão: Pessoa com o quadril alto em V invertido dobra os cotovelos levando a cabeça em direção ao chão, à frente das mãos, e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Flexão pike no chão</h3><p class="code">flexao_pike</p><p class="mus"><b>Trabalha:</b> ombros e tríceps.</p></div>
+      </article>
+  </div></section>
+  <section id="puxar_h" class="grupo"><h2>6. Puxar na horizontal</h2><div class="grid">
+      <article class="card">
+        <figure><img src="superman_y.svg" alt="Superman em Y: Pessoa deitada de barriga para baixo, braços à frente em Y, tira braços e peito um pouco do chão olhando para o chão, segura e desce." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Superman em Y</h3><p class="code">superman_y</p><p class="mus"><b>Trabalha:</b> costas, ombros e postura.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_toalha_porta.svg" alt="Remada na toalha presa na porta: Pessoa segura uma toalha presa na maçaneta da porta, inclina o corpo reto para trás e puxa o peito em direção à porta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Remada na toalha presa na porta</h3><p class="code">remada_toalha_porta</p><p class="mus"><b>Trabalha:</b> meio das costas e bíceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_unilateral_halter.svg" alt="Remada com 1 braço apoiada: Pessoa com um joelho e uma mão apoiados no banco ou na cama puxa o halter até o lado do quadril, cotovelo junto ao corpo." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-5</span><span class="novo">novo</span></p>
+        <h3>Remada com 1 braço apoiada</h3><p class="code">remada_unilateral_halter</p><p class="mus"><b>Trabalha:</b> meio das costas, dorsais e bíceps.</p><p class="inc">Vale também para: remada com 1 braço pesada, pausa no alto.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_sentada_elastico.svg" alt="Remada sentada com elástico nos pés: Pessoa sentada no chão com o elástico nos pés puxa as pontas até o abdômen, juntando as escápulas." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Remada sentada com elástico nos pés</h3><p class="code">remada_sentada_elastico</p><p class="mus"><b>Trabalha:</b> meio das costas e bíceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_invertida_mesa.svg" alt="Remada invertida embaixo da mesa: Pessoa deitada embaixo de uma mesa muito firme segura a borda e puxa o peito até a mesa com o corpo reto." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Remada invertida embaixo da mesa</h3><p class="code">remada_invertida_mesa</p><p class="mus"><b>Trabalha:</b> costas, bíceps e abdômen.</p><p class="inc">Vale também para: com pés elevados (pés na cadeira): mesma animação.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_curvada_halteres.svg" alt="Remada curvada com halteres: Pessoa com o tronco inclinado e as costas retas puxa os halteres até o quadril e desce devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Remada curvada com halteres</h3><p class="code">remada_curvada_halteres</p><p class="mus"><b>Trabalha:</b> meio das costas, dorsais e bíceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="remada_elastico_porta.svg" alt="Remada com elástico ancorado na porta: Pessoa de frente para a porta, elástico preso nela na altura do peito, puxa os cotovelos para trás e volta devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Remada com elástico ancorado na porta</h3><p class="code">remada_elastico_porta</p><p class="mus"><b>Trabalha:</b> meio das costas, dorsais e bíceps.</p><p class="inc">Vale também para: remada com elástico, 3 s na volta.</p></div>
+      </article>
+  </div></section>
+  <section id="puxar_v" class="grupo"><h2>7. Puxar de cima</h2><div class="grid">
+      <article class="card">
+        <figure><img src="superman_w.svg" alt="Superman em W: Pessoa deitada de barriga para baixo tira o peito do chão e puxa os cotovelos para trás, formando um W, olhando para o chão." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Superman em W</h3><p class="code">superman_w</p><p class="mus"><b>Trabalha:</b> costas, ombros e postura.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="puxada_toalha_chao.svg" alt="Puxada deslizando a toalha: Pessoa deitada de barriga para baixo, mãos sobre uma toalha à frente, puxa a toalha deslizando no chão até os cotovelos ficarem ao lado do corpo." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Puxada deslizando a toalha</h3><p class="code">puxada_toalha_chao</p><p class="mus"><b>Trabalha:</b> dorsais e parte de cima das costas.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="pullover_chao.svg" alt="Pullover com halter no chão: Pessoa deitada no chão segura um halter com as duas mãos acima do peito e leva os braços para trás da cabeça, quase até o chão, e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Pullover com halter no chão</h3><p class="code">pullover_chao</p><p class="mus"><b>Trabalha:</b> dorsais, peito e tríceps.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="puxada_elastico.svg" alt="Puxada com elástico no alto da porta: Pessoa ajoelhada de frente para a porta, elástico preso no alto, puxa as mãos até a altura dos ombros levando os cotovelos para baixo." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Puxada com elástico no alto da porta</h3><p class="code">puxada_elastico</p><p class="mus"><b>Trabalha:</b> dorsais e bíceps.</p><p class="inc">Vale também para: puxada com 1 braço com elástico.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="barra_fixa.svg" alt="Barra fixa: Pessoa pendurada na barra com os braços esticados sobe até o queixo passar a barra e desce devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Barra fixa</h3><p class="code">barra_fixa</p><p class="mus"><b>Trabalha:</b> dorsais, bíceps e abdômen.</p><p class="inc">Vale também para: barra fixa só a descida lenta: mesma animação, subir com ajuda e descer em 3 a 5 s.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="pullover_banco.svg" alt="Pullover no banco: Pessoa deitada no banco segura um halter acima do peito e leva os braços para trás da cabeça até a linha do banco, e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Pullover no banco</h3><p class="code">pullover_banco</p><p class="mus"><b>Trabalha:</b> dorsais, peito e tríceps.</p><p class="inc">Vale também para: pullover pesado.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="barra_assistida_elastico.svg" alt="Barra fixa assistida com elástico: Pessoa com um joelho apoiado num elástico preso na barra sobe até o queixo passar a barra e desce devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Barra fixa assistida com elástico</h3><p class="code">barra_assistida_elastico</p><p class="mus"><b>Trabalha:</b> dorsais e bíceps.</p></div>
+      </article>
+  </div></section>
+  <section id="anti_extensao" class="grupo"><h2>8. Core: segurar o tronco reto</h2><div class="grid">
+      <article class="card">
+        <figure><img src="prancha.svg" alt="Prancha: Pessoa apoiada nos antebraços, cotovelos sob os ombros, tira os joelhos do chão e segura em linha reta da cabeça aos calcanhares." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-3</span></p>
+        <h3>Prancha</h3><p class="code">prancha</p><p class="mus"><b>Trabalha:</b> abdômen e tronco.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_joelhos.svg" alt="Prancha com joelhos: Pessoa apoiada nos antebraços e joelhos leva o quadril à frente até formar uma linha reta dos joelhos à cabeça e segura." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Prancha com joelhos</h3><p class="code">prancha_joelhos</p><p class="mus"><b>Trabalha:</b> abdômen e tronco.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="dead_bug.svg" alt="Dead bug: Pessoa de barriga para cima, braços para o teto e joelhos a 90°, estica um braço e a perna oposta devagar, volta e troca." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Dead bug</h3><p class="code">dead_bug</p><p class="mus"><b>Trabalha:</b> abdômen profundo e controle da lombar.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="dead_bug_halter.svg" alt="Dead bug segurando um halter: Pessoa de barriga para cima segura um halter com os braços esticados para o teto e estica uma perna de cada vez, sem tirar a lombar do chão." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Dead bug segurando um halter</h3><p class="code">dead_bug_halter</p><p class="mus"><b>Trabalha:</b> abdômen profundo e controle da lombar.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="dead_bug_elastico.svg" alt="Dead bug com elástico: Pessoa de barriga para cima segura o elástico preso atrás da cabeça com os braços esticados e estica uma perna de cada vez." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Dead bug com elástico</h3><p class="code">dead_bug_elastico</p><p class="mus"><b>Trabalha:</b> abdômen profundo e controle da lombar.</p><p class="inc">Vale também para: com elástico mais tenso.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_alcance.svg" alt="Prancha com alcance alternado: Pessoa em prancha nos antebraços estica um braço à frente sem girar o quadril, volta e troca." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Prancha com alcance alternado</h3><p class="code">prancha_alcance</p><p class="mus"><b>Trabalha:</b> abdômen, ombros e tronco.</p><p class="inc">Vale também para: prancha longa com alcance.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_arrasto_halter.svg" alt="Prancha com arrasto de halter: Pessoa em prancha alta, sem girar o quadril, passa a mão por baixo do corpo e arrasta o halter de um lado para o outro." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Prancha com arrasto de halter</h3><p class="code">prancha_arrasto_halter</p><p class="mus"><b>Trabalha:</b> abdômen, ombros e tronco.</p><p class="inc">Vale também para: prancha com arrasto pesado.</p></div>
+      </article>
+  </div></section>
+  <section id="anti_rotacao" class="grupo"><h2>9. Core: resistir à rotação</h2><div class="grid">
+      <article class="card">
+        <figure><img src="perdigueiro.svg" alt="Perdigueiro: Pessoa em quatro apoios estica um braço à frente e a perna oposta para trás na linha do tronco, volta e troca." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Perdigueiro</h3><p class="code">perdigueiro</p><p class="mus"><b>Trabalha:</b> lombar, glúteos e equilíbrio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_lateral_joelhos.svg" alt="Prancha lateral com joelhos: Pessoa de lado, apoiada no antebraço e nos joelhos, sobe o quadril até formar uma linha reta e segura." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Prancha lateral com joelhos</h3><p class="code">prancha_lateral_joelhos</p><p class="mus"><b>Trabalha:</b> abdômen lateral e glúteo médio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="caminhada_mala.svg" alt="Caminhada com 1 halter de um lado: Pessoa caminha devagar segurando um halter de um lado só, sem inclinar o tronco." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Caminhada com 1 halter de um lado</h3><p class="code">caminhada_mala</p><p class="mus"><b>Trabalha:</b> abdômen lateral, ombros e pegada.</p><p class="inc">Vale também para: caminhada pesada de 1 lado.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="pallof_elastico.svg" alt="Pallof com elástico: Pessoa de lado para a porta, elástico preso na altura do peito, empurra as mãos à frente sem deixar o tronco girar e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-5</span><span class="novo">novo</span></p>
+        <h3>Pallof com elástico</h3><p class="code">pallof_elastico</p><p class="mus"><b>Trabalha:</b> oblíquos e abdômen profundo.</p><p class="inc">Vale também para: Pallof com elástico em pé (também em anti-extensão).</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_lateral.svg" alt="Prancha lateral: Pessoa de lado, apoiada no antebraço e nos pés, sobe o quadril até formar uma linha reta da cabeça aos pés e segura." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Prancha lateral</h3><p class="code">prancha_lateral</p><p class="mus"><b>Trabalha:</b> abdômen lateral e glúteo médio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="pallof_ajoelhado_elastico.svg" alt="Pallof ajoelhado com elástico: Pessoa ajoelhada de lado para a porta empurra o elástico à frente sem girar o tronco." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Pallof ajoelhado com elástico</h3><p class="code">pallof_ajoelhado_elastico</p><p class="mus"><b>Trabalha:</b> oblíquos e abdômen profundo.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="prancha_lateral_elevacao.svg" alt="Prancha lateral com elevação da perna: Pessoa em prancha lateral sobe a perna de cima e desce, sem deixar o quadril cair." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Prancha lateral com elevação da perna</h3><p class="code">prancha_lateral_elevacao</p><p class="mus"><b>Trabalha:</b> abdômen lateral e glúteo médio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="caminhada_halter_alto.svg" alt="Caminhada com 1 halter no alto: Pessoa caminha devagar com um braço esticado para cima segurando um halter, sem arquear a lombar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Caminhada com 1 halter no alto</h3><p class="code">caminhada_halter_alto</p><p class="mus"><b>Trabalha:</b> abdômen, ombros e estabilidade.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="pallof_acima_elastico.svg" alt="Pallof com braços acima da cabeça: Pessoa de lado para a porta leva as mãos do peito para o alto da cabeça sem deixar o tronco girar nem a lombar arquear." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Pallof com braços acima da cabeça</h3><p class="code">pallof_acima_elastico</p><p class="mus"><b>Trabalha:</b> oblíquos e abdômen profundo.</p></div>
+      </article>
+  </div></section>
+  <section id="panturrilha" class="grupo"><h2>10. Panturrilha</h2><div class="grid">
+      <article class="card">
+        <figure><img src="panturrilha.svg" alt="Elevação de panturrilha: Pessoa em pé com as mãos apoiadas na parede sobe na ponta dos pés, segura e desce devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Elevação de panturrilha</h3><p class="code">panturrilha</p><p class="mus"><b>Trabalha:</b> panturrilhas e tornozelos.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="panturrilha_halteres.svg" alt="Panturrilha em pé com halteres: Pessoa em pé com um halter em cada mão sobe na ponta dos pés, segura e desce devagar." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Panturrilha em pé com halteres</h3><p class="code">panturrilha_halteres</p><p class="mus"><b>Trabalha:</b> panturrilhas.</p><p class="inc">Vale também para: panturrilha no degrau com halteres: mesma animação, com o degrau.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="panturrilha_elastico.svg" alt="Panturrilha com elástico: Pessoa no degrau pisa no elástico, segura as pontas nos ombros e sobe na ponta dos pés." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-3</span><span class="novo">novo</span></p>
+        <h3>Panturrilha com elástico</h3><p class="code">panturrilha_elastico</p><p class="mus"><b>Trabalha:</b> panturrilhas.</p><p class="inc">Vale também para: panturrilha no degrau com elástico.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="panturrilha_degrau.svg" alt="Panturrilha no degrau: Pessoa com a ponta dos pés no degrau e as mãos na parede desce os calcanhares abaixo do degrau e sobe na ponta dos pés." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Panturrilha no degrau</h3><p class="code">panturrilha_degrau</p><p class="mus"><b>Trabalha:</b> panturrilhas e tornozelos.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="panturrilha_degrau_unilateral.svg" alt="Panturrilha no degrau com 1 perna: Pessoa em uma perna no degrau, mãos na parede, desce o calcanhar abaixo do degrau e sobe na ponta do pé." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Panturrilha no degrau com 1 perna</h3><p class="code">panturrilha_degrau_unilateral</p><p class="mus"><b>Trabalha:</b> panturrilhas e equilíbrio.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="panturrilha_unilateral_halter.svg" alt="Panturrilha com 1 perna e halter: Pessoa em uma perna no degrau, mão na parede e halter na outra mão, desce o calcanhar abaixo do degrau e sobe na ponta do pé." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Panturrilha com 1 perna e halter</h3><p class="code">panturrilha_unilateral_halter</p><p class="mus"><b>Trabalha:</b> panturrilhas e equilíbrio.</p></div>
+      </article>
+  </div></section>
+  <section id="cardio" class="grupo"><h2>11. Cardio</h2><div class="grid">
+      <article class="card">
+        <figure><img src="marcha.svg" alt="Marcha estacionária: Pessoa marcha no lugar subindo bem os joelhos e mexendo os braços no ritmo." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Marcha estacionária</h3><p class="code">marcha</p><p class="mus"><b>Trabalha:</b> coração e fôlego (sem impacto).</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="polichinelo_sem_salto.svg" alt="Polichinelo sem salto: Pessoa de frente abre uma perna para o lado enquanto sobe os braços, volta e troca de lado." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span></p>
+        <h3>Polichinelo sem salto</h3><p class="code">polichinelo_sem_salto</p><p class="mus"><b>Trabalha:</b> coração e fôlego (sem impacto).</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="marcha_halteres.svg" alt="Marcha com halteres leves: Pessoa marcha no lugar subindo os joelhos e balançando os braços com um halter leve em cada mão." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Marcha com halteres leves</h3><p class="code">marcha_halteres</p><p class="mus"><b>Trabalha:</b> coração, fôlego e pernas.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="polichinelo_elastico.svg" alt="Polichinelo sem salto com elástico nos braços: Pessoa de frente abre uma perna para o lado enquanto sobe os braços abrindo o elástico, volta e troca de lado." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 1-2</span><span class="novo">novo</span></p>
+        <h3>Polichinelo sem salto com elástico nos braços</h3><p class="code">polichinelo_elastico</p><p class="mus"><b>Trabalha:</b> coração, fôlego e ombros.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="corrida_estacionaria.svg" alt="Corrida estacionária: Pessoa corre no lugar, apoiando a ponta dos pés, com os braços dobrados no ritmo. No hotel, sem bater os pés." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Corrida estacionária</h3><p class="code">corrida_estacionaria</p><p class="mus"><b>Trabalha:</b> coração e fôlego.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="subida_degrau.svg" alt="Subida no degrau: Pessoa apoia um pé inteiro no degrau, sobe empurrando com essa perna até ficar em pé em cima e desce com controle." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Subida no degrau</h3><p class="code">subida_degrau</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e fôlego.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="swing_kettlebell.svg" alt="Swing com kettlebell: Pessoa leva o kettlebell para trás entre as pernas com as costas retas e estende o quadril com força, subindo o peso até a altura do peito." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 3-5</span><span class="novo">novo</span></p>
+        <h3>Swing com kettlebell</h3><p class="code">swing_kettlebell</p><p class="mus"><b>Trabalha:</b> glúteos, parte de trás da coxa, fôlego.</p><p class="inc">Vale também para: swing com kettlebell leve.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="corrida_estacionaria_elastico.svg" alt="Corrida estacionária com elástico: Pessoa com um elástico na cintura preso atrás corre no lugar inclinando o corpo à frente." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-elastico">Elástico</span><span class="dg">Degrau 3</span><span class="novo">novo</span></p>
+        <h3>Corrida estacionária com elástico</h3><p class="code">corrida_estacionaria_elastico</p><p class="mus"><b>Trabalha:</b> coração, fôlego e pernas.</p></div>
+      </article>
+      <article class="card">
+        <figure><img src="burpee_sem_salto.svg" alt="Burpee sem salto: Pessoa agacha e apoia as mãos no chão, leva os pés para trás um de cada vez até a prancha, volta os pés e sobe, sem salto." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="novo">novo</span></p>
+        <h3>Burpee sem salto</h3><p class="code">burpee_sem_salto</p><p class="mus"><b>Trabalha:</b> corpo todo e fôlego.</p><p class="inc">Vale também para: burpee completo (casa): acrescenta a flexão e o salto no final.</p></div>
       </article>
   </div></section>
   <section id="progressoes" class="grupo"><h2>Progressões</h2>
     <h3 class="sub">Flexão: parede → inclinada → joelhos → chão</h3><div class="grid prog">
       <article class="card">
-        <figure><img src="flexao_parede.svg" alt="Flexão na parede: Pessoa de pé com as mãos na parede, corpo reto, dobra os cotovelos levando o peito perto da parede e empurra de volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 1</span><h3>Flexão na parede</h3><p class="code">flexao_parede</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
+        <figure><img src="flexao_parede.svg" alt="Flexão na parede: Pessoa de pé com as mãos na parede, corpo reto, dobra os cotovelos levando o peito perto da parede e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 1</span></p>
+        <h3>Flexão na parede</h3><p class="code">flexao_parede</p><p class="mus"><b>Trabalha:</b> peito, ombros e tríceps.</p></div>
       </article>
       <article class="card">
-        <figure><img src="flexao_inclinada.svg" alt="Flexão inclinada: Pessoa com as mãos numa mesa firme e o corpo reto como uma prancha dobra os cotovelos levando o peito perto do apoio e empurra de volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 2</span><h3>Flexão inclinada</h3><p class="code">flexao_inclinada</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+        <figure><img src="flexao_inclinada.svg" alt="Flexão inclinada: Pessoa com as mãos numa mesa firme e o corpo reto como uma prancha dobra os cotovelos levando o peito perto do apoio e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 2</span></p>
+        <h3>Flexão inclinada</h3><p class="code">flexao_inclinada</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
       </article>
       <article class="card">
-        <figure><img src="flexao_joelhos.svg" alt="Flexão com joelhos: Pessoa com joelhos e mãos no chão, linha reta dos joelhos à cabeça, desce o peito perto do chão e empurra de volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 3</span><h3>Flexão com joelhos</h3><p class="code">flexao_joelhos</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+        <figure><img src="flexao_joelhos.svg" alt="Flexão com joelhos: Pessoa com joelhos e mãos no chão, linha reta dos joelhos à cabeça, desce o peito perto do chão e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3</span><span class="dg">Nível 3</span></p>
+        <h3>Flexão com joelhos</h3><p class="code">flexao_joelhos</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
       </article>
       <article class="card">
-        <figure><img src="flexao_chao.svg" alt="Flexão no chão: Pessoa em prancha alta, mãos sob os ombros, desce o peito perto do chão com o corpo reto e empurra de volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 4</span><h3>Flexão no chão</h3><p class="code">flexao_chao</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
+        <figure><img src="flexao_chao.svg" alt="Flexão no chão: Pessoa em prancha alta, mãos sob os ombros, desce o peito perto do chão com o corpo reto e empurra de volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 3-5</span><span class="dg">Nível 4</span></p>
+        <h3>Flexão no chão</h3><p class="code">flexao_chao</p><p class="mus"><b>Trabalha:</b> peito, ombros, tríceps e abdômen.</p></div>
       </article>
     </div>
     <h3 class="sub">Agachamento: até a cadeira → livre → goblet → búlgaro</h3><div class="grid prog">
       <article class="card">
-        <figure><img src="agachamento_cadeira.svg" alt="Agachamento até a cadeira: Pessoa de pé na frente da cadeira leva o quadril para trás até encostar de leve no assento e volta a subir." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 1</span><h3>Agachamento até a cadeira</h3><p class="code">agachamento_cadeira</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
+        <figure><img src="agachamento_cadeira.svg" alt="Agachamento até a cadeira: Pessoa de pé na frente da cadeira leva o quadril para trás até encostar de leve no assento e volta a subir." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-2</span><span class="dg">Nível 1</span></p>
+        <h3>Agachamento até a cadeira</h3><p class="code">agachamento_cadeira</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
       </article>
       <article class="card">
-        <figure><img src="agachamento_livre.svg" alt="Agachamento livre: Pessoa de pé agacha levando o quadril para trás até as coxas ficarem perto da horizontal e volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 2</span><h3>Agachamento livre</h3><p class="code">agachamento_livre</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
+        <figure><img src="agachamento_livre.svg" alt="Agachamento livre: Pessoa de pé agacha levando o quadril para trás até as coxas ficarem perto da horizontal e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 1-3</span><span class="dg">Nível 2</span></p>
+        <h3>Agachamento livre</h3><p class="code">agachamento_livre</p><p class="mus"><b>Trabalha:</b> coxas e glúteos.</p></div>
       </article>
       <article class="card">
-        <figure><img src="agachamento_goblet.svg" alt="Agachamento goblet: Pessoa segura um halter em pé junto ao peito e agacha com o tronco firme." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 3</span><h3>Agachamento goblet</h3><p class="code">agachamento_goblet</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e tronco.</p></div>
+        <figure><img src="agachamento_goblet.svg" alt="Agachamento goblet: Pessoa segura um halter em pé junto ao peito e agacha com o tronco firme." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-halter">Halter/KB</span><span class="dg">Degrau 1-3</span><span class="dg">Nível 3</span></p>
+        <h3>Agachamento goblet</h3><p class="code">agachamento_goblet</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e tronco.</p></div>
       </article>
       <article class="card">
-        <figure><img src="agachamento_bulgaro.svg" alt="Agachamento búlgaro: Pessoa com o pé de trás apoiado no assento da cadeira desce o joelho de trás em direção ao chão e volta." width="800" height="600"></figure>
-        <div class="info"><span class="nivel">Nível 4</span><h3>Agachamento búlgaro</h3><p class="code">agachamento_bulgaro</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
+        <figure><img src="agachamento_bulgaro.svg" alt="Agachamento búlgaro: Pessoa com o pé de trás apoiado no assento da cadeira desce o joelho de trás em direção ao chão e volta." width="800" height="600" loading="lazy"></figure>
+        <div class="info"><p class="selos"><span class="eq eq-corpo">Corpo</span><span class="dg">Degrau 4-5</span><span class="dg">Nível 4</span></p>
+        <h3>Agachamento búlgaro</h3><p class="code">agachamento_bulgaro</p><p class="mus"><b>Trabalha:</b> coxas, glúteos e equilíbrio.</p></div>
       </article>
     </div>
   </section>
