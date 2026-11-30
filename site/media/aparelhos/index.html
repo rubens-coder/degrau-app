@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aparelhos DEGRAU</title>
+<meta name="theme-color" content="#15171C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--soft:#C4C8CE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:40px 16px 64px}
+.kicker{color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h1{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.01em}
+h1 .hl{color:var(--lime)}
+.lead{color:var(--soft);max-width:720px;margin-top:12px}
+.aviso{display:inline-block;margin-top:18px;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:32px}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card figure{background:radial-gradient(120% 90% at 50% 20%,#262A32 0%,#1B1E24 70%);border-bottom:1px solid var(--line)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.info{padding:16px 18px 18px}
+.info h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:18px;line-height:1.15}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--gray);margin-top:4px}
+.mus{color:var(--soft);font-size:14px;margin-top:8px}
+.mus b{color:var(--off);font-weight:600}
+ol.reg{list-style:none;margin-top:12px;display:grid;gap:6px}
+ol.reg li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
+ol.reg li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--graf);font-family:"Archivo Black",Inter,sans-serif;font-size:12px;display:grid;place-items:center;margin-top:1px}
+footer{margin-top:40px;color:var(--gray);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Biblioteca visual · protótipo</p>
+  <h1>Aparelhos da <span class="hl">academia</span></h1>
+  <p class="lead">Desenhos próprios da DEGRAU, em perfil (o crossover aparece de frente). O aparelho fica em off-white, o que se move ou se regula fica em verde. A seta mostra o movimento a partir da posição inicial. Os números marcam onde ajustar antes de começar.</p>
+  <span class="aviso">Rascunho: aguarda revisão do Eduardo Geremias Lopes, CREF3/SC 009244</span>
+
+  <section class="grid" aria-label="Aparelhos">
+    <article class="card">
+      <figure><img src="leg-press-45.svg" alt="Leg press 45 graus: pessoa reclinada com os pés na plataforma, seta para cima ao longo do trilho" width="800" height="600"></figure>
+      <div class="info"><h2>Leg press 45°</h2><p class="code">leg-press-45</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps e glúteos; posteriores da coxa ajudam.</p>
+        <ol class="reg"><li><span>1</span>Encosto: inclinação que deixa a lombar apoiada o tempo todo.</li><li><span>2</span>Trava de segurança: solte só com as pernas firmes na plataforma.</li><li><span>3</span>Pés na plataforma: na largura do quadril, no meio da placa.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="cadeira-extensora.svg" alt="Cadeira extensora: pessoa sentada com o rolo à frente das canelas, seta em arco para cima" width="800" height="600"></figure>
+      <div class="info"><h2>Cadeira extensora</h2><p class="code">cadeira-extensora</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps.</p>
+        <ol class="reg"><li><span>1</span>Encosto: joelho alinhado com o eixo verde do aparelho.</li><li><span>2</span>Rolo da canela: logo acima do tornozelo.</li><li><span>3</span>Início da amplitude: ângulo confortável do joelho.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="mesa-flexora.svg" alt="Mesa flexora: pessoa deitada de bruços com o rolo atrás dos tornozelos, seta em arco em direção ao glúteo" width="800" height="600"></figure>
+      <div class="info"><h2>Mesa flexora</h2><p class="code">mesa-flexora</p>
+        <p class="mus"><b>Trabalha:</b> posteriores da coxa; panturrilha ajuda.</p>
+        <ol class="reg"><li><span>1</span>Rolo do tornozelo: acima do calcanhar, abaixo da panturrilha.</li><li><span>2</span>Início da amplitude: joelho logo depois da borda do banco, alinhado ao eixo.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="puxada-frontal.svg" alt="Puxada frontal: pessoa sentada segurando a barra acima da cabeça, seta para baixo" width="800" height="600"></figure>
+      <div class="info"><h2>Puxada frontal</h2><p class="code">puxada-frontal</p>
+        <p class="mus"><b>Trabalha:</b> dorsais; bíceps e meio das costas ajudam.</p>
+        <ol class="reg"><li><span>1</span>Apoio das coxas: encostado, sem apertar.</li><li><span>2</span>Altura do banco: pés inteiros no chão.</li><li><span>3</span>Pegada: um pouco mais larga que os ombros.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="remada-sentada.svg" alt="Remada sentada: pessoa sentada com braços estendidos segurando o triângulo, seta em direção ao abdômen" width="800" height="600"></figure>
+      <div class="info"><h2>Remada sentada</h2><p class="code">remada-sentada</p>
+        <p class="mus"><b>Trabalha:</b> meio das costas e dorsais; bíceps ajuda.</p>
+        <ol class="reg"><li><span>1</span>Apoio dos pés: joelhos levemente dobrados.</li><li><span>2</span>Pegada: triângulo (neutra) ou barra.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="supino-maquina.svg" alt="Supino máquina: pessoa sentada com as pegadas na altura do peito, seta para a frente" width="800" height="600"></figure>
+      <div class="info"><h2>Supino máquina</h2><p class="code">supino-maquina</p>
+        <p class="mus"><b>Trabalha:</b> peitoral; tríceps e ombro da frente ajudam.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na linha do meio do peito.</li><li><span>2</span>Posição inicial das pegadas: cotovelo pouco atrás da linha do corpo.</li><li><span>3</span>Encosto: costas apoiadas, sem arquear.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="desenvolvimento-maquina.svg" alt="Desenvolvimento máquina: pessoa sentada com as pegadas na altura dos ombros, seta para cima" width="800" height="600"></figure>
+      <div class="info"><h2>Desenvolvimento máquina</h2><p class="code">desenvolvimento-maquina</p>
+        <p class="mus"><b>Trabalha:</b> ombros; tríceps ajuda.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na altura dos ombros.</li><li><span>2</span>Pegada: neutra (palmas para dentro) ou pronada.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="crossover.svg" alt="Crossover: pessoa em pé de frente entre duas torres, braços abertos, setas fechando à frente do corpo" width="800" height="600"></figure>
+      <div class="info"><h2>Crossover</h2><p class="code">crossover</p>
+        <p class="mus"><b>Trabalha:</b> peitoral; ombro da frente ajuda.</p>
+        <ol class="reg"><li><span>1</span>Altura das polias: alta para o crucifixo de cima para baixo.</li><li><span>2</span>Pegador: alça simples, um em cada mão.</li></ol></div>
+    </article>
+  </section>
+
+  <footer>DEGRAU · biblioteca de aparelhos · desenhos próprios, sem referência a marcas ou modelos de fabricantes. Uso interno até a aprovação técnica.</footer>
+</main>
+</body>
+</html>
