@@ -128,7 +128,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   <main class="wrap">
     <h1>Visão geral</h1>
     <p class="sub" id="atualizado">Carregando…</p>
-    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a></nav>
+    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a><a href="/personal">Meus alunos (personal) ↗</a></nav>
 
     <h2>Captação · lista de fundadores</h2>
     <div class="grid kpis">
@@ -222,7 +222,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <form id="f-equipe" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px" hidden>
         <input name="email" type="email" placeholder="e-mail da pessoa" required style="flex:2;min-width:200px">
         <input name="nome" placeholder="nome" style="flex:1;min-width:140px">
-        <select name="papel"><option value="tecnico">Técnico (aprova treino)</option><option value="atendimento">Atendimento / treinador</option><option value="admin">Administrador</option></select>
+        <select name="papel"><option value="tecnico">Técnico (aprova treino)</option><option value="atendimento">Atendimento / treinador</option><option value="personal">Personal (só os próprios alunos)</option><option value="admin">Administrador</option></select>
         <button class="btn sm" type="submit">Adicionar</button>
       </form>
       <p class="note" style="margin-top:8px">Pode adicionar mesmo antes de a pessoa ter conta: o convite fica guardado e, quando ela criar a conta em degrau.fit/app, entra na equipe sozinha com o papel escolhido.</p>
@@ -474,7 +474,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       : '<tr><td colspan="6" class="empty">Nenhum aluno ainda.</td></tr>';
   }
   function renderEquipe(){
-    var P = {admin:'Administrador', tecnico:'Técnico', atendimento:'Atendimento / treinador'};
+    var P = {admin:'Administrador', tecnico:'Técnico', atendimento:'Atendimento / treinador', personal:'Personal'};
     $('equipe-lista').innerHTML = EQUIPE.map(function(e){ return '<div class="bar-row" style="grid-template-columns:1fr auto"><span><b>'+esc(e.nome||'—')+'</b> <span class="note">'+esc(e.email)+'</span></span><span class="tag">'+P[e.papel]+'</span></div>'; }).join('');
     $('f-equipe').hidden = PAPEL !== 'admin';
   }

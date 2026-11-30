@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Área do personal · DEGRAU</title>
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--graf3:#262A31;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--warn:#FF7A45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(21,23,28,.92);backdrop-filter:blur(10px);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:19px;color:var(--off);text-decoration:none}
+.logo svg{height:20px}
+.logo small{font-family:Inter;font-weight:600;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(26px,4vw,36px);margin:28px 0 4px}
+h2{font-size:17px;margin-bottom:14px;letter-spacing:.02em}
+.sub{color:var(--gray);margin-bottom:24px}
+.btn{background:var(--lime);color:var(--graf);font:700 14px Inter,sans-serif;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.kpi .v{font-family:"Archivo Black";font-size:34px;line-height:1.1;margin-top:6px}
+.kpi .l{color:var(--gray);font-size:13px;font-weight:600}
+.kpi .h{color:var(--gray);font-size:12px;margin-top:4px}
+.kpi.hl{border-color:var(--lime)} .kpi.hl .v{color:var(--lime)}
+.kpi.off{border-style:dashed} .kpi.off .v{color:#4a4f58}
+.two{grid-template-columns:2fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.two,.three{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar-row .t{height:10px;border-radius:6px;background:var(--graf3);overflow:hidden}
+.bar-row .t i{display:block;height:100%;background:var(--lime);border-radius:6px}
+.bar-row b{text-align:right}
+.progress{height:12px;background:var(--graf3);border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:var(--lime)}
+svg.chart{width:100%;height:180px;display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--graf3);border:1px solid var(--line);color:var(--off);border-radius:999px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+.chip.on{background:var(--lime);color:var(--graf);border-color:var(--lime)}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 20px}
+.atalhos a{color:var(--gray);font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.atalhos a:hover{color:var(--off);border-color:var(--gray)}
+.rg-grupo{font:700 12px Inter;color:var(--lime);letter-spacing:.1em;text-transform:uppercase;margin:18px 0 6px}
+.rg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.rg p{color:#C4C8CE;font-size:14px;margin-top:4px;white-space:pre-wrap}
+.rg .acoes,.sg .acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.sg p{font-size:14px;margin-top:4px;white-space:pre-wrap}
+@media (max-width:640px){.rg,.sg{grid-template-columns:1fr}.rg .acoes,.sg .acoes{justify-content:flex-start}}
+input,select,textarea{background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--gray);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td .n{font-weight:700} td .e{color:var(--gray);font-size:13px}
+td select{padding:6px 8px;font-size:13px}
+td textarea{width:100%;min-width:160px;min-height:38px;font-size:13px;resize:vertical}
+.wa{background:#1f3b2a;color:#7CF0A8;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
+.tag{display:inline-block;background:var(--graf3);border-radius:6px;padding:2px 8px;font-size:12px;color:#C4C8CE;white-space:nowrap}
+.login{max-width:400px;margin:12vh auto;padding:0 20px}
+.login form{display:grid;gap:14px;margin-top:20px}
+.login label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.err{background:#3a1d14;color:#FFB79A;border-radius:12px;padding:12px;font-weight:600;display:none}
+.note{color:var(--gray);font-size:13px}
+.soon{color:var(--gray);font-size:13px;margin-top:8px}
+.empty{color:var(--gray);text-align:center;padding:32px}
+.mod{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.mod.ok{border-color:#3d5a14}
+.mod table td,.mod table th{padding:6px 8px}
+.mod .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ed-row{display:grid;grid-template-columns:44px 1fr 64px 84px 76px auto;gap:6px;align-items:center;margin:6px 0}
+.ed-row img{width:44px;height:33px;object-fit:contain;background:var(--graf3);border-radius:6px}
+.ed-row select,.ed-row input,.ed-fin input,.ed-fin select,.ed-mot{background:var(--graf);color:var(--off);border:1px solid var(--line);border-radius:8px;padding:7px;font:14px Inter;width:100%}
+.ed-row .mini{display:flex;gap:2px}.ed-row .mini button{background:var(--graf3);color:var(--off);border:1px solid var(--line);border-radius:6px;padding:4px 7px;cursor:pointer}
+.ed-fin{display:grid;grid-template-columns:1fr 70px 80px 80px;gap:6px;margin:8px 0}
+.ed-head{display:grid;grid-template-columns:44px 1fr 64px 84px 76px auto;gap:6px;font-size:12px;color:var(--gray)}
+@media (max-width:640px){.ed-row,.ed-head{grid-template-columns:36px 1fr 52px 70px}.ed-row .desc,.ed-head .desc{display:none}.ed-row .mini{grid-column:1/-1;justify-content:flex-end}}
+.al{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.al .tp{color:var(--warn);font-weight:700;font-size:12px;text-transform:uppercase}
+footer{color:var(--gray);font-size:12px;padding:40px 0}
+
+.link{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--graf);border:1px dashed var(--lime);border-radius:12px;padding:12px 14px;font-weight:600;word-break:break-all}
+.aluno{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.aluno .n{font-weight:700}.aluno .e{color:var(--gray);font-size:13px}
+.aluno .acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--gray);margin:2px 4px 0 0}
+.pill.w{color:var(--warn);border-color:var(--warn)}
+[hidden]{display:none!important}
+@media (max-width:640px){.aluno{grid-template-columns:1fr}.aluno .acoes{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div id="v-login" class="login" hidden>
+  <a class="logo" href="/"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>DEGRAU</a>
+  <h1>Área do personal</h1>
+  <p class="sub">Seus alunos, aulas e avaliações.</p>
+  <form id="f-login">
+    <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+    <label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+    <div id="login-err" class="err"></div>
+    <button class="btn" type="submit" style="justify-content:center;padding:14px">Entrar</button>
+  </form>
+  <p class="note" style="margin-top:14px">Ainda não tem conta? Crie em <a href="/app" style="color:var(--lime)">degrau.fit/app</a> e peça à DEGRAU para liberar a área do personal.</p>
+</div>
+<div id="v-negado" class="login" hidden>
+  <h1>Sem acesso</h1>
+  <p class="sub">Esta conta ainda não está liberada como personal. Fale com a equipe DEGRAU.</p>
+  <button class="btn ghost" data-sair>Sair</button>
+</div>
+<div id="v-app" hidden>
+  <header><div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>DEGRAU <small>personal</small></a>
+    <div style="display:flex;gap:8px;align-items:center"><a class="btn ghost sm" id="b-painel" href="/painel" hidden>Painel</a><button class="btn ghost sm" id="b-atualizar">↻ Atualizar</button><button class="btn ghost sm" data-sair>Sair</button></div>
+  </div></header>
+  <main class="wrap">
+    <h1 id="ola">Seus alunos</h1>
+    <p class="sub">Convide, confirme e acompanhe quem treina com você. Cada aluno vê o próprio treino no app, inclusive quando viaja.</p>
+    <div class="card">
+      <h2 style="margin-top:0">Seu link de convite</h2>
+      <p class="note" style="margin-bottom:10px">Mande para o aluno. Ele cria a conta, faz o teste de nível e o pedido chega aqui para você confirmar.</p>
+      <div class="link"><span id="link">Carregando…</span></div>
+      <div class="acoes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" id="b-copiar">Copiar link</button><a class="btn ghost sm" id="b-zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar"><h2 style="margin:0">Alunos</h2><span class="note" id="resumo"></span></div>
+      <div id="lista"><p class="empty">Carregando…</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2 style="margin-top:0">Em breve</h2>
+      <p class="note">Registro de aula (musculação, Muay Thai, boxe, HIIT, funcional, com rounds e intervalos), avaliação física com gráfico de evolução e treino individual para os dias sem aula.</p>
+    </div>
+    <footer>DEGRAU · área do personal. Dados de saúde dos alunos protegidos pela LGPD: use só para acompanhar o treino.</footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var sb = supabase.createClient(
+    "https://qfqfohsjrjvowryovldz.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmcWZvaHNqcmp2b3dyeW92bGR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTA4MTUsImV4cCI6MjExMTQ4NjgxNX0.6Lrqr89Do1pGp4dGHH5N9BHJjcWk-3Ub08cp3dzhSWo"
+  );
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function dt(d){ return d ? d.split('-').reverse().join('/') : '–'; }
+  function mostrar(v){ ['v-login','v-negado','v-app'].forEach(function(x){ $(x).hidden = (x !== v); }); }
+  var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
+  async function carregar(){
+    var r = await Promise.all([ sb.rpc('fn_meu_convite'), sb.rpc('fn_meus_alunos'), sb.rpc('fn_eh_gestor') ]);
+    var url = location.origin + '/app?p=' + (r[0].data || '');
+    $('link').textContent = url;
+    $('b-zap').href = 'https://wa.me/?text=' + encodeURIComponent('Bora treinar comigo pela DEGRAU? Crie sua conta por este link: ' + url);
+    $('b-painel').hidden = !r[2].data;
+    var al = r[1].data || [], pend = al.filter(function(a){ return a.pendente; });
+    $('resumo').textContent = (al.length - pend.length) + ' aluno(s)' + (pend.length ? ' · ' + pend.length + ' pedido(s) para confirmar' : '');
+    var hoje = new Date();
+    $('lista').innerHTML = al.length ? al.map(function(a){
+      var dias = a.ultimo_treino ? Math.floor((hoje - new Date(a.ultimo_treino + 'T12:00')) / 864e5) : null;
+      var pills = a.pendente ? '<span class="pill w">pedido novo</span>'
+        : '<span class="pill">Degrau ' + a.degrau + ' · ciclo ' + a.ciclo + '</span><span class="pill">' + (LOC[a.local_padrao] || esc(a.local_padrao)) + '</span>'
+          + '<span class="pill">' + a.treinos_ciclo + ' treino(s) no ciclo</span>'
+          + '<span class="pill' + (dias === null || dias > 7 ? ' w' : '') + '">último treino: ' + dt(a.ultimo_treino) + '</span>'
+          + (a.alertas_abertos ? '<span class="pill w">' + a.alertas_abertos + ' alerta(s)</span>' : '')
+          + (a.situacao !== 'ativo' ? '<span class="pill w">' + esc(String(a.situacao).replace(/_/g,' ')) + '</span>' : '');
+      var acoes = a.pendente
+        ? '<button class="btn sm" data-ok="' + a.user_id + '">✔ Confirmar</button><button class="btn ghost sm" data-nao="' + a.user_id + '">Recusar</button>'
+        : (a.whatsapp ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/55' + esc(a.whatsapp) + '">WhatsApp</a>' : '') + '<button class="btn ghost sm" data-sai="' + a.user_id + '">Desvincular</button>';
+      return '<div class="aluno"><div><div class="n">' + esc(a.nome) + '</div><div class="e">' + esc(a.email) + '</div>' + pills + '</div><div class="acoes">' + acoes + '</div></div>';
+    }).join('') : '<p class="empty">Nenhum aluno ainda. Mande seu link de convite.</p>';
+  }
+  document.addEventListener('click', async function(e){
+    var t = e.target, v;
+    if (t.id === 'b-copiar'){ try { await navigator.clipboard.writeText($('link').textContent); t.textContent = 'Copiado ✔'; } catch(_) { prompt('Copie o link:', $('link').textContent); } return; }
+    if ((v = t.getAttribute('data-ok'))){ var r1 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: true }); if (r1.error) return alert(r1.error.message); carregar(); }
+    if ((v = t.getAttribute('data-nao'))){ if (!confirm('Recusar este pedido?')) return; var r2 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: false }); if (r2.error) return alert(r2.error.message); carregar(); }
+    if ((v = t.getAttribute('data-sai'))){ if (!confirm('Desvincular este aluno? Ele volta ao plano online e precisa de assinatura para treinar.')) return; var r3 = await sb.rpc('fn_desvincular_aluno', { p_aluno: v }); if (r3.error) return alert(r3.error.message); carregar(); }
+  });
+  async function iniciar(){
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s){ mostrar('v-login'); return; }
+    var t = await sb.rpc('fn_eh_treinador');
+    if (t.error || !t.data){ mostrar('v-negado'); return; }
+    mostrar('v-app'); carregar();
+  }
+  $('f-login').addEventListener('submit', async function(e){
+    e.preventDefault(); var d = new FormData(e.target), err = $('login-err'); err.style.display = 'none';
+    var r = await sb.auth.signInWithPassword({ email: d.get('email'), password: d.get('senha') });
+    if (r.error){ err.textContent = 'E-mail ou senha incorretos.'; err.style.display = 'block'; return; }
+    iniciar();
+  });
+  document.querySelectorAll('[data-sair]').forEach(function(b){ b.addEventListener('click', async function(){ await sb.auth.signOut(); mostrar('v-login'); }); });
+  $('b-atualizar').addEventListener('click', carregar);
+  iniciar();
+})();
+</script>
+</body>
+</html>

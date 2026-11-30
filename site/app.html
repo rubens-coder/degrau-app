@@ -116,6 +116,7 @@ var NOMES_DEGRAU = ['', 'Base', 'Ritmo', 'Força', 'Performance', 'Topo'];
 var $ = function(s){ return document.querySelector(s); };
 var tela = $('#tela');
 var S = { user:null, aluno:null, acesso:null, ex:{}, aba:'hoje' };
+(function(){ try { var cv = new URLSearchParams(location.search).get('p'); if (cv) localStorage.setItem('convite-personal', JSON.stringify(cv)); } catch(e){} })();
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hojeISO(){ var d = new Date(Date.now() - 3*3600e3); return d.toISOString().slice(0,10); }
@@ -193,6 +194,7 @@ function telaTeste(){
   +'<div id="m"></div><button class="btn" type="submit">Ver meu degrau →</button></form>';
   var parq = {};
   $('#cb-pres').onchange = function(){ $('#l-trein').hidden = !this.checked; };
+  if (ler('convite-personal')){ $('#cb-pres').checked = true; $('#cb-pres').closest('.card').querySelector('h3').textContent = 'Você veio pelo convite do seu personal'; }
   tela.querySelectorAll('.yn button').forEach(function(b){ b.onclick = function(){
     parq[b.dataset.q] = b.dataset.v;
     b.parentNode.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); }; });
@@ -400,6 +402,10 @@ async function iniciar(){
   S.user = s.user;
   S.aluno = (await sb.from('alunos').select('*').eq('user_id', s.user.id).maybeSingle()).data;
   if (!S.aluno) return telaTeste();
+  var cv = ler('convite-personal');
+  if (cv){ try { localStorage.removeItem('convite-personal'); } catch(e){}
+    if (!S.aluno.treinador_id){ var rv = await sb.rpc('fn_vincular_por_convite', { p_codigo: cv });
+      if (!rv.error) S.aluno = (await sb.from('alunos').select('*').eq('user_id', s.user.id).maybeSingle()).data; } }
   var ac = await sb.rpc('fn_aluno_acesso'); S.acesso = ac.data || {};
   $('#pill').hidden = false; $('#pill').textContent = 'Degrau ' + S.aluno.degrau;
   if (S.aluno.situacao === 'aguardando_liberacao_medica') return telaMedico();
