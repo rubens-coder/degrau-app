@@ -1158,7 +1158,7 @@ ${sections}
 `;
 }
 
-(async () => {
+async function main() {
   const only = process.argv.slice(2);
   const list = only.length ? M.filter((m) => only.includes(m.code) || only.includes(m.group)) : M;
   const inners = list.map((m) => ({ m, inner: m.draw() }));
@@ -1186,4 +1186,9 @@ ${sections}
   }
   fs.writeFileSync(path.join(OUT, 'index.html'), indexHtml());
   console.log(`ok: ${list.length} desenhos, index com ${M.length}`);
-})();
+}
+
+if (require.main === module) main();
+
+// Reaproveitado por scripts/gerar_exercicios.js
+module.exports = { C, G, n1, rad, P, add, sub, ang, dist, d, ik, smooth, seg, circ, rect, arrow, arcArrow, glowPath };
