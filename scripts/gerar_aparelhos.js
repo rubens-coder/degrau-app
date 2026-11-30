@@ -170,7 +170,7 @@ add_({ code: 'leg-press-45', group: 'pernas', name: 'Leg press 45°', mus: 'quad
     const r1 = P(R0, -190, -45), r2 = P(R0, 250, -45);
     const cb = P(R0, 14, -135);
     const car1 = P(cb, -30, -45), car2 = P(cb, 120, -45);
-    const horn = P(P(cb, 95, -45), 48, -135);
+    const horn = P(cb, 70, -45);
     const backA = P(P(H, 36, 123), -20, 213), backB = P(P(H, 36, 123), 165, 213);
     const seatA = P(H, 36, 123), seatB = P(seatA, 92, -32);
     let s = floor(78, 730);
@@ -179,7 +179,7 @@ add_({ code: 'leg-press-45', group: 'pernas', name: 'Leg press 45°', mus: 'quad
     s += tube([P(backA, 10, 123), [backA[0] + 30, G]], 16) + tube([P(backB, 20, 123), [P(backB, 20, 123)[0] + 10, G]], 14);
     s += tube([[seatB[0] + 6, seatB[1] + 20], [seatB[0] + 20, G]], 14);
     // carrinho (verde) sobre o trilho, com rodas, e pino de anilhas acima dele
-    s += lime([P(cb, 95, -45), horn], 12) + disc(horn, 40);
+    s += disc(horn, 44);
     s += lime([car1, car2], 20);
     for (const t of [0, 90]) s += circ(P(P(cb, t, -45), 13, 45), 9, C.dark, C.lime, 4);
     s += lime([pB, car1], 14);
@@ -356,8 +356,8 @@ function aduAbdu(adutora) {
     }
     s += fp.arms;
     s += lime([[cx + 150, 470], [cx + 176, 446]], 9) + tube([[cx + 110, 470], [cx + 150, 470]], 10);
-    if (adutora) s += arrow([[cx - 140, 360], [cx - 105, 330], [cx - 60, 350]]) + arrow([[cx + 140, 360], [cx + 105, 330], [cx + 60, 350]]);
-    else s += arrow([[cx - 60, 350], [cx - 95, 325], [cx - 135, 345]]) + arrow([[cx + 60, 350], [cx + 95, 325], [cx + 135, 345]]);
+    if (adutora) s += arrow([[cx - 190, 430], [cx - 140, 430]]) + arrow([[cx + 190, 430], [cx + 140, 430]]);
+    else s += arrow([[cx - 100, 430], [cx - 150, 430]]) + arrow([[cx + 100, 430], [cx + 150, 430]]);
     s += marker(1, [cx + 176, 446], [cx + 210, 390]);
     s += marker(2, [cx - (adutora ? kx - 28 : kx + 28), 386], [cx - 190, 300]);
     return s;
@@ -594,17 +594,17 @@ add_({ code: 'banco-lombar', group: 'costas', name: 'Banco de lombar (45°)', mu
     const A = [190, 424];
     const H = P(A, 228, -45);
     const ta = 78;
-    const pr = person({ hip: H, torsoAng: ta, front: -1, headTilt: 8, hand: P(P(H, 96, ta), 26, ta - 90), elbow: [1, 0.3], ankle: A, knee: [1, 1], footAng: 40, len: { th: 118, sh: 114 } });
-    const padC = P(P(H, 30, 45), 26, 225);
+    const pr = person({ hip: H, torsoAng: ta, front: -1, headTilt: 8, hand: P(P(H, 100, ta), 24, ta - 90), elbow: [1, -0.2], ankle: A, knee: [1, 1], footAng: 40, len: { th: 118, sh: 114, ua: 58, fa: 52 } });
+    const padC = P(P(H, 44, 45), 26, 225);
     const padLow = P(padC, 22, 45);
     let s = floor(120, 600);
     s += tube([[A[0] + 4, A[1] + 16], [A[0] + 30, G]], 14) + tube([padLow, [padLow[0] + 10, G]], 16) + tube([[A[0] + 30, G - 30], [padLow[0] + 8, G - 30]], 10);
     s += lime([[A[0] - 22, A[1] - 4], [A[0] + 22, A[1] + 22]], 14);
     s += pr.far;
-    s += pad(P(padC, 38, 225), P(padC, 38, 45), 30);
+    s += pad(P(padC, 36, 225), P(padC, 36, 45), 28);
     s += pr.body + pr.legN + pr.armN;
-    s += arcArrow(H, 180, 84, -32);
-    s += marker(1, padC, [520, 360]);
+    s += arcArrow(H, 190, 40, -38);
+    s += marker(1, padC, [300, 250]);
     s += marker(2, [A[0] - 22, A[1] - 4], [130, 340]);
     return s;
   } });
