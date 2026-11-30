@@ -348,7 +348,7 @@ function telaSemAcesso(){
     ['fundador','Fundador','R$ 39,90','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
     ['essencial','Essencial','R$ 49,90','Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
     ['acompanhado','Acompanhado','R$ 119','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
-    ['premium','Premium','R$ 249','Tudo do Acompanhado + videochamada mensal e correção por vídeo.', true]
+    ['premium','Premium','R$ 249','Tudo do Acompanhado + videochamada mensal e correção por vídeo. Vaga por convite (10 por turma).', pre === 'premium']
   ];
   var aviso = S.acesso.desafio_inicio ? '<div class="ok">Você está no <b>Desafio Sobe 21</b>. Seu acesso grátis abre em 04/01 e vai até 24/01. Se quiser começar antes, escolha um plano abaixo.</div>'
     : S.acesso.desafio_aberto ? '<div class="card"><h3>Desafio Sobe 21 · grátis</h3><p class="muted small">De 04 a 24 de janeiro, em casa e sem equipamento. Inscrições até 10/01.</p><button class="btn ghost" id="b-desafio">Quero participar</button></div>' : '';

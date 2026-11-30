@@ -344,7 +344,7 @@ Pode ser montado com Lovable + Supabase. As tabelas principais seriam alunos, an
 2. **Semana 2:** gravar 15 Reels e 10 vídeos de exercícios; montar o questionário e as planilhas do Nível 1 e 2.
 3. **Semanas 2 e 3:** turma beta grátis com 10 a 20 pessoas, para colher depoimentos e ajustar.
 4. **Semanas 3 a 6:** rodar o calendário de 30 dias.
-5. **Semana 6:** abrir a turma de fundadores (50 vagas).
+5. **12/12/2026, às 9h:** abrir as vendas e a turma de fundadores (50 vagas).
 6. **Depois:** com 150 a 200 assinantes, começar o app próprio.
 
 ---

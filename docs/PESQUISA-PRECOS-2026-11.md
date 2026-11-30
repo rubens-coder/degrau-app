@@ -109,6 +109,24 @@ Premissas: Simples Nacional, serviço com cerca de **6% de imposto** no começo 
 4. Ticket médio com a mistura esperada (70% Essencial/Fundador/Anual, 22% Acompanhado, 8% Premium) ≈ **R$ 75 a 80**, igual à premissa do plano (seção 8.2).
 5. Preferir **Pix automático no anual** (R$ 1,99 fixo contra ~3% no cartão) e **evitar parcelar o anual em 12x no cartão** sem conferir a taxa de parcelado, que não foi confirmada para 7 a 12 parcelas.
 
+### 4.2b Refeita com a hora do Eduardo a R$ 150 (30/11/2026)
+
+A conta da 4.2 usou hora de R$ 60 a 100. Com R$ 150, e com o atendimento só pelo Eduardo, os planos acompanhados **dão prejuízo**:
+
+| Plano | Líquido | Tempo/mês | Custo só com o Eduardo | Sobra |
+|---|---|---|---|---|
+| Acompanhado R$ 119 | ~107,80 | 60 min | 150 | **~-42** |
+| Premium R$ 249 | ~226 | 120 min | 300 | **~-74** |
+
+Modelo de equipe (formandos de educação física supervisionados pelo Eduardo). Premissa a confirmar: hora do formando ~R$ 40.
+
+| Plano | Formando | Eduardo | Custo | Sobra a R$ 119/249 | Sobra a R$ 149/349 |
+|---|---|---|---|---|---|
+| Acompanhado | 45 min (~30) | 10 min de supervisão (~25) | ~55 | ~53 | ~80 |
+| Premium | 60 min (~40) | 30 min de chamada + 15 de revisão (~112) | ~152 | ~74 | ~165 |
+
+A sobra ainda não desconta a estrutura (local de gravação, uniforme, Meta e marketing). Proposta em análise: Acompanhado **R$ 149** e Premium **R$ 349**, mantendo Essencial R$ 49,90 como plano de acesso. Depende do OK do Rubens e do Eduardo.
+
 ### 4.3 Justificativa de cada especialista
 
 **Analista de mercado.** O mercado tem duas faixas e um buraco no meio: apps entre grátis e R$ 30, e personal online de R$ 150 a 400. A DEGRAU entra exatamente no buraco: R$ 49,90 com profissional responsável e R$ 119 com acompanhamento. Não há motivo para baixar preço. Há motivo para mostrar com quem a DEGRAU se compara. O Premium a R$ 249 está na média de consultorias com vídeo. Ele não é "academia premium", que custa R$ 750 ou mais.
@@ -149,7 +167,7 @@ Premissas: Simples Nacional, serviço com cerca de **6% de imposto** no começo 
 | Cancelamento alto no mensal | > 10% ao mês | Empurrar anual e trimestral; pausa em 1 clique em vez de cancelar |
 | Renovação anual mal comunicada (problema visto na concorrência no Reclame Aqui) | Reclamações | Aviso 7 e 1 dia antes da renovação; cancelamento em 1 clique (já previsto) |
 | Fundador canibaliza o preço cheio | Fundador > 50% da base no 3º mês | Manter as 50 vagas, sem reabrir |
-| Datas conflitantes | Site diz "vendas em 12/12"; plano diz "fundadores em 25/01/2027" | Alinhar a data antes de anunciar |
+| Datas conflitantes | Resolvido em 30/11/2026: vendas e fundadores abrem em 12/12, às 9h | — |
 
 ### 5.2 Testes (primeiros 90 dias)
 1. **Teste A/B na página de planos** (com UTM e PostHog, já previstos): grade com 2 planos contra grade com 3; anual em destaque contra mensal em destaque.

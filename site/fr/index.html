@@ -112,6 +112,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .plan li::before{content:"↗ ";color:var(--lime);font-weight:700}
 .plan.feat{border-color:var(--lime);position:relative}
 .tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--graf);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.g2p{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:860px}
+.premium{margin-top:20px;border:1px solid var(--line);background:linear-gradient(135deg,#1E2128,#15171C);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:860px}
+.premium>div{max-width:560px;color:#C4C8CE;font-size:15px}
+.premium strong{color:var(--off)}
+.tag-premium{display:block;font-family:"Archivo Black";text-transform:uppercase;color:var(--lime);font-size:18px;margin-bottom:6px}
+.plan .sub{color:var(--gray);font-size:14px;margin-top:-8px}
+.founder{max-width:860px}
 .founder{margin-top:20px;border:1.5px dashed var(--lime);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 /* coach */
 .coach{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
@@ -249,26 +256,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="wrap">
     <p class="kicker">Formules</p>
     <h2>Choisissez votre <span class="hl">rythme</span></h2>
-    <div class="grid g3" style="margin-top:32px">
+    <div class="grid g2p" style="margin-top:32px">
       <div class="card plan">
         <h3>Essentiel</h3>
-        <div class="price">R$ 49,90 <small>/mois</small></div>
+        <p class="sub">Votre accès à DEGRAU</p>
+        <div class="price">49,90 R$ <small>/mois</small></div>
         <ul><li>Le programme de votre marche</li><li>Nouveau toutes les 4 semaines</li><li>Vidéos de tous les exercices</li><li>Bilans et graphiques d'évolution</li></ul>
         <a class="btn" href="/app?lang=fr&plano=essencial" style="justify-content:center">S'abonner</a>
       </div>
       <div class="card plan feat">
-        <span class="tag">Le plus complet</span>
+        <span class="tag">Avec un professionnel</span>
         <h3>Accompagné</h3>
-        <div class="price">R$ 119 <small>/mois</small></div>
-        <ul><li>Tout l'Essentiel</li><li>Ajustement du programme toutes les 2 semaines par un professionnel</li><li>Questions par WhatsApp, réponse sous 24 h</li></ul>
+        <div class="price">119 R$ <small>/mois</small></div>
+        <ul><li>Tout l'Essentiel</li><li>Ajustement du programme toutes les 2 semaines par l'équipe technique</li><li>Réponse à vos questions sous 24 h</li><li>Places limitées par groupe, pour garder la qualité</li></ul>
         <a class="btn" href="/app?lang=fr&plano=acompanhado" style="justify-content:center">S'abonner</a>
       </div>
-      <div class="card plan">
-        <h3>Premium</h3>
-        <div class="price">R$ 249 <small>/mois</small></div>
-        <ul><li>Tout l'Accompagné</li><li>Appel vidéo mensuel de 30 min</li><li>Correction de l'exécution par vidéo</li></ul>
-        <a class="btn" href="/app?lang=fr&plano=premium" style="justify-content:center">S'abonner</a>
-      </div>
+    </div>
+    <div class="premium">
+      <div><span class="tag-premium">Premium · 249 R$/mois</span><strong>10 places par groupe.</strong> Tout l'Accompagné, avec un appel vidéo mensuel de 30 min et la correction de l'exécution par vidéo, avec le responsable technique.</div>
+      <a class="btn ghost sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Rejoindre la liste d'attente</a>
     </div>
     <div class="founder">
       <div><strong class="hl">50 places fondateur :</strong> Essentiel à <strong>39,90 R$/mois</strong> tant que vous gardez l'abonnement.</div>
@@ -325,7 +331,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </footer>
 
 <div class="barra-cta" id="barra-cta" role="region" aria-label="Place fondateur">
-  <div><small id="barra-sub">50 places · ouverture le 12/12 à 9 h</small><b>Fondateur 39,90 R$/mois</b></div>
+  <div><small id="barra-sub">50 places · ouverture 12/12, 9 h</small><b>Fondateur 39,90 R$/mois</b></div>
   <a class="btn" id="barra-btn" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Rejoindre la liste</a>
 </div>
 <script>

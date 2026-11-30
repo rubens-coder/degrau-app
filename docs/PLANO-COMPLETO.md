@@ -10,7 +10,7 @@ Versão 1 · 28/11/2026 · Responsável técnico: Eduardo Geremias Lopes, CREF3/
 1. **Marca:** DEGRAU, com a assinatura "um por vez".
 2. **Empresa:** abrir a PJ agora (ME no Simples Nacional), em paralelo com o resto. Enquanto o CNPJ não sai, o trabalho anda com o CPF.
 3. **App:** um app web que se instala pela tela do celular, pronto em cerca de 5 semanas. Play Store e App Store entram depois, com as contas da PJ.
-4. **Instagram:** começa em **07/12/2026**. O desafio grátis começa em **04/01/2027**, aproveitando o "ano novo, vida nova". A turma de fundadores abre em **25/01/2027**.
+4. **Instagram:** começa em **07/12/2026**. O desafio grátis começa em **04/01/2027**, aproveitando o "ano novo, vida nova". As vendas e a turma de fundadores abrem em **12/12/2026, às 9h** (decisão do Rubens em 30/11/2026).
 5. **Compromisso mínimo de postagem:** 6 meses seguidos. Resultado de verdade aparece entre o 3º e o 6º mês.
 6. **Acompanhamento:** um painel com uso do app, crescimento, receita recorrente, cancelamento e de onde vem cada aluno.
 
@@ -133,12 +133,12 @@ Posso escrever as primeiras versões. Um advogado revisa antes de publicar.
 | Semana | Datas | Empresa | Marca e conteúdo | App |
 |---|---|---|---|---|
 | 1 | 30/11 a 06/12 | Contador contratado, abertura pedida, busca no INPI | Nome aprovado, @ reservado, kit visual no Canva, 1º dia de gravação com o Eduardo (15 vídeos) | Projeto criado, banco e login |
-| 2 | 07/12 a 13/12 | Acompanhar a abertura | **Começa a postar** (fase Aquecer) | Questionário, PAR-Q e geração da planilha |
+| 2 | 07/12 a 13/12 | Acompanhar a abertura | **Começa a postar** (fase Aquecer). **12/12, 9h: abertura das vendas e da turma de fundadores (50 vagas)** | Questionário, PAR-Q e geração da planilha |
 | 3 | 14/12 a 20/12 | CNPJ sai (previsão), conta PJ | Lista de espera aberta no link da bio | Tela "Treino de hoje", registro de carga, check-in |
 | 4 | 21/12 a 27/12 | CREF da PJ, D-U-N-S, Asaas no CNPJ | Conteúdo leve de fim de ano, enquetes | Pagamento recorrente, painel do Eduardo |
 | 5 | 28/12 a 03/01 | Contas nas lojas pedidas | Divulgação do desafio grátis de 21 dias | **Painel de métricas**, testes com 10 pessoas (beta) |
 | 6 a 8 | 04/01 a 24/01 | Nota fiscal automática | **Desafio Sobe 21** (grátis, no app) | App no ar, ajustes pelo retorno do beta |
-| 9 | 25/01 a 31/01 | — | **Abertura da turma de fundadores** (7 dias, 50 vagas) | Ajustes |
+| 9 | 25/01 a 31/01 | — | Conversão do desafio: últimas vagas de fundador e depoimentos | Ajustes |
 | 10 a 26 | fev a mai | Contador em rotina | Fase Crescer (5.1) | Melhorias a cada 2 semanas |
 | ~16 | março | Contas das lojas aprovadas | — | Versões para Android e iPhone |
 
@@ -151,7 +151,7 @@ Posso escrever as primeiras versões. Um advogado revisa antes de publicar.
 |---|---|---|---|
 | **1. Aquecer** | 07/12 a 03/01 (4 semanas) | Gerar audiência e lista de espera | Conteúdo de ensinar e de quebrar mitos. Chamada para a lista de espera e para a planilha grátis de 7 dias |
 | **2. Desafio Sobe 21** | 04/01 a 24/01 (3 semanas) | Pôr as pessoas dentro do app de graça | Treino diário junto, Stories com o ranking de constância, 3 lives |
-| **3. Turma de fundadores** | 25/01 a 31/01 (1 semana) | Primeiras vendas | Preço de fundador, depoimentos do desafio, contagem regressiva |
+| **3. Conversão do desafio** | 25/01 a 31/01 (1 semana) | Transformar quem fez o desafio em assinante | Últimas vagas de fundador (as vendas abriram em 12/12), depoimentos do desafio |
 | **4. Crescer** | fev a mai (4 meses) | Crescer a audiência e os assinantes todo mês | Calendário fixo (5.2), 1 desafio a cada trimestre, começam os anúncios pagos |
 | **5. Escalar** | a partir de jun | Ganhar escala | Parcerias com influenciadores pequenos, programa de indicação, mais formatos |
 
@@ -281,6 +281,8 @@ Com um ticket médio de R$ 75 por mês, depois de impostos e taxas, sobram cerca
 
 ### 8.3 Planos (iguais aos do Kit)
 Essencial R$ 49,90 · Acompanhado R$ 119 · Premium R$ 249 · Anual R$ 399 · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
+
+**Vitrine (decisão de 30/11/2026):** o site mostra 2 planos (Essencial, o plano de acesso, e Acompanhado, com vagas limitadas por turma). O Premium fica fora da grade, com 10 vagas por turma e lista de espera; no app ele só aparece por convite (`/app?plano=premium`). Posicionamento premium: não competir por preço. Os planos acompanhados precisam remunerar a equipe técnica (hora do Eduardo: R$ 150; formandos de educação física supervisionados por ele) e a estrutura (local de gravação, uniforme, Meta e marketing). Revisão de preço dos planos acompanhados em `PESQUISA-PRECOS-2026-11.md`.
 
 ---
 

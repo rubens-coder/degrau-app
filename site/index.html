@@ -112,6 +112,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .plan li::before{content:"↗ ";color:var(--lime);font-weight:700}
 .plan.feat{border-color:var(--lime);position:relative}
 .tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--graf);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.g2p{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:860px}
+.premium{margin-top:20px;border:1px solid var(--line);background:linear-gradient(135deg,#1E2128,#15171C);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:860px}
+.premium>div{max-width:560px;color:#C4C8CE;font-size:15px}
+.premium strong{color:var(--off)}
+.tag-premium{display:block;font-family:"Archivo Black";text-transform:uppercase;color:var(--lime);font-size:18px;margin-bottom:6px}
+.plan .sub{color:var(--gray);font-size:14px;margin-top:-8px}
+.founder{max-width:860px}
 .founder{margin-top:20px;border:1.5px dashed var(--lime);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 /* coach */
 .coach{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
@@ -249,26 +256,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="wrap">
     <p class="kicker">Planos</p>
     <h2>Escolha o seu <span class="hl">ritmo</span></h2>
-    <div class="grid g3" style="margin-top:32px">
+    <div class="grid g2p" style="margin-top:32px">
       <div class="card plan">
         <h3>Essencial</h3>
+        <p class="sub">Seu acesso à DEGRAU</p>
         <div class="price">R$ 49,90 <small>/mês</small></div>
         <ul><li>Planilha do seu degrau</li><li>Nova a cada 4 semanas</li><li>Vídeos de todos os exercícios</li><li>Check-in e gráficos de evolução</li></ul>
         <a class="btn" href="/app?plano=essencial" style="justify-content:center">Assinar</a>
       </div>
       <div class="card plan feat">
-        <span class="tag">Mais completo</span>
+        <span class="tag">Com profissional</span>
         <h3>Acompanhado</h3>
         <div class="price">R$ 119 <small>/mês</small></div>
-        <ul><li>Tudo do Essencial</li><li>Ajuste do treino a cada 2 semanas pelo profissional</li><li>Dúvidas pelo WhatsApp em até 24h</li></ul>
+        <ul><li>Tudo do Essencial</li><li>Ajuste do treino a cada 2 semanas pela equipe técnica</li><li>Dúvidas respondidas em até 24h</li><li>Vagas limitadas por turma, para manter a qualidade</li></ul>
         <a class="btn" href="/app?plano=acompanhado" style="justify-content:center">Assinar</a>
       </div>
-      <div class="card plan">
-        <h3>Premium</h3>
-        <div class="price">R$ 249 <small>/mês</small></div>
-        <ul><li>Tudo do Acompanhado</li><li>Videochamada mensal de 30 min</li><li>Correção de execução por vídeo</li></ul>
-        <a class="btn" href="/app?plano=premium" style="justify-content:center">Assinar</a>
-      </div>
+    </div>
+    <div class="premium">
+      <div><span class="tag-premium">Premium · R$ 249/mês</span><strong>10 vagas por turma.</strong> Tudo do Acompanhado, com videochamada mensal de 30 min e correção de execução por vídeo, com o responsável técnico.</div>
+      <a class="btn ghost sm" href="https://ig.me/m/degrau.fit" target="_blank" rel="noopener">Entrar na lista de espera</a>
     </div>
     <div class="founder">
       <div><strong class="hl">50 vagas de fundador:</strong> Essencial por <strong>R$ 39,90/mês</strong> enquanto mantiver a assinatura.</div>
