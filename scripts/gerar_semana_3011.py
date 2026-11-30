@@ -90,7 +90,7 @@ def reel(nome, cards, fim, dur=2.4):
     with wave.open(f"{tmp}/som.wav", "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(trilha.SR); w.writeframes(np.stack([x, x], 1).tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mudo, "-i", f"{tmp}/som.wav", "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
                     os.path.join(A.OUT, nome + ".mp4")], check=True)
     Image.open(arqs[0]).save(os.path.join(A.OUT, nome + "-capa.png"))
 

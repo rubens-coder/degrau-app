@@ -92,11 +92,11 @@ def main(entrada, saida, titulo, apoio):
     if tem_audio:
         filtro = "[1:a]volume=0.35[amb];[2:a]volume=0.9[mus];[mus][amb]amix=inputs=2:duration=first:normalize=0[a]"
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/mudo.mp4", "-i", entrada, "-i", f"{tmp}/som.wav",
-             "-filter_complex", filtro, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+             "-filter_complex", filtro, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest",
              "-movflags", "+faststart", os.path.join(saida, f"{nome}-reels-9x16.mp4")])
     else:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/mudo.mp4", "-i", f"{tmp}/som.wav", "-map", "0:v", "-map", "1:a",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
              os.path.join(saida, f"{nome}-reels-9x16.mp4")])
     # --- Site 16:9: discreto, leve, sem áudio
     overlay_site(1280, 720, f"{tmp}/ov_s.png")
