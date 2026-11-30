@@ -53,27 +53,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero{padding:72px 0 96px;border-top:0;position:relative;overflow:hidden}
 .hero .badge{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
 .hero .lead{margin:24px 0 36px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
-.hero-media{position:relative;justify-self:end;width:min(340px,100%);aspect-ratio:9/16;border-radius:32px;overflow:hidden;border:2px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:var(--graf2) center/cover no-repeat}
-.hero-media video{width:100%;height:100%;object-fit:cover;display:block}
-.hero-media .tag-nivel{position:absolute;top:16px;left:16px;background:rgba(21,23,28,.85);color:var(--lime);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;letter-spacing:.06em}
-.ia-nota{position:absolute;bottom:10px;right:12px;font-size:11px;color:rgba(245,245,240,.75);background:rgba(21,23,28,.6);padding:3px 8px;border-radius:6px}
-.btn-pausa{position:absolute;bottom:10px;left:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(21,23,28,.75);color:var(--off);font-size:14px;cursor:pointer}
-.btn-pausa:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media (max-width:760px){
-  .hero{padding:0 0 64px;min-height:92vh;display:flex;align-items:flex-end}
-  .hero-grid{grid-template-columns:1fr;gap:0}
-  .hero-media{position:absolute;inset:0;width:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none;z-index:-1}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,28,.15) 0%,rgba(21,23,28,.35) 35%,rgba(21,23,28,.92) 62%,var(--graf) 100%)}
-  .hero-media .tag-nivel{display:none}
-  .hero-media video{object-position:30% 30%}
-  .hero-media .ia-nota,.hero-media .btn-pausa{z-index:2;bottom:auto}
-  .hero-media .ia-nota{left:16px;right:auto;top:80px}
-  .hero-media .btn-pausa{left:auto;right:16px;top:76px}
-  .hero .wrap{position:relative;z-index:1;padding-top:52vh}
-  .hero .stairs{display:none}
-}
-@media (prefers-reduced-motion:reduce){.hero-media video{display:none}}
 /* onde você estiver */
 .onde{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
 .onde figure{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--graf2)}
@@ -171,8 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </nav>
 
 <header class="hero" id="topo">
-  <div class="wrap hero-grid">
-  <div>
+  <div class="wrap">
     <span class="badge" id="badge-abertura">Abertura · sábado, 12/12, às 9h<span id="contagem"></span></span>
     <h1>Treino que <span class="hl">sobe</span><br>com você.</h1>
     <p class="lead">Treino online por assinatura, onde você estiver: em casa, na academia, no hotel ou no parque. Você começa no seu nível e, a cada 4 semanas, sobe um degrau. <strong>Um por vez.</strong></p>
@@ -186,16 +164,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <div><b>Planilha nova</b>a cada 4 semanas</div>
       <div><b>CREF3/SC 009244</b>responsável técnico</div>
     </div>
-  </div>
-  <div class="hero-media" style="background-image:url(/media/hero-hotel.webp)">
-    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/hero-hotel.webp" aria-hidden="true">
-      <source src="/media/hero-hotel.webm" type="video/webm">
-      <source src="/media/hero-hotel.mp4" type="video/mp4">
-    </video>
-    <span class="tag-nivel">Estou viajando · Degrau 1</span>
-    <button class="btn-pausa" id="btn-pausa" type="button" aria-label="Pausar vídeo">❚❚</button>
-    <span class="ia-nota">Imagens ilustrativas geradas por IA</span>
-  </div>
   </div>
   <div class="stairs" aria-hidden="true"><span style="height:90px"></span><span style="height:170px"></span><span style="height:250px"></span><span style="height:330px"></span></div>
 </header>
@@ -378,13 +346,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     setTimeout(tick, 30000);
   }
   tick();
-  var v = document.getElementById('hero-video'), bp = document.getElementById('btn-pausa');
-  var economia = navigator.connection && navigator.connection.saveData;
-  if (economia && v){ v.removeAttribute('autoplay'); v.pause(); }
-  if (bp && v) bp.addEventListener('click', function(){
-    if (v.paused){ v.play(); bp.textContent = '❚❚'; bp.setAttribute('aria-label','Pausar vídeo'); }
-    else { v.pause(); bp.textContent = '▶'; bp.setAttribute('aria-label','Tocar vídeo'); }
-  });
   var barra = document.getElementById('barra-cta'), topo = document.getElementById('topo');
   if ('IntersectionObserver' in window && barra && topo){
     new IntersectionObserver(function(e){ barra.classList.toggle('on', !e[0].isIntersecting); }).observe(topo);
