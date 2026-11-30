@@ -49,6 +49,16 @@ svg.chart{width:100%;height:180px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--graf3);border:1px solid var(--line);color:var(--off);border-radius:999px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
 .chip.on{background:var(--lime);color:var(--graf);border-color:var(--lime)}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 20px}
+.atalhos a{color:var(--gray);font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.atalhos a:hover{color:var(--off);border-color:var(--gray)}
+.rg-grupo{font:700 12px Inter;color:var(--lime);letter-spacing:.1em;text-transform:uppercase;margin:18px 0 6px}
+.rg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.rg p{color:#C4C8CE;font-size:14px;margin-top:4px;white-space:pre-wrap}
+.rg .acoes,.sg .acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.sg p{font-size:14px;margin-top:4px;white-space:pre-wrap}
+@media (max-width:640px){.rg,.sg{grid-template-columns:1fr}.rg .acoes,.sg .acoes{justify-content:flex-start}}
 input,select,textarea{background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
 .table{overflow-x:auto}
@@ -111,6 +121,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   <main class="wrap">
     <h1>Visão geral</h1>
     <p class="sub" id="atualizado">Carregando…</p>
+    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a></nav>
 
     <h2>Captação · lista de fundadores</h2>
     <div class="grid kpis">
@@ -166,7 +177,19 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     </div>
 
 
-    <div class="card" style="margin-top:28px" id="sec-aprov">
+    <div class="card" style="margin-top:28px" id="sec-regras">
+      <div class="toolbar"><h2 style="margin:0">Regras do método</h2><span class="note" id="regras-resumo"></span></div>
+      <p class="note">Como o treino da DEGRAU funciona e evolui. Viu algo para melhorar? Toque em <b>Sugerir</b>: a sugestão vai para o responsável técnico, que aceita ou recusa. Só ele muda ou aprova uma regra.</p>
+      <div id="regras-lista"><p class="empty">Carregando…</p></div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="sec-sugestoes">
+      <div class="toolbar"><h2 style="margin:0">Sugestões</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="note" id="sug-resumo"></span><button class="btn ghost sm" data-sugerir-geral>+ Sugestão geral</button></div></div>
+      <div class="chips" id="sug-filtros" style="margin-bottom:6px"></div>
+      <div id="sug-lista"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="sec-aprov">
       <div class="toolbar"><h2 style="margin:0">Aprovação técnica</h2><span class="note" id="aprov-resumo"></span></div>
       <p class="note" style="margin-bottom:12px">Só o responsável técnico (papel <b>técnico</b>) aprova. Planilha sem aprovação não aparece para o aluno.</p>
       <div class="chips" id="aprov-filtros" style="margin-bottom:12px"></div>
@@ -178,7 +201,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div id="alertas-lista"></div>
     </div>
 
-    <div class="card" style="margin-top:14px">
+    <div class="card" style="margin-top:14px" id="sec-alunos">
       <div class="toolbar"><h2 style="margin:0">Alunos</h2><span class="note" id="alunos-resumo"></span></div>
       <div class="table"><table>
         <thead><tr><th>Aluno</th><th>Plano</th><th>Degrau</th><th>Treinos no ciclo</th><th>Último treino</th><th>Ações</th></tr></thead>
@@ -319,15 +342,16 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
 
 
   /* ---------- APROVAÇÃO TÉCNICA / ALERTAS / ALUNOS / EQUIPE ---------- */
-  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, filtroAprov = 'pendentes';
+  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, filtroAprov = 'pendentes', REGRAS = [], SUGS = [], filtroSug = 'pendente', EU = null;
   var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
   async function carregarTecnico(){
     var r = await Promise.all([ sb.rpc('fn_meu_papel'), sb.from('modelos_treino').select('*').order('local').order('semana').order('treino'),
       sb.from('exercicios').select('codigo,nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
-      sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe') ]);
+      sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe'),
+      sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser() ]);
     PAPEL = r[0].data; MODELOS = r[1].data || []; (r[2].data||[]).forEach(function(e){ EXN[e.codigo] = e.nome; });
-    EQUIPE = r[5].data || [];
-    renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
+    EQUIPE = r[5].data || []; REGRAS = r[6].data || []; SUGS = r[7].data || []; EU = r[8].data && r[8].data.user;
+    renderRegras(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
   }
   function renderAprov(){
     var pend = MODELOS.filter(function(m){ return !m.aprovado_em; }).length;
@@ -343,9 +367,46 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
              : m.ajuste_pedido ? '<span class="tag" style="color:var(--warn)">ajuste pedido: '+esc(m.ajuste_pedido)+'</span>' : '<span class="tag">pendente</span>';
       return '<div class="mod'+(m.aprovado_em?' ok':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana+'</b>'+st+'</div>'
         + '<div class="table"><table><thead><tr><th>Exercício</th><th>Séries × reps</th><th>Descanso</th></tr></thead><tbody>'+itens+'</tbody></table></div>'+fin
-        + (tec && !m.aprovado_em ? '<div class="acoes"><button class="btn sm" data-aprovar="'+m.id+'">✔ Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button></div>' : '')
+        + '<div class="acoes">' + (tec && !m.aprovado_em ? '<button class="btn sm" data-aprovar="'+m.id+'">✔ Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button>' : '')
+        + '<button class="btn ghost sm" data-sugerir-treino="'+m.id+'">💡 Sugerir</button></div>'
         + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
     if (!tec && pend) $('aprov-lista').insertAdjacentHTML('afterbegin', '<p class="note" style="margin-bottom:8px">Você está como <b>'+esc(PAPEL)+'</b>: pode ver, mas quem aprova é o responsável técnico.</p>');
+  }
+  function tituloTreino(m){ return 'Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana; }
+  function nomeDe(uid){ var e = EQUIPE.filter(function(x){ return x.user_id === uid; })[0]; return e ? (e.nome || e.email) : 'Equipe'; }
+  function renderRegras(){
+    var tec = PAPEL === 'tecnico', pend = REGRAS.filter(function(g){ return !g.aprovado_em; }).length, grupo = null;
+    $('regras-resumo').textContent = REGRAS.length + ' regras · ' + pend + ' aguardando o responsável técnico';
+    $('regras-lista').innerHTML = REGRAS.length ? REGRAS.map(function(g){
+      var abertas = SUGS.filter(function(x){ return x.alvo_tipo === 'regra' && x.alvo_ref === g.chave && x.status === 'pendente'; }).length;
+      var h = g.grupo !== grupo ? '<div class="rg-grupo">'+esc(g.grupo.replace(/^\d+\.\s*/, ''))+'</div>' : ''; grupo = g.grupo;
+      var st = g.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovada · v'+g.versao+'</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação · v'+g.versao+'</span>';
+      return h + '<div class="rg"><div><b>'+esc(g.titulo)+'</b> '+st+(abertas ? ' <span class="tag">'+abertas+' sugestão(ões)</span>' : '')+'<p>'+esc(g.texto)+'</p></div><div class="acoes">'
+        + (tec && !g.aprovado_em ? '<button class="btn sm" data-regra-aprovar="'+esc(g.chave)+'">✔ Aprovar</button>' : '')
+        + (tec ? '<button class="btn ghost sm" data-regra-editar="'+esc(g.chave)+'">Editar</button>' : '')
+        + '<button class="btn ghost sm" data-sugerir-regra="'+esc(g.chave)+'">💡 Sugerir</button></div></div>'; }).join('') : '<p class="empty">Nenhuma regra cadastrada.</p>';
+  }
+  function renderSugestoes(){
+    var tec = PAPEL === 'tecnico', pend = SUGS.filter(function(x){ return x.status === 'pendente'; }).length;
+    $('sug-resumo').textContent = pend + ' pendente(s) de ' + SUGS.length;
+    $('sug-filtros').innerHTML = [['pendente','Pendentes'],['aceita','Aceitas'],['recusada','Recusadas'],['todas','Todas']].map(function(f){
+      return '<button class="chip'+(filtroSug===f[0]?' on':'')+'" data-sf="'+f[0]+'">'+f[1]+'</button>'; }).join('');
+    var TIPO = {regra:'Regra', treino:'Treino', geral:'Geral'};
+    var lista = SUGS.filter(function(x){ return filtroSug === 'todas' || x.status === filtroSug; });
+    $('sug-lista').innerHTML = lista.length ? lista.map(function(x){
+      var st = x.status === 'aceita' ? '<span class="tag" style="color:var(--lime)">✔ aceita</span>' : x.status === 'recusada' ? '<span class="tag" style="color:var(--warn)">recusada</span>' : '<span class="tag">pendente</span>';
+      var resp = x.resposta ? '<p class="note">Resposta de '+esc(nomeDe(x.respondido_por))+': '+esc(x.resposta)+'</p>' : '';
+      return '<div class="sg"><div><span class="tag">'+TIPO[x.alvo_tipo]+'</span> <b>'+esc(x.alvo_titulo || 'Sugestão geral')+'</b> '+st
+        + '<p>'+esc(x.texto)+'</p><p class="note">'+esc(x.autor_nome || nomeDe(x.autor))+' · '+new Date(x.criado_em).toLocaleDateString('pt-BR')+'</p>'+resp+'</div>'
+        + (tec && x.status === 'pendente' ? '<div class="acoes"><button class="btn sm" data-sug-aceitar="'+x.id+'">✔ Aceitar</button><button class="btn ghost sm" data-sug-recusar="'+x.id+'">Recusar</button></div>' : '<div></div>')
+        + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
+  }
+  async function sugerir(tipo, ref, titulo){
+    var tx = prompt('Sua sugestão' + (titulo ? ' para "' + titulo + '"' : '') + ':'); if (!tx || !tx.trim()) return;
+    var me = EQUIPE.filter(function(e){ return EU && e.user_id === EU.id; })[0];
+    var r = await sb.from('sugestoes').insert({ alvo_tipo: tipo, alvo_ref: ref, alvo_titulo: titulo, texto: tx.trim(), autor_nome: me ? (me.nome || me.email) : (EU && EU.email) });
+    if (r.error) return alert('Não deu para enviar: ' + r.error.message);
+    alert('Sugestão enviada ao responsável técnico.'); filtroSug = 'pendente'; carregarTecnico();
   }
   function renderAlertas(al, alunos){
     var nomes = {}; alunos.forEach(function(a){ nomes[a.user_id] = a.nome; });
@@ -378,6 +439,22 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   document.addEventListener('click', async function(e){
     var t = e.target, v;
     if ((v = t.getAttribute('data-af'))){ filtroAprov = v; renderAprov(); }
+    if ((v = t.getAttribute('data-sf'))){ filtroSug = v; renderSugestoes(); }
+    if (t.hasAttribute('data-sugerir-geral')) return sugerir('geral', null, null);
+    if ((v = t.getAttribute('data-sugerir-regra'))){ var g0 = REGRAS.filter(function(g){ return g.chave === v; })[0]; return sugerir('regra', v, g0 ? g0.titulo : v); }
+    if ((v = t.getAttribute('data-sugerir-treino'))){ var m0 = MODELOS.filter(function(m){ return String(m.id) === v; })[0]; return sugerir('treino', v, m0 ? tituloTreino(m0) : 'Treino ' + v); }
+    if ((v = t.getAttribute('data-regra-aprovar'))){ if (!confirm('Aprovar esta regra do método?')) return;
+      var ra = await sb.rpc('fn_regra_aprovar', { p_chave: v }); if (ra.error) return alert(ra.error.message); carregarTecnico(); }
+    if ((v = t.getAttribute('data-regra-editar'))){ var g1 = REGRAS.filter(function(g){ return g.chave === v; })[0]; var nt1 = prompt('Novo texto da regra "'+g1.titulo+'":', g1.texto); if (!nt1 || nt1 === g1.texto) return;
+      var re = await sb.rpc('fn_regra_salvar', { p_chave: v, p_texto: nt1 }); if (re.error) return alert(re.error.message);
+      if (confirm('Texto salvo. Aprovar já a nova versão?')) await sb.rpc('fn_regra_aprovar', { p_chave: v }); carregarTecnico(); }
+    if ((v = t.getAttribute('data-sug-aceitar'))){ var s1 = SUGS.filter(function(x){ return String(x.id) === v; })[0];
+      var rs = prompt('Resposta para quem sugeriu (opcional):', 'Aceita.'); if (rs === null) return; var novo = null;
+      if (s1.alvo_tipo === 'regra'){ var g2 = REGRAS.filter(function(g){ return g.chave === s1.alvo_ref; })[0];
+        novo = prompt('Se quiser já mudar a regra, edite o texto (Cancelar mantém o texto atual):', g2 ? g2.texto : ''); if (g2 && novo === g2.texto) novo = null; }
+      var ra2 = await sb.rpc('fn_responder_sugestao', { p_id: +v, p_status: 'aceita', p_resposta: rs || null, p_novo_texto: novo || null }); if (ra2.error) return alert(ra2.error.message); carregarTecnico(); }
+    if ((v = t.getAttribute('data-sug-recusar'))){ var mo = prompt('Por que não? (a pessoa vai ver)'); if (mo === null) return;
+      var rr = await sb.rpc('fn_responder_sugestao', { p_id: +v, p_status: 'recusada', p_resposta: mo || null }); if (rr.error) return alert(rr.error.message); carregarTecnico(); }
     if ((v = t.getAttribute('data-aprovar'))){ var obs = prompt('Observação técnica (opcional):') ; if (obs === null) return;
       var r = await sb.rpc('fn_aprovar_modelo', { p_id: +v, p_obs: obs || null }); if (r.error) return alert(r.error.message); carregarTecnico(); }
     if ((v = t.getAttribute('data-ajuste'))){ var tx = prompt('O que precisa ajustar?'); if (!tx) return;

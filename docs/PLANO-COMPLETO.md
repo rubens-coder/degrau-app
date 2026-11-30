@@ -282,7 +282,7 @@ Com um ticket médio de R$ 75 por mês, depois de impostos e taxas, sobram cerca
 ### 8.3 Planos (iguais aos do Kit)
 Essencial R$ 49,90 · Acompanhado R$ 119 · Premium R$ 249 · Anual R$ 399 · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
 
-**Vitrine (decisão de 30/11/2026):** o site mostra 2 planos (Essencial, o plano de acesso, e Acompanhado, com vagas limitadas por turma). O Premium fica fora da grade, com 10 vagas por turma e lista de espera; no app ele só aparece por convite (`/app?plano=premium`). Posicionamento premium: não competir por preço. Os planos acompanhados precisam remunerar a equipe técnica (hora do Eduardo: R$ 150; formandos de educação física supervisionados por ele) e a estrutura (local de gravação, uniforme, Meta e marketing). Revisão de preço dos planos acompanhados em `PESQUISA-PRECOS-2026-11.md`.
+**Vitrine (decisão de 30/11/2026):** o site mostra 2 planos (Essencial, o plano de acesso, e Acompanhado, com vagas limitadas por turma). O Premium fica fora da grade, com 10 vagas por turma e lista de espera; no app ele só aparece por convite (`/app?plano=premium`). Posicionamento premium: não competir por preço. Os planos acompanhados precisam remunerar a equipe técnica (hora do Eduardo: R$ 150; formandos de educação física supervisionados por ele) e a estrutura (local de gravação, uniforme, Meta e marketing). Revisão de preço em `docs/estudos/PESQUISA-PRECOS-2026-11.md` e estudo de viabilidade em `docs/estudos/VIABILIDADE-2026-11.md` (planilha `.xlsx` gerada por `scripts/gerar_viabilidade.py`).
 
 ---
 
