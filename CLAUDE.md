@@ -17,3 +17,4 @@ Treino que sobe com você, um por vez. Responda sempre em português do Brasil, 
 - Segredos (chave do Asaas, service key do Supabase) só nas variáveis da Vercel. Nunca no código, nunca no chat.
 - Cancelamento de assinatura sempre pelo próprio app, em um clique.
 - Mudança entra por PR; o merge só com o OK do Rubens.
+- Em todo pedido do Rubens, acionar os orquestradores, agentes e especialistas da área (marketing, design, jurídico, contábil, educação física etc.) para revisar ou propor antes de entregar.
