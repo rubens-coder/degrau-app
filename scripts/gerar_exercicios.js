@@ -68,7 +68,7 @@ function figuraFrente(o) {
 
 // halteres e objetos que se movem (verde)
 const halterPonta = (c) => [O(c, 19, C.lime, C.dark, 3), O(c, 6, C.dark)]; // halter visto de ponta
-const halterEmPe = (c, a) => [L([P(c, 24, a + 180), P(c, 24, a)], 10, C.lime), O(P(c, 24, a + 180), 14, C.lime, C.dark, 3), O(P(c, 24, a), 14, C.lime, C.dark, 3)];
+const halterEmPe = (c, a) => [L([P(c, 18, a + 180), P(c, 18, a)], 10, C.lime), O(P(c, 18, a + 180), 13, C.lime, C.dark, 3), O(P(c, 18, a), 13, C.lime, C.dark, 3)];
 
 // ---------- cenário (parado) ----------
 const chao = (x1 = 90, x2 = 710) => A.seg([[x1, G], [x2, G]], 16, C.tube);
@@ -161,23 +161,23 @@ function agacha({ fundo, taFim, maos, extra }) {
     else hand = P(S, 150, 96);
     const f = figura({ hip: H, torsoAng: ta, headTilt: lerp(-4, 22, s), hand, elbow, ankle: [404, 516], knee: [1, 0], footAng: 0, len: maos === 'goblet' ? { ua: 70, fa: 66 } : undefined });
     let props = [];
-    if (maos === 'goblet') props = halterEmPe(add(f.hand, [6, 0]), ta);
+    if (maos === 'goblet') props = halterEmPe(P(f.hand, 8, ta + 90), ta);
     return [...f.far, ...f.body, ...f.legN, ...f.armN, ...props, ...(extra ? extra(f) : [])];
   };
 }
 ex({ code: 'agachamento_cadeira', group: 'pernas', prog: 'agachamento', nivel: 1, name: 'Agachamento até a cadeira', mus: 'coxas e glúteos',
   alt: 'Pessoa de pé na frente da cadeira leva o quadril para trás até encostar de leve no assento e volta a subir.',
-  bg: () => chao() + cadeira(214), pose: agacha({ fundo: [292, 394], taFim: -52, maos: 'frente' }),
+  bg: () => chao() + cadeira(214), pose: agacha({ fundo: [296, 394], taFim: -58, maos: 'frente' }),
   fg: () => arrow([[520, 200], [520, 330]]) });
 ex({ code: 'agachamento_livre', group: 'progressao', prog: 'agachamento', nivel: 2, name: 'Agachamento livre', mus: 'coxas e glúteos',
   alt: 'Pessoa de pé agacha levando o quadril para trás até as coxas ficarem perto da horizontal e volta.',
-  bg: () => chao(), pose: agacha({ fundo: [290, 416], taFim: -48, maos: 'frente' }), fg: () => arrow([[520, 200], [520, 340]]) });
+  bg: () => chao(), pose: agacha({ fundo: [294, 414], taFim: -54, maos: 'frente' }), fg: () => arrow([[520, 200], [520, 340]]) });
 ex({ code: 'agachamento_goblet', group: 'pernas', prog: 'agachamento', nivel: 3, name: 'Agachamento goblet', mus: 'coxas, glúteos e tronco',
   alt: 'Pessoa segura um halter em pé junto ao peito e agacha com o tronco firme.',
   bg: () => chao(), pose: agacha({ fundo: [298, 414], taFim: -60, maos: 'goblet' }), fg: () => arrow([[520, 200], [520, 340]]) });
 ex({ code: 'agachamento_bulgaro', group: 'progressao', prog: 'agachamento', nivel: 4, name: 'Agachamento búlgaro', mus: 'coxas, glúteos e equilíbrio',
   alt: 'Pessoa com o pé de trás apoiado no assento da cadeira desce o joelho de trás em direção ao chão e volta.',
-  bg: () => chao() + cadeira(170, false),
+  bg: () => chao() + cadeira(170, true),
   pose: (s) => {
     const H = lerpP([352, 296], [338, 392], s);
     const ta = lerp(-86, -78, s);
@@ -203,7 +203,7 @@ ex({ code: 'ponte_gluteo', group: 'pernas', name: 'Ponte de glúteo', mus: 'glú
   pose: (s) => {
     const S = [236, 496];
     const H = lerpP([370, 496], [386, 418], s);
-    const f = figura({ hip: H, torsoAng: ang(H, S), len: { torso: dist(H, S) }, headTilt: 0, hand: [352, 512], elbow: [0, 1], ankle: [492, 504], knee: [0, -1], footAng: 0 });
+    const f = figura({ hip: H, torsoAng: ang(H, S), len: { torso: dist(H, S) }, headTilt: 0, hand: [394, 514], elbow: [0, -1], ankle: [492, 504], knee: [0, -1], footAng: 0 });
     return [...f.far, ...f.body, ...f.legN, ...f.armN];
   }, fg: () => arrow([[600, 470], [600, 380]]) });
 
@@ -213,7 +213,7 @@ ex({ code: 'elevacao_pelvica', group: 'pernas', name: 'Elevação pélvica', mus
   pose: (s) => {
     const S = [294, 386];
     const H = lerpP([394, 464], [404, 394], s);
-    const f = figura({ hip: H, torsoAng: ang(H, S), len: { torso: dist(H, S) }, headTilt: lerp(50, 10, s), hand: add(H, [4, -40]), elbow: [-0.3, -1], ankle: [516, 516], knee: [0.3, -1], footAng: 0, len2: 0 });
+    const f = figura({ hip: H, torsoAng: ang(H, S), len: { torso: dist(H, S) }, headTilt: lerp(50, 10, s), hand: add(H, [4, -40]), elbow: [0.3, -1], ankle: [516, 516], knee: [0.3, -1], footAng: 0, len: { torso: dist(H, S), ua: 60, fa: 56 } });
     return [...f.far, ...f.body, ...f.legN, ...halterPonta(add(H, [6, -38])), ...f.armN];
   }, fg: () => arrow([[600, 470], [600, 370]]) });
 
@@ -225,7 +225,7 @@ ex({ code: 'dobradica_quadril', group: 'pernas', name: 'Dobradiça de quadril', 
     const ta = lerp(-90, -38, s);
     const f = figura({ hip: H, torsoAng: ta, headTilt: 0, hand: P(P(H, 18, ta), 26, ta + 90), elbow: [-1, -0.3], ankle: [384, 516], knee: [1, 0], footAng: 0, len: { ua: 70, fa: 64 } });
     return [...f.far, ...f.body, ...f.legN, ...f.armN];
-  }, fg: (s) => arcArrow([318, 300], 190, -84, -44) + guia(P([318, 300], -30, -38), P([318, 300], 230, -38)) });
+  }, fg: (s) => arcArrow([318, 300], 232, -84, -46) + guia(P([318, 300], -30, -38), P([318, 300], 230, -38)) });
 
 ex({ code: 'abducao_quadril', group: 'pernas', name: 'Abdução de quadril deitado', mus: 'lateral do glúteo',
   alt: 'Pessoa deitada de lado, perna de baixo dobrada, sobe a perna de cima esticada um pouco acima do quadril e desce.',
@@ -234,7 +234,7 @@ ex({ code: 'abducao_quadril', group: 'pernas', name: 'Abdução de quadril deita
     const cx = 400;
     const a = lerp(4, 30, s);
     const top = P([cx + 20, 300], 214, 90 - a);
-    return figuraFrente({ cx, shY: 168, hipY: 300, hands: [[cx - 46, 36], [cx + 70, 250]], elbows: [[-1, 0], [1, 1]], ua: 80, fa: 78,
+    return figuraFrente({ cx, shY: 168, hipY: 300, hands: [[cx - 40, 26], [cx + 46, 292]], elbows: [[1, 0], [1, 0]], ua: 80, fa: 78,
       knees: [[cx - 46, 392], P([cx + 20, 300], 110, 90 - a)], ankles: [[cx - 16, 470], top], feetDir: [[10, 18], P([0, 0], 22, 90 - a + 40)] });
   }, fg: () => arcArrow([496, 444], 200, -8, -34) });
 
@@ -259,15 +259,17 @@ function circInter(c1, r1, c2, r2) {
   const m = [c1[0] + (a * (c2[0] - c1[0])) / dd, c1[1] + (a * (c2[1] - c1[1])) / dd];
   const p1 = [m[0] + (h * (c2[1] - c1[1])) / dd, m[1] - (h * (c2[0] - c1[0])) / dd];
   const p2 = [m[0] - (h * (c2[1] - c1[1])) / dd, m[1] + (h * (c2[0] - c1[0])) / dd];
-  return p1[1] < p2[1] ? p1 : p2; // o de cima
+  return [p1, p2];
 }
 function flexao({ apoio, hand, dIni, dFim, joelhos, footAng = 70 }) {
   return (s) => {
     const R = joelhos ? 120 + 150 : 232 + 150;
-    const S = circInter(apoio, R, hand, lerp(dIni, dFim, s));
+    // ombro: no círculo do corpo reto, o ponto acima e mais perto da linha da mão
+    const S = circInter(apoio, R, hand, lerp(dIni, dFim, s)).filter((p) => p[1] < hand[1] + 10).sort((a, b) => Math.abs(a[0] - hand[0] + 8) - Math.abs(b[0] - hand[0] + 8))[0];
     const H = lerpP(apoio, S, (joelhos ? 120 : 232) / R);
     const ta = ang(H, S);
-    const o = { hip: H, torsoAng: ta, headTilt: 0, hand, elbow: [-0.7, -1], footAng, farOff: [-6, -6] };
+    const tq = [Math.cos(A.rad(ta + 180)), Math.sin(A.rad(ta + 180))]; // cotovelo aponta para os pés
+    const o = { hip: H, torsoAng: ta, headTilt: 0, hand, elbow: tq, footAng, farOff: [-6, -6] };
     if (joelhos) Object.assign(o, { kneePos: apoio, ankle: add(apoio, [-110, -14]), footAng: 196 });
     else Object.assign(o, { ankle: apoio, knee: [0, -1] });
     const f = figura(o);
@@ -280,14 +282,14 @@ ex({ code: 'flexao_parede', group: 'progressao', prog: 'flexao', nivel: 1, name:
   fg: () => guia([350, 520], [560, 150]) });
 ex({ code: 'flexao_inclinada', group: 'empurrar', prog: 'flexao', nivel: 2, name: 'Flexão inclinada', mus: 'peito, ombros, tríceps e abdômen',
   alt: 'Pessoa com as mãos numa mesa firme e o corpo reto como uma prancha dobra os cotovelos levando o peito perto do apoio e empurra de volta.',
-  bg: () => chao() + mesa(500, 680, 404), pose: flexao({ apoio: [196, 500], hand: [528, 392], dIni: 158, dFim: 84 }),
+  bg: () => chao() + mesa(500, 680, 404), pose: flexao({ apoio: [180, 500], hand: [528, 392], dIni: 158, dFim: 86 }),
   fg: () => '' });
 ex({ code: 'flexao_joelhos', group: 'progressao', prog: 'flexao', nivel: 3, name: 'Flexão com joelhos', mus: 'peito, ombros, tríceps e abdômen',
   alt: 'Pessoa com joelhos e mãos no chão, linha reta dos joelhos à cabeça, desce o peito perto do chão e empurra de volta.',
-  bg: () => chao() + tapete(120, 620), pose: flexao({ apoio: [300, 502], hand: [540, 510], dIni: 158, dFim: 80, joelhos: true }), fg: () => '' });
+  bg: () => chao() + tapete(120, 620), pose: flexao({ apoio: [300, 502], hand: [518, 510], dIni: 156, dFim: 84, joelhos: true }), fg: () => '' });
 ex({ code: 'flexao_chao', group: 'progressao', prog: 'flexao', nivel: 4, name: 'Flexão no chão', mus: 'peito, ombros, tríceps e abdômen',
   alt: 'Pessoa em prancha alta, mãos sob os ombros, desce o peito perto do chão com o corpo reto e empurra de volta.',
-  bg: () => chao() + tapete(90, 640), pose: flexao({ apoio: [150, 500], hand: [540, 510], dIni: 158, dFim: 78 }), fg: () => '' });
+  bg: () => chao() + tapete(90, 640), pose: flexao({ apoio: [150, 500], hand: [496, 510], dIni: 156, dFim: 82 }), fg: () => '' });
 
 ex({ code: 'supino_halteres', group: 'empurrar', name: 'Supino com halteres', mus: 'peito, ombros e tríceps',
   alt: 'Pessoa deitada no banco desce os halteres até a linha do peito, cotovelos um pouco abaixo do banco, e empurra para cima.',
@@ -381,7 +383,7 @@ ex({ code: 'superman_y', group: 'core', name: 'Superman em Y', mus: 'costas, omb
     const hand = P(S, 158, lerp(181, 198, s));
     const f = figura({ hip: H, torsoAng: ta, front: -1, headTilt: 0, hand, elbow: [0, -1], ankle: [676, lerp(508, 500, s)], knee: [0, 1], footAng: 10 });
     return [...f.far, ...f.body, ...f.legN, ...f.armN];
-  }, fg: () => arcArrow([300, 500], 210, 186, 200) });
+  }, fg: () => arrow([[150, 470], [150, 400]]) });
 
 // ---- cardio leve ----
 ex({ code: 'marcha', group: 'cardio', name: 'Marcha estacionária', mus: 'coração e fôlego (sem impacto)', seq: [[0, 1, 0.45], [1, 0, 0.45], [0, -1, 0.45], [-1, 0, 0.45]],
@@ -406,7 +408,7 @@ ex({ code: 'polichinelo_sem_salto', group: 'cardio', name: 'Polichinelo sem salt
     const cx = 400, a = Math.abs(s);
     const R = s > 0 ? 1 : 0, Lf = s < 0 ? 1 : 0;
     const pe = (lado, abre) => { const base = [cx + lado * 36, 514]; const p = [base[0] + lado * 86 * abre, 514 - 26 * Math.sin(Math.PI * abre)]; return p; };
-    const mao = (lado) => lerpP([cx + lado * 58, 330], [cx + lado * 112, 46], a);
+    const mao = (lado) => lerpP([cx + lado * 56, 334], [cx + lado * 122, 30], a);
     return figuraFrente({ cx, shY: 168, hipY: 300, hands: [mao(-1), mao(1)], elbows: [[-1, 0.2], [1, 0.2]], ankles: [pe(-1, a * Lf), pe(1, a * R)] });
   }, fg: () => '' });
 
