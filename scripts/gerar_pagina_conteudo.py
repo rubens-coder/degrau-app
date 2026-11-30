@@ -45,6 +45,31 @@ POSTS = [
   "O Desafio Sobe 21 começa na segunda, 04/01. 21 dias de treino guiado, grátis, no app da DEGRAU.\nPara quem nunca treinou ou parou. Em casa, na academia ou no hotel.\nInscrição: link na bio. 🙋\n#UmPorVez #desafio21dias"),
  ("2027-01-03","10:00","Feed · carrossel", r("C4-checklist",6), "Checklist para amanhã",
   "Amanhã começa. Confere se está tudo pronto ✅\nMarca quem vai fazer com você 👇\n#UmPorVez #desafio21dias"),
+ # --- Semana 30/11 a 06/12 (gerar_semana_3011.py) ---
+ ("2026-11-30","19:00","Reels · vídeo RA-preguica.mp4 (capa: RA-preguica-capa)", ["RA-preguica-capa","video:RA-preguica"], "Você não desistiu por preguiça",
+  "Você não desistiu por preguiça. 💚\nVocê começou forte demais, sem plano, e mediu tudo pela balança.\nNa DEGRAU o treino começa no seu nível e sobe um degrau a cada 4 semanas.\nManda para alguém que já começou e parou várias vezes.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #treinoemcasa #comecardenovo"),
+ ("2026-11-30","20:00","Story (pelo celular)", [], "Story: enquete",
+  "Adesivo Enquete: \"Quantas vezes você já começou a treinar e parou?\" Opções: 1 vez · 2 ou 3 · Perdi a conta."),
+ ("2026-12-01","18:30","Feed · carrossel · AGUARDA OK DO EDUARDO · convidar @ do Eduardo como colaborador", r("N1-hotel",7), "15 min no quarto do hotel",
+  "Treino de 15 minutos no quarto do hotel, sem equipamento. 🧳\nSalva para a próxima viagem 📌 e manda para quem vive viajando.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #treinonohotel #treinoemcasa #viagem"),
+ ("2026-12-01","20:00","Story (pelo celular)", [], "Story: quiz",
+  "Adesivo Quiz: \"Para quem está começando, quantos treinos por semana já trazem resultado?\" Opções: 1 · 2 a 3 (correta) · 6 · Todo dia."),
+ ("2026-12-02","18:30","Feed · carrossel · AGUARDA OK DO EDUARDO", r("N2-mitos",7), "Mito ou verdade",
+  "Mito ou verdade? 5 frases que todo mundo já ouviu sobre treino. 🤔\nQual delas você acreditava? Conta nos comentários 👇\nRespostas revisadas pelo nosso responsável técnico, Eduardo Geremias Lopes (CREF3/SC 009244).\n#UmPorVez #mitoouverdade #treino"),
+ ("2026-12-02","20:00","Story (pelo celular)", [], "Story: caixinha de perguntas",
+  "Adesivo Caixa de perguntas: \"Pergunte ao Eduardo (CREF3/SC 009244)\". As respostas saem na sexta. Não responder dúvida de saúde individual: \"me chama no direct\"."),
+ ("2026-12-03","12:30","Reels · vídeo RB-iniciante.mp4 (capa: RB-iniciante-capa)", ["RB-iniciante-capa","video:RB-iniciante"], "Todo iniciante na 1ª semana",
+  "Todo iniciante na 1ª semana 😅\nMarca aquele amigo que já viveu isso 👇\nNa DEGRAU, um teste de nível de 3 minutos coloca você no degrau certo desde o primeiro treino.\nAbertura 12/12 às 9h.\n#UmPorVez #iniciante #academia #treinoemcasa"),
+ ("2026-12-03","20:00","Story (pelo celular)", [], "Story: bastidores",
+  "Foto ou vídeo curto da gravação dos exercícios com o Eduardo. Texto: \"Gravando os vídeos de cada exercício do app 🎥\"."),
+ ("2026-12-04","20:00","Story (pelo celular)", [], "Story: respostas + enquete",
+  "3 ou 4 telas com as respostas da caixinha (texto revisado pelo Eduardo). Depois, adesivo Enquete: \"Onde você vai treinar?\" Casa · Academia · Hotel."),
+ ("2026-12-05","11:00","Story (pelo celular)", [], "Story: contagem regressiva",
+  "Bastidor da semana + adesivo Contagem regressiva \"Abertura DEGRAU\" para 12/12 às 9h."),
+ ("2026-12-06","10:00","Feed · carrossel · AGUARDA OK DO EDUARDO", r("N3-comece",6), "Comece aqui",
+  "Nunca treinou ou parou há muito tempo? Comece por aqui. 👇\n3 exercícios simples, 2 a 3 vezes por semana.\nSalva 📌 e marca quem vai começar com você.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #iniciante #treinoemcasa"),
+ ("2026-12-06","19:00","Story (pelo celular)", [], "Story: faltam 6 dias",
+  "Repost do carrossel \"Comece aqui\" + texto \"Faltam 6 dias para a abertura\" com adesivo Link para degrau.fit/lista."),
 ]
 STORIES_EXTRA = ["S04-restam-40","S04-restam-30","S04-restam-20","S04-restam-10","S04-restam-5","S05-ultimas-24h","S06-duvidas","S07-encerrado"]
 DESTAQUES = ["D1-comece-aqui","D2-como-funciona","D3-quem-somos","D4-desafio","D5-duvidas","D6-resultados"]
@@ -54,7 +79,11 @@ def fmt(d):
     import datetime; w = datetime.date(int(a), int(m), int(dd)).weekday()
     return f"{dias[w]} {dd}/{m}"
 
-def img(f): return f'<a href="/conteudo/img/{f}.jpg" download><img src="/conteudo/img/{f}.jpg" alt="{f}" loading="lazy"></a>'
+def img(f):
+    if f.startswith("video:"):
+        v = f[6:]
+        return f'<a href="/conteudo/{v}.mp4" download><video src="/conteudo/{v}.mp4" muted playsinline controls preload="none" style="height:220px;border-radius:8px"></video></a>'
+    return f'<a href="/conteudo/img/{f}.jpg" download><img src="/conteudo/img/{f}.jpg" alt="{f}" loading="lazy"></a>'
 
 POSTS.sort(key=lambda p: (p[0], p[1]))
 cards = []
@@ -62,7 +91,7 @@ for i, (d, h, t, fs, tit, leg) in enumerate(POSTS, 1):
     cards.append(f'''<article class="post" id="post-{i}" data-data="{d}" data-hora="{h}" data-tipo="{html.escape(t)}">
   <header><span class="n">{i:02d}</span><b>{fmt(d)} · {h}</b><span class="tag">{html.escape(t)}</span><span class="tit">{html.escape(tit)}</span></header>
   <div class="imgs">{''.join(img(f) for f in fs)}</div>
-  <p class="arq">Arquivos, nesta ordem: {', '.join(f + '.jpg' for f in fs)}</p>
+  <p class="arq">Arquivos, nesta ordem: {', '.join((f[6:] + '.mp4') if f.startswith('video:') else (f + '.jpg') for f in fs) or '— (só pelo celular)'}</p>
   <div class="leg"><pre id="leg-{i}">{html.escape(leg)}</pre><button data-copy="leg-{i}">Copiar legenda</button></div>
 </article>''')
 
@@ -99,14 +128,16 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 <li>Não responda direct nem comentário sem mostrar antes.</li>
 <li>Nunca prometa quilos ou prazos e nunca dê orientação de saúde ou dieta.</li>
 <li>Não altere textos técnicos (exercícios, saúde, CREF) nem configurações, senha ou pagamento da conta.</li>
+<li>Blocos marcados "AGUARDA OK DO EDUARDO" têm conteúdo técnico: só publique ou agende depois que o Rubens confirmar a aprovação do Eduardo.</li>
+<li>Reels: suba o arquivo .mp4 do bloco, use a capa indicada e escolha um áudio em alta da biblioteca do Instagram (volume baixo).</li>
 <li>Se algo der erro ou for diferente do esperado, pare e avise.</li>
 <li>Ao terminar cada bloco, diga "Publicado: bloco X" ou "Agendado: bloco X".</li>
 </ul>
 <p><b>Se perder o contexto:</b> volte a esta página e continue do próximo bloco que ainda não foi publicado ou agendado.</p>
 </div>
-<h2>Hoje (29/11)</h2>
-<p><a class="dl" href="/conteudo/degrau-posts-hoje.zip" download>⬇ Baixar as imagens de hoje (.zip)</a> <a class="dl" href="/conteudo/degrau-todas-as-artes.zip" download>⬇ Baixar todas as artes (.zip)</a></p>
-<p>Publicar agora, nesta ordem, pelo instagram.com ou pelo app: <b>1º Quem está por trás</b>, <b>2º Como funciona</b>, <b>3º Manifesto</b>. O último publicado fica no topo da grade.</p>
+<h2>Esta semana (30/11 a 06/12)</h2>
+<p><a class="dl" href="/conteudo/degrau-semana-3011.zip" download>⬇ Baixar as artes e vídeos da semana (.zip)</a> <a class="dl" href="/conteudo/degrau-todas-as-artes.zip" download>⬇ Baixar todas as artes (.zip)</a></p>
+<p>2 Reels, 3 carrosséis novos e Stories todos os dias, além dos posts de pré-lançamento já programados (03, 04 e 05/12). Os carrosséis com exercício só vão ao ar com o OK do Eduardo.</p>
 <h2>Instruções para agendar (Meta Business Suite)</h2>
 <ol>
 <li>Abra business.facebook.com → Planner, conta @degrau.fit.</li>
@@ -120,7 +151,7 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 <div class="grid">{''.join(img(f) for f in STORIES_EXTRA)}</div>
 <h2>Capas dos destaques (só pelo celular)</h2>
 <div class="grid">{''.join(img(f) for f in DESTAQUES)}</div>
-<script type="application/json" id="dados">{json.dumps([dict(data=d, hora=h, tipo=t, arquivos=[f + ".jpg" for f in fs], titulo=tit, legenda=leg) for d, h, t, fs, tit, leg in POSTS], ensure_ascii=False)}</script>
+<script type="application/json" id="dados">{json.dumps([dict(data=d, hora=h, tipo=t, arquivos=[(f[6:] + ".mp4") if f.startswith("video:") else (f + ".jpg") for f in fs], titulo=tit, legenda=leg) for d, h, t, fs, tit, leg in POSTS], ensure_ascii=False)}</script>
 </div>
 <script>document.addEventListener('click',function(e){{var id=e.target.getAttribute('data-copy');if(!id)return;navigator.clipboard.writeText(document.getElementById(id).textContent);e.target.textContent='Copiado ✔';setTimeout(function(){{e.target.textContent='Copiar legenda'}},1500)}});</script>
 </body></html>'''
