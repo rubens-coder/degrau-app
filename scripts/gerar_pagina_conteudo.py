@@ -74,6 +74,8 @@ POSTS = [
   "Hoje vale o esforço. 🔥\nSeu degrau de hoje, na academia, em casa ou onde você estiver.\nSalva 📌 para o dia que bater a preguiça.\nAbertura 12/12 às 9h. Link na bio.\n#UmPorVez #cordanaval #treinofuncional #academia"),
  ("2026-12-06","19:00","Story (pelo celular)", [], "Story: faltam 6 dias",
   "Repost do carrossel \"Comece aqui\" + texto \"Faltam 6 dias para a abertura\" com adesivo Link para degrau.fit/lista."),
+ ("2026-12-07","19:00","Reels · vídeo RE-hotel.mp4 (capa: RE-hotel-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RE-hotel-capa","video:RE-hotel"], "Treino na mala",
+  "Viajou? O treino vai na mala. 🧳\nSentar e levantar da beira da cama, devagar: simples e funciona.\nNo app, o modo \"Estou viajando\" troca o treino para o quarto do hotel, sem equipamento.\nManda para quem vive viajando a trabalho.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #treinonohotel #viagem #treinoemcasa"),
 ]
 STORIES_EXTRA = ["S04-restam-40","S04-restam-30","S04-restam-20","S04-restam-10","S04-restam-5","S05-ultimas-24h","S06-duvidas","S07-encerrado"]
 DESTAQUES = ["D1-comece-aqui","D2-como-funciona","D3-quem-somos","D4-desafio","D5-duvidas","D6-resultados"]
