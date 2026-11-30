@@ -76,6 +76,23 @@ POSTS = [
   "Repost do carrossel \"Comece aqui\" + texto \"Faltam 6 dias para a abertura\" com adesivo Link para degrau.fit/lista."),
  ("2026-12-07","19:00","Reels · vídeo RE-hotel.mp4 (capa: RE-hotel-capa) · ao postar, ligar o rótulo \"Informações de IA\"", ["RE-hotel-capa","video:RE-hotel"], "Treino na mala",
   "Viajou? O treino vai na mala. 🧳\nSentar e levantar da beira da cama, devagar: simples e funciona.\nNo app, o modo \"Estou viajando\" troca o treino para o quarto do hotel, sem equipamento.\nManda para quem vive viajando a trabalho.\nAbertura 12/12 às 9h. Comenta LISTA 🔔\n#UmPorVez #treinonohotel #viagem #treinoemcasa"),
+ # --- Semana da abertura 07 a 13/12 (gerar_semana_0712.py) · exercícios e textos aguardam o OK do Eduardo ---
+ ("2026-12-07","20:00","Story (pelo celular)", [], "Story: contagem regressiva",
+  "Repost do Reels \"Treino na mala\" + adesivo Contagem regressiva \"Abertura DEGRAU\" para 12/12 às 9h. Quem toca recebe o aviso na hora."),
+ ("2026-12-08","19:00","Reels · vídeo RF-agachamento.mp4 (capa: RF-agachamento-capa) · AGUARDA OK DO EDUARDO · ligar o rótulo \"Informações de IA\"", ["RF-agachamento-capa","video:RF-agachamento"], "Agachamento em 3 níveis",
+  "Qual é o seu degrau? 👇\nDegrau 1: sentar e levantar.\nDegrau 3: agachamento livre.\nDegrau 5: com kettlebell.\nComenta 1, 3 ou 5. Não sabe? No app, um teste de 3 minutos te diz.\nAbertura sábado, 12/12, às 9h.\n#UmPorVez #agachamento #treino #academia"),
+ ("2026-12-08","20:00","Story (pelo celular)", [], "Story: quiz",
+  "Adesivo Quiz: \"Em qual degrau você começaria?\" Opções: 1 · 3 · 5 · Não sei. Depois, repost do Reels do agachamento."),
+ ("2026-12-09","12:30","Feed · carrossel · AGUARDA OK DO EDUARDO", r("N4-aquecimento",7), "Aquecimento de 5 minutos",
+  "Aquecimento de 5 minutos para fazer antes de qualquer treino. 🔥\nSalva 📌 e usa amanhã.\nSentiu dor? Pare. Tem algum problema de saúde? Fale antes com seu médico.\nResponsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244.\n#UmPorVez #aquecimento #treinoemcasa"),
+ ("2026-12-09","20:00","Story (pelo celular)", [], "Story: enquete",
+  "Adesivo Enquete: \"Você treina mais...\" Opções: de manhã · à noite. Depois, adesivo Contagem regressiva da abertura."),
+ ("2026-12-10","19:00","Reels · vídeo RG-flexao.mp4 (capa: RG-flexao-capa) · AGUARDA OK DO EDUARDO · ligar o rótulo \"Informações de IA\"", ["RG-flexao-capa","video:RG-flexao"], "Flexão em 3 níveis",
+  "A mesma flexão, do Degrau 1 ao 5. 💪\nParede, banco, chão.\nEm qual você está hoje? Comenta aqui 👇\nNa DEGRAU você começa no seu nível e sobe um degrau a cada ciclo.\nAbertura sábado, 12/12, às 9h.\n#UmPorVez #flexao #treinoemcasa #academia"),
+ ("2026-12-10","20:00","Story (pelo celular)", [], "Story: Eduardo convida",
+  "Vídeo de 15 a 30 s gravado pelo Eduardo no celular: \"Sábado às 9h eu faço uma live de treino e abro as vagas de fundador. Ativa o lembrete aqui.\" + adesivo Contagem regressiva."),
+ ("2026-12-11","20:00","Story (pelo celular)", [], "Story: últimas horas",
+  "Adesivo Pergunta: \"Alguma dúvida antes da abertura?\" Responder as mais comuns no sábado de manhã, antes da live."),
 ]
 STORIES_EXTRA = ["S04-restam-40","S04-restam-30","S04-restam-20","S04-restam-10","S04-restam-5","S05-ultimas-24h","S06-duvidas","S07-encerrado"]
 DESTAQUES = ["D1-comece-aqui","D2-como-funciona","D3-quem-somos","D4-desafio","D5-duvidas","D6-resultados"]
@@ -142,7 +159,7 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 <p><b>Se perder o contexto:</b> volte a esta página e continue do próximo bloco que ainda não foi publicado ou agendado.</p>
 </div>
 <h2>Esta semana (30/11 a 06/12)</h2>
-<p><a class="dl" href="/conteudo/degrau-semana-3011.zip" download>⬇ Baixar as artes e vídeos da semana (.zip)</a> <a class="dl" href="/conteudo/degrau-todas-as-artes.zip" download>⬇ Baixar todas as artes (.zip)</a></p>
+<p><a class="dl" href="/conteudo/degrau-semana-3011.zip" download>⬇ Baixar as artes e vídeos da semana (.zip)</a> <a class="dl" href="/conteudo/degrau-semana-0712.zip" download>⬇ Semana da abertura, 07 a 13/12 (.zip)</a> <a class="dl" href="/conteudo/degrau-todas-as-artes.zip" download>⬇ Baixar todas as artes (.zip)</a></p>
 <p>2 Reels, 3 carrosséis novos e Stories todos os dias, além dos posts de pré-lançamento já programados (03, 04 e 05/12). Os carrosséis com exercício já foram aprovados pelo Eduardo em 30/11.</p>
 <h2>Instruções para agendar (Meta Business Suite)</h2>
 <ol>
