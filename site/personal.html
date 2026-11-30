@@ -99,6 +99,16 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--gray);margin:2px 4px 0 0}
 .pill.w{color:var(--warn);border-color:var(--warn)}
 [hidden]{display:none!important}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.f-grid label,.bl label{display:grid;gap:4px;font-size:13px;color:var(--gray);font-weight:600}
+.f-grid input,.f-grid select,.bl input,.bl select,.bl textarea,#a-obs{background:var(--graf);color:var(--off);border:1px solid var(--line);border-radius:8px;padding:9px;font:14px Inter;width:100%}
+.alunos-sel{display:grid;gap:6px;margin:8px 0}
+.alunos-sel .it{display:grid;grid-template-columns:auto 1fr 120px;gap:8px;align-items:center;background:var(--graf);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.bl{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:8px}
+.bl .cab{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:var(--lime);text-transform:uppercase}
+.bl .lin{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.aula{border-top:1px solid var(--line);padding:12px 0}
+.aula .t{font-weight:700}.aula .d{color:#C4C8CE;font-size:14px;margin-top:4px;white-space:pre-wrap}
 @media (max-width:640px){.aluno{grid-template-columns:1fr}.aluno .acoes{justify-content:flex-start}}
 </style>
 </head>
@@ -138,9 +148,35 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div class="toolbar"><h2 style="margin:0">Alunos</h2><span class="note" id="resumo"></span></div>
       <div id="lista"><p class="empty">Carregando…</p></div>
     </div>
+    <div class="card" style="margin-top:14px" id="sec-aula">
+      <h2 style="margin-top:0">Registrar aula</h2>
+      <div class="f-grid">
+        <label>Data<input type="date" id="a-data"></label>
+        <label>Hora<input type="time" id="a-hora"></label>
+        <label>Modalidade<select id="a-mod"></select></label>
+        <label>Duração (min)<input type="number" id="a-dur" min="5" max="240" step="5" value="60"></label>
+      </div>
+      <p class="note" style="margin-top:12px"><b>Quem estava</b> e o esforço de cada um (0 a 10)</p>
+      <div class="alunos-sel" id="a-alunos"></div>
+      <p class="note" style="margin-top:12px"><b>O que foi feito</b></p>
+      <div id="a-blocos"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn ghost sm" data-addbl="exercicio">+ Exercício</button>
+        <button class="btn ghost sm" data-addbl="rounds">+ Rounds</button>
+        <button class="btn ghost sm" data-addbl="intervalo">+ Intervalos (HIIT)</button>
+        <button class="btn ghost sm" data-addbl="texto">+ Texto livre</button>
+      </div>
+      <p class="note" style="margin-top:12px"><b>Observações</b> (evolução, o que corrigir, dor)</p>
+      <textarea id="a-obs" rows="2"></textarea>
+      <div style="margin-top:12px"><button class="btn" id="a-salvar">✔ Salvar aula</button></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar"><h2 style="margin:0">Últimas aulas</h2><span class="note" id="a-resumo"></span></div>
+      <div id="a-lista"><p class="empty">Carregando…</p></div>
+    </div>
     <div class="card" style="margin-top:14px">
       <h2 style="margin-top:0">Em breve</h2>
-      <p class="note">Registro de aula (musculação, Muay Thai, boxe, HIIT, funcional, com rounds e intervalos), avaliação física com gráfico de evolução e treino individual para os dias sem aula.</p>
+      <p class="note">Avaliação física com gráfico de evolução e treino individual para os dias sem aula.</p>
     </div>
     <footer>DEGRAU · área do personal. Dados de saúde dos alunos protegidos pela LGPD: use só para acompanhar o treino.</footer>
   </main>
@@ -157,6 +193,87 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   function dt(d){ return d ? d.split('-').reverse().join('/') : '–'; }
   function mostrar(v){ ['v-login','v-negado','v-app'].forEach(function(x){ $(x).hidden = (x !== v); }); }
   var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
+  var MOD = [['musculacao','Musculação'],['funcional','Funcional'],['hiit','HIIT'],['muay_thai','Muay Thai'],['boxe','Boxe'],['mobilidade','Mobilidade'],['corrida','Corrida'],['outro','Outro']];
+  var MODN = {}; MOD.forEach(function(m){ MODN[m[0]] = m[1]; });
+  var ALUNOS = [], EXS = [], BLOCOS = [];
+  function hojeISO(){ return new Date(Date.now() - 3*3600e3).toISOString().slice(0,10); }
+  function iniciarFormAula(){
+    if (!$('a-data').value) $('a-data').value = hojeISO();
+    if (!$('a-mod').innerHTML) $('a-mod').innerHTML = MOD.map(function(m){ return '<option value="'+m[0]+'">'+m[1]+'</option>'; }).join('');
+    renderBlocos();
+  }
+  function renderAlunosAula(){
+    var marcados = {}; document.querySelectorAll('#a-alunos [data-al]').forEach(function(x){ if (x.checked) marcados[x.dataset.al] = 1; });
+    $('a-alunos').innerHTML = ALUNOS.length ? ALUNOS.map(function(a){
+      return '<label class="it"><input type="checkbox" data-al="'+a.user_id+'"'+(marcados[a.user_id]?' checked':'')+'><span>'+esc(a.nome)+'</span>'
+        + '<select data-esf="'+a.user_id+'"><option value="">esforço</option>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){ return '<option>'+k+'</option>'; }).join('')+'</select></label>'; }).join('')
+      : '<p class="note">Confirme um aluno para registrar aulas.</p>';
+  }
+  function optsEx(sel){ return EXS.map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join(''); }
+  function lerBlocos(){
+    document.querySelectorAll('#a-blocos .bl').forEach(function(el){ var b = BLOCOS[+el.dataset.i];
+      el.querySelectorAll('[data-b]').forEach(function(x){ b[x.dataset.b] = x.value; }); });
+  }
+  function renderBlocos(){
+    var NOME = {exercicio:'Exercício', rounds:'Rounds', intervalo:'Intervalos', texto:'Texto livre'};
+    $('a-blocos').innerHTML = BLOCOS.map(function(b, i){
+      var c = '';
+      if (b.tipo === 'exercicio') c = '<label>Exercício<select data-b="ex"><option value="">(fora da biblioteca: escreva no nome)</option>'+optsEx(b.ex)+'</select></label>'
+        + '<div class="lin"><label>Nome (se não estiver na lista)<input data-b="nome" value="'+esc(b.nome||'')+'"></label><label>Séries<input data-b="series" type="number" min="1" max="20" value="'+esc(b.series||'')+'"></label>'
+        + '<label>Repetições<input data-b="reps" value="'+esc(b.reps||'')+'"></label><label>Carga<input data-b="carga" placeholder="ex.: 20 kg" value="'+esc(b.carga||'')+'"></label></div>';
+      if (b.tipo === 'rounds') c = '<div class="lin"><label>Rounds<input data-b="rodadas" type="number" min="1" max="30" value="'+esc(b.rodadas||'')+'"></label><label>Duração<input data-b="trabalho" placeholder="3 min" value="'+esc(b.trabalho||'')+'"></label><label>Pausa<input data-b="pausa" placeholder="1 min" value="'+esc(b.pausa||'')+'"></label></div>'
+        + '<label>O que foi feito<input data-b="descricao" placeholder="ex.: sombra, saco, manopla, combinações" value="'+esc(b.descricao||'')+'"></label>';
+      if (b.tipo === 'intervalo') c = '<div class="lin"><label>Trabalho<input data-b="trabalho" placeholder="40 s" value="'+esc(b.trabalho||'')+'"></label><label>Pausa<input data-b="pausa" placeholder="20 s" value="'+esc(b.pausa||'')+'"></label><label>Vezes<input data-b="rodadas" type="number" min="1" max="60" value="'+esc(b.rodadas||'')+'"></label></div>'
+        + '<label>Exercícios do circuito<input data-b="descricao" placeholder="ex.: burpee, corrida estacionária, prancha" value="'+esc(b.descricao||'')+'"></label>';
+      if (b.tipo === 'texto') c = '<label>Descrição<textarea data-b="descricao" rows="2">'+esc(b.descricao||'')+'</textarea></label>';
+      return '<div class="bl" data-i="'+i+'"><div class="cab">'+(i+1)+'. '+NOME[b.tipo]+'<button class="btn ghost sm" data-rmbl="'+i+'">✕</button></div>'+c+'</div>'; }).join('');
+  }
+  function resumoBloco(b){
+    if (b.tipo === 'exercicio'){ var n = b.ex ? (EXS.filter(function(e){ return e.codigo === b.ex; })[0] || {}).nome || b.ex : b.nome; return (n||'Exercício') + (b.series ? ' · ' + b.series + '×' + (b.reps||'') : '') + (b.carga ? ' · ' + b.carga : ''); }
+    if (b.tipo === 'rounds') return (b.rodadas||'?') + ' rounds de ' + (b.trabalho||'?') + ' / pausa ' + (b.pausa||'?') + (b.descricao ? ' · ' + b.descricao : '');
+    if (b.tipo === 'intervalo') return 'Intervalos ' + (b.trabalho||'?') + ' / ' + (b.pausa||'?') + ' × ' + (b.rodadas||'?') + (b.descricao ? ' · ' + b.descricao : '');
+    return b.descricao || '';
+  }
+  async function carregarAulas(){
+    if (!EXS.length){ EXS = (await sb.from('exercicios').select('codigo,nome').order('nome')).data || []; renderBlocos(); }
+    iniciarFormAula();
+    var me = (await sb.auth.getUser()).data.user;
+    var r = await sb.from('aulas').select('*, aula_alunos(user_id, esforco)').eq('personal_id', me.id).order('data', {ascending:false}).order('criado_em', {ascending:false}).limit(20);
+    var aulas = r.data || [], nomes = {}; ALUNOS.forEach(function(a){ nomes[a.user_id] = a.nome; });
+    $('a-resumo').textContent = aulas.length ? aulas.length + ' mais recente(s)' : '';
+    $('a-lista').innerHTML = aulas.length ? aulas.map(function(a){
+      var quem = (a.aula_alunos||[]).map(function(x){ return esc(nomes[x.user_id] || 'aluno') + (x.esforco != null ? ' (' + x.esforco + ')' : ''); }).join(', ');
+      return '<div class="aula"><div class="t">' + dt(a.data) + (a.hora ? ' ' + a.hora.slice(0,5) : '') + ' · ' + (MODN[a.modalidade]||a.modalidade) + (a.duracao_min ? ' · ' + a.duracao_min + ' min' : '') + '</div>'
+        + '<div class="note">' + (quem || 'sem alunos marcados') + '</div>'
+        + '<div class="d">' + (a.blocos||[]).map(function(b){ return '• ' + esc(resumoBloco(b)); }).join('\n') + (a.observacoes ? '\nObs.: ' + esc(a.observacoes) : '') + '</div>'
+        + '<div style="margin-top:6px"><button class="btn ghost sm" data-delaula="' + a.id + '">Apagar</button></div></div>'; }).join('')
+      : '<p class="empty">Nenhuma aula registrada ainda.</p>';
+  }
+  async function cliqueAula(t){
+    var v;
+    if ((v = t.getAttribute('data-addbl'))){ lerBlocos(); BLOCOS.push({ tipo: v }); renderBlocos(); return true; }
+    if ((v = t.getAttribute('data-rmbl'))){ lerBlocos(); BLOCOS.splice(+v, 1); renderBlocos(); return true; }
+    if ((v = t.getAttribute('data-delaula'))){ if (!confirm('Apagar esta aula?')) return true; var rd = await sb.from('aulas').delete().eq('id', +v); if (rd.error) alert(rd.error.message); carregarAulas(); return true; }
+    if (t.id === 'a-salvar'){
+      lerBlocos();
+      var sel = []; document.querySelectorAll('#a-alunos [data-al]').forEach(function(x){ if (x.checked){ var e = document.querySelector('[data-esf="'+x.dataset.al+'"]').value; sel.push({ user_id: x.dataset.al, esforco: e === '' ? null : parseInt(e,10) }); } });
+      if (!sel.length) { alert('Marque quem estava na aula.'); return true; }
+      var blocos = BLOCOS.filter(function(b){ return resumoBloco(b).trim(); });
+      if (!blocos.length) { alert('Adicione pelo menos um bloco com o que foi feito.'); return true; }
+      t.disabled = true;
+      var ins = await sb.from('aulas').insert({ data: $('a-data').value || hojeISO(), hora: $('a-hora').value || null, modalidade: $('a-mod').value,
+        duracao_min: parseInt($('a-dur').value||'0',10) || null, tipo: sel.length > 1 ? 'turma' : 'individual', blocos: blocos, observacoes: $('a-obs').value || null }).select('id').single();
+      if (ins.error){ t.disabled = false; alert(ins.error.message); return true; }
+      var ia = await sb.from('aula_alunos').insert(sel.map(function(x){ return { aula_id: ins.data.id, user_id: x.user_id, esforco: x.esforco }; }));
+      t.disabled = false;
+      if (ia.error){ alert('Aula salva, mas não deu para marcar os alunos: ' + ia.error.message); }
+      BLOCOS = []; $('a-obs').value = ''; renderBlocos(); renderAlunosAula();
+      document.querySelectorAll('#a-alunos [data-al]').forEach(function(x){ x.checked = false; });
+      alert('Aula registrada.'); carregarAulas(); return true;
+    }
+    return false;
+  }
+
   async function carregar(){
     var r = await Promise.all([ sb.rpc('fn_meu_convite'), sb.rpc('fn_meus_alunos'), sb.rpc('fn_eh_gestor') ]);
     var url = location.origin + '/app?p=' + (r[0].data || '');
@@ -179,9 +296,11 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         : (a.whatsapp ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/55' + esc(a.whatsapp) + '">WhatsApp</a>' : '') + '<button class="btn ghost sm" data-sai="' + a.user_id + '">Desvincular</button>';
       return '<div class="aluno"><div><div class="n">' + esc(a.nome) + '</div><div class="e">' + esc(a.email) + '</div>' + pills + '</div><div class="acoes">' + acoes + '</div></div>';
     }).join('') : '<p class="empty">Nenhum aluno ainda. Mande seu link de convite.</p>';
+    ALUNOS = al.filter(function(a){ return !a.pendente; }); renderAlunosAula(); carregarAulas();
   }
   document.addEventListener('click', async function(e){
     var t = e.target, v;
+    if (await cliqueAula(t)) return;
     if (t.id === 'b-copiar'){ try { await navigator.clipboard.writeText($('link').textContent); t.textContent = 'Copiado ✔'; } catch(_) { prompt('Copie o link:', $('link').textContent); } return; }
     if ((v = t.getAttribute('data-ok'))){ var r1 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: true }); if (r1.error) return alert(r1.error.message); carregar(); }
     if ((v = t.getAttribute('data-nao'))){ if (!confirm('Recusar este pedido?')) return; var r2 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: false }); if (r2.error) return alert(r2.error.message); carregar(); }
