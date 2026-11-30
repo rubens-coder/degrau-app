@@ -246,7 +246,7 @@ async function telaHoje(){
   mod.itens.forEach(function(it, i){
     var e = S.ex[it.ex] || { nome: it.ex, passos: [] }, r = reg[i] || {};
     h += '<div class="ex" data-i="'+i+'"><div class="ex-h"><div><b>'+esc(e.nome)+'</b><div class="small muted">descanso '+it.descanso+' s</div></div><div class="ex-meta">'+it.series+' × '+esc(it.reps)+'</div></div>'
-      + '<div class="ex-body" hidden>'+(e.video_url ? '<video src="'+esc(e.video_url)+'" controls playsinline muted style="width:100%;border-radius:12px;margin-bottom:8px"></video>' : '')
+      + '<div class="ex-body" hidden>'+(e.video_url ? '<video src="'+esc(e.video_url)+'" controls playsinline muted style="width:100%;border-radius:12px;margin-bottom:8px"></video>' : (e.animacao_url ? '<img src="'+esc(e.animacao_url)+'" alt="Como fazer: '+esc(e.nome)+'" loading="lazy" style="width:100%;max-width:360px;display:block;margin:0 auto 8px;border-radius:12px;background:#111">' : ''))
       + '<div class="t">Como fazer</div><ol>'+(e.passos||[]).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ol>'
       + (e.erro_comum ? '<div class="t">Erro comum</div>'+esc(e.erro_comum) : '')
       + (e.mais_facil ? '<div class="t">Mais fácil</div>'+esc(e.mais_facil) : '') + (e.mais_dificil ? '<div class="t">Mais difícil</div>'+esc(e.mais_dificil) : '')

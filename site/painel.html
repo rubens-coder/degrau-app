@@ -353,7 +353,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
   async function carregarTecnico(){
     var r = await Promise.all([ sb.rpc('fn_meu_papel'), sb.from('modelos_treino').select('*').order('local').order('semana').order('treino'),
-      sb.from('exercicios').select('codigo,nome,animacao_url').order('nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
+      sb.from('exercicios').select('codigo,nome,animacao_url,equipamento,padrao').order('nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
       sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe'),
       sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser() ]);
     PAPEL = r[0].data; MODELOS = r[1].data || []; EXS = r[2].data || []; EXS.forEach(function(e){ EXN[e.codigo] = e.nome; });
@@ -387,7 +387,11 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
     if (!tec && pend) $('aprov-lista').insertAdjacentHTML('afterbegin', '<p class="note" style="margin-bottom:8px">Você está como <b>'+esc(PAPEL)+'</b>: pode ver, mas quem aprova é o responsável técnico.</p>');
   }
-  function optsEx(sel){ return EXS.map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join(''); }
+  function optsEx(sel){ var g = {}, ordem = ['Treino base','Corpo','Elástico','Halter/KB','Academia'];
+    EXS.forEach(function(e){ var k = e.equipamento || 'Treino base'; (g[k] = g[k] || []).push(e); });
+    Object.keys(g).forEach(function(k){ if (ordem.indexOf(k) < 0) ordem.push(k); });
+    return ordem.filter(function(k){ return g[k]; }).map(function(k){ return '<optgroup label="'+esc(k === 'Academia' ? 'Academia (aparelhos)' : k)+'">'
+      + g[k].map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+(e.padrao && k !== 'Treino base' ? ' · '+esc(e.padrao) : '')+'</option>'; }).join('') + '</optgroup>'; }).join(''); }
   function imgEx(c){ var e = EXS.filter(function(x){ return x.codigo === c; })[0]; return e && e.animacao_url ? '<img src="'+esc(e.animacao_url)+'" alt="">' : '<span></span>'; }
   function editorHTML(m){
     var rows = EDITANDO.itens.map(function(i, k){

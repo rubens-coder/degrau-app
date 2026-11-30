@@ -217,7 +217,11 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         + '<select data-esf="'+a.user_id+'"><option value="">esforço</option>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){ return '<option>'+k+'</option>'; }).join('')+'</select></label>'; }).join('')
       : '<p class="note">Confirme um aluno para registrar aulas.</p>';
   }
-  function optsEx(sel){ return EXS.map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join(''); }
+  function optsEx(sel){ var g = {}, ordem = ['Treino base','Corpo','Elástico','Halter/KB','Academia'];
+    EXS.forEach(function(e){ var k = e.equipamento || 'Treino base'; (g[k] = g[k] || []).push(e); });
+    Object.keys(g).forEach(function(k){ if (ordem.indexOf(k) < 0) ordem.push(k); });
+    return ordem.filter(function(k){ return g[k]; }).map(function(k){ return '<optgroup label="'+esc(k === 'Academia' ? 'Academia (aparelhos)' : k)+'">'
+      + g[k].map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+(e.padrao && k !== 'Treino base' ? ' · '+esc(e.padrao) : '')+'</option>'; }).join('') + '</optgroup>'; }).join(''); }
   function lerBlocos(){
     document.querySelectorAll('#a-blocos .bl').forEach(function(el){ var b = BLOCOS[+el.dataset.i];
       el.querySelectorAll('[data-b]').forEach(function(x){ b[x.dataset.b] = x.value; }); });
@@ -302,7 +306,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     return false;
   }
   async function carregarAulas(){
-    if (!EXS.length){ EXS = (await sb.from('exercicios').select('codigo,nome').order('nome')).data || []; renderBlocos(); }
+    if (!EXS.length){ EXS = (await sb.from('exercicios').select('codigo,nome,equipamento,padrao').order('nome')).data || []; renderBlocos(); }
     iniciarFormAula();
     var me = (await sb.auth.getUser()).data.user;
     var r = await sb.from('aulas').select('*, aula_alunos(user_id, esforco)').eq('personal_id', me.id).order('data', {ascending:false}).order('criado_em', {ascending:false}).limit(20);
