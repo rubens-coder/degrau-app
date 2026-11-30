@@ -12,6 +12,7 @@
 <style>
 :root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--soft:#C4C8CE}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1280px;margin:0 auto;padding:40px 16px 64px}
 .kicker{color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
@@ -19,80 +20,334 @@ h1{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-si
 h1 .hl{color:var(--lime)}
 .lead{color:var(--soft);max-width:720px;margin-top:12px}
 .aviso{display:inline-block;margin-top:18px;border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:32px}
+nav.grupos{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:28px -16px 0;padding:12px 16px;background:rgba(21,23,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.grupos a{color:var(--off);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+nav.grupos a small{color:var(--lime);font-weight:700;margin-left:4px}
+nav.grupos a:hover{border-color:var(--lime)}
+.grupo{padding-top:36px;scroll-margin-top:64px}
+.grupo h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:24px;border-left:4px solid var(--lime);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:18px}
 .card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card figure{background:radial-gradient(120% 90% at 50% 20%,#262A32 0%,#1B1E24 70%);border-bottom:1px solid var(--line)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .info{padding:16px 18px 18px}
-.info h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:18px;line-height:1.15}
+.info h3{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:18px;line-height:1.15}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--gray);margin-top:4px}
 .mus{color:var(--soft);font-size:14px;margin-top:8px}
 .mus b{color:var(--off);font-weight:600}
 ol.reg{list-style:none;margin-top:12px;display:grid;gap:6px}
 ol.reg li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
 ol.reg li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--graf);font-family:"Archivo Black",Inter,sans-serif;font-size:12px;display:grid;place-items:center;margin-top:1px}
-footer{margin-top:40px;color:var(--gray);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+footer{margin-top:48px;color:var(--gray);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 </style>
 </head>
 <body>
 <main class="wrap">
   <p class="kicker">Biblioteca visual · protótipo</p>
   <h1>Aparelhos da <span class="hl">academia</span></h1>
-  <p class="lead">Desenhos próprios da DEGRAU, em perfil (o crossover aparece de frente). O aparelho fica em off-white, o que se move ou se regula fica em verde. A seta mostra o movimento a partir da posição inicial. Os números marcam onde ajustar antes de começar.</p>
+  <p class="lead">44 desenhos próprios da DEGRAU, quase todos de perfil (alguns de frente, quando o movimento é para os lados). O aparelho fica em off-white, o que se move ou se regula fica em verde. A seta mostra o movimento a partir da posição inicial. Os números marcam onde ajustar antes de começar.</p>
   <span class="aviso">Rascunho: aguarda revisão do Eduardo Geremias Lopes, CREF3/SC 009244</span>
-
-  <section class="grid" aria-label="Aparelhos">
+  <nav class="grupos" aria-label="Grupos"><a href="#pernas">Pernas <small>13</small></a><a href="#costas">Costas <small>8</small></a><a href="#peito">Peito <small>6</small></a><a href="#ombros">Ombros <small>4</small></a><a href="#bracos">Braços <small>4</small></a><a href="#core">Core <small>4</small></a><a href="#cardio">Cardio e funcional <small>5</small></a></nav>
+  <section id="pernas" class="grupo" aria-labelledby="pernas-h">
+    <h2 id="pernas-h">Pernas</h2>
+    <div class="grid">
     <article class="card">
-      <figure><img src="leg-press-45.svg" alt="Leg press 45 graus: pessoa reclinada com os pés na plataforma, seta para cima ao longo do trilho" width="800" height="600"></figure>
-      <div class="info"><h2>Leg press 45°</h2><p class="code">leg-press-45</p>
+      <figure><img src="leg-press-45.svg" alt="Leg press 45°: pessoa reclinada com os pés na plataforma, seta para cima ao longo do trilho" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Leg press 45°</h3><p class="code">leg-press-45</p>
         <p class="mus"><b>Trabalha:</b> quadríceps e glúteos; posteriores da coxa ajudam.</p>
         <ol class="reg"><li><span>1</span>Encosto: inclinação que deixa a lombar apoiada o tempo todo.</li><li><span>2</span>Trava de segurança: solte só com as pernas firmes na plataforma.</li><li><span>3</span>Pés na plataforma: na largura do quadril, no meio da placa.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="cadeira-extensora.svg" alt="Cadeira extensora: pessoa sentada com o rolo à frente das canelas, seta em arco para cima" width="800" height="600"></figure>
-      <div class="info"><h2>Cadeira extensora</h2><p class="code">cadeira-extensora</p>
+      <figure><img src="leg-press-horizontal.svg" alt="Leg press horizontal: pessoa sentada reclinada com os pés na plataforma vertical, seta para a frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Leg press horizontal</h3><p class="code">leg-press-horizontal</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps e glúteos.</p>
+        <ol class="reg"><li><span>1</span>Distância do banco: joelhos perto de 90° no início.</li><li><span>2</span>Encosto: costas e quadril apoiados.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="smith-agachamento.svg" alt="Agachamento no Smith: pessoa em pé com a barra guiada nas costas, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Agachamento no Smith</h3><p class="code">smith-agachamento</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps, glúteos e posteriores da coxa.</p>
+        <ol class="reg"><li><span>1</span>Ganchos: barra na altura dos ombros para tirar e devolver.</li><li><span>2</span>Batentes de segurança: um pouco abaixo do ponto mais baixo.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="hack-agachamento.svg" alt="Hack (agachamento guiado): pessoa em pé encostada no carrinho inclinado, ombros sob os apoios, seta para baixo ao longo do trilho" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Hack (agachamento guiado)</h3><p class="code">hack-agachamento</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps e glúteos.</p>
+        <ol class="reg"><li><span>1</span>Trava de segurança: solte com os ombros firmes nos apoios.</li><li><span>2</span>Apoio dos ombros: encaixado sem apertar o pescoço.</li><li><span>3</span>Pés na plataforma: largura do quadril.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="cadeira-extensora.svg" alt="Cadeira extensora: pessoa sentada com o rolo à frente das canelas, seta em arco para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Cadeira extensora</h3><p class="code">cadeira-extensora</p>
         <p class="mus"><b>Trabalha:</b> quadríceps.</p>
         <ol class="reg"><li><span>1</span>Encosto: joelho alinhado com o eixo verde do aparelho.</li><li><span>2</span>Rolo da canela: logo acima do tornozelo.</li><li><span>3</span>Início da amplitude: ângulo confortável do joelho.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="mesa-flexora.svg" alt="Mesa flexora: pessoa deitada de bruços com o rolo atrás dos tornozelos, seta em arco em direção ao glúteo" width="800" height="600"></figure>
-      <div class="info"><h2>Mesa flexora</h2><p class="code">mesa-flexora</p>
+      <figure><img src="mesa-flexora.svg" alt="Mesa flexora: pessoa deitada de bruços com o rolo atrás dos tornozelos, seta em arco em direção ao glúteo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Mesa flexora</h3><p class="code">mesa-flexora</p>
         <p class="mus"><b>Trabalha:</b> posteriores da coxa; panturrilha ajuda.</p>
         <ol class="reg"><li><span>1</span>Rolo do tornozelo: acima do calcanhar, abaixo da panturrilha.</li><li><span>2</span>Início da amplitude: joelho logo depois da borda do banco, alinhado ao eixo.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="puxada-frontal.svg" alt="Puxada frontal: pessoa sentada segurando a barra acima da cabeça, seta para baixo" width="800" height="600"></figure>
-      <div class="info"><h2>Puxada frontal</h2><p class="code">puxada-frontal</p>
+      <figure><img src="cadeira-flexora.svg" alt="Cadeira flexora: pessoa sentada com as pernas estendidas sobre o rolo, apoio em cima das coxas, seta em arco para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Cadeira flexora</h3><p class="code">cadeira-flexora</p>
+        <p class="mus"><b>Trabalha:</b> posteriores da coxa.</p>
+        <ol class="reg"><li><span>1</span>Encosto: joelho alinhado com o eixo.</li><li><span>2</span>Apoio das coxas: firme logo acima dos joelhos.</li><li><span>3</span>Rolo do tornozelo: atrás, logo acima do calcanhar.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="cadeira-adutora.svg" alt="Cadeira adutora: pessoa sentada de frente com as pernas abertas, setas fechando as pernas" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Cadeira adutora</h3><p class="code">cadeira-adutora</p>
+        <p class="mus"><b>Trabalha:</b> adutores (parte interna da coxa).</p>
+        <ol class="reg"><li><span>1</span>Abertura inicial: só até onde é confortável.</li><li><span>2</span>Apoios: na parte de dentro dos joelhos.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="cadeira-abdutora.svg" alt="Cadeira abdutora: pessoa sentada de frente com as pernas juntas, setas abrindo as pernas" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Cadeira abdutora</h3><p class="code">cadeira-abdutora</p>
+        <p class="mus"><b>Trabalha:</b> glúteo médio e mínimo.</p>
+        <ol class="reg"><li><span>1</span>Abertura inicial: pernas juntas e apoiadas.</li><li><span>2</span>Apoios: na parte de fora dos joelhos.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="panturrilha-em-pe.svg" alt="Panturrilha em pé: pessoa em pé com os ombros sob os apoios e a ponta dos pés no degrau, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Panturrilha em pé</h3><p class="code">panturrilha-em-pe</p>
+        <p class="mus"><b>Trabalha:</b> panturrilha (gastrocnêmio).</p>
+        <ol class="reg"><li><span>1</span>Altura dos apoios: encaixados nos ombros com os joelhos quase estendidos.</li><li><span>2</span>Degrau: só a ponta dos pés apoiada.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="panturrilha-sentado.svg" alt="Panturrilha sentado: pessoa sentada com o apoio sobre os joelhos e a ponta dos pés no degrau, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Panturrilha sentado</h3><p class="code">panturrilha-sentado</p>
+        <p class="mus"><b>Trabalha:</b> panturrilha (sóleo).</p>
+        <ol class="reg"><li><span>1</span>Apoio das coxas: firme logo acima dos joelhos.</li><li><span>2</span>Trava: solte só com a ponta dos pés firme no degrau.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="gluteo-maquina.svg" alt="Glúteo na máquina (coice): pessoa inclinada com antebraços no apoio, um pé na plataforma atrás, seta empurrando para trás e para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Glúteo na máquina (coice)</h3><p class="code">gluteo-maquina</p>
+        <p class="mus"><b>Trabalha:</b> glúteo máximo; posteriores da coxa.</p>
+        <ol class="reg"><li><span>1</span>Apoio dos antebraços/peito: tronco firme e reto.</li><li><span>2</span>Plataforma do pé: pé inteiro apoiado.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="elevacao-pelvica.svg" alt="Elevação pélvica: pessoa com as costas apoiadas no banco, quadril baixo e carga sobre ele, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Elevação pélvica</h3><p class="code">elevacao-pelvica</p>
+        <p class="mus"><b>Trabalha:</b> glúteo máximo.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: borda logo abaixo das escápulas.</li><li><span>2</span>Almofada da carga: sobre o quadril, não na barriga.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <section id="costas" class="grupo" aria-labelledby="costas-h">
+    <h2 id="costas-h">Costas</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="puxada-frontal.svg" alt="Puxada frontal: pessoa sentada segurando a barra acima da cabeça, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Puxada frontal</h3><p class="code">puxada-frontal</p>
         <p class="mus"><b>Trabalha:</b> dorsais; bíceps e meio das costas ajudam.</p>
         <ol class="reg"><li><span>1</span>Apoio das coxas: encostado, sem apertar.</li><li><span>2</span>Altura do banco: pés inteiros no chão.</li><li><span>3</span>Pegada: um pouco mais larga que os ombros.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="remada-sentada.svg" alt="Remada sentada: pessoa sentada com braços estendidos segurando o triângulo, seta em direção ao abdômen" width="800" height="600"></figure>
-      <div class="info"><h2>Remada sentada</h2><p class="code">remada-sentada</p>
+      <figure><img src="puxada-articulada.svg" alt="Puxada articulada: pessoa sentada segurando as pegadas da alavanca acima da cabeça, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Puxada articulada</h3><p class="code">puxada-articulada</p>
+        <p class="mus"><b>Trabalha:</b> dorsais e bíceps.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas ao alcance com os braços estendidos.</li><li><span>2</span>Apoio das coxas: encostado, sem apertar.</li><li><span>3</span>Pegada: neutra ou pronada.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="remada-sentada.svg" alt="Remada sentada: pessoa sentada com braços estendidos segurando o triângulo, seta em direção ao abdômen" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Remada sentada</h3><p class="code">remada-sentada</p>
         <p class="mus"><b>Trabalha:</b> meio das costas e dorsais; bíceps ajuda.</p>
         <ol class="reg"><li><span>1</span>Apoio dos pés: joelhos levemente dobrados.</li><li><span>2</span>Pegada: triângulo (neutra) ou barra.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="supino-maquina.svg" alt="Supino máquina: pessoa sentada com as pegadas na altura do peito, seta para a frente" width="800" height="600"></figure>
-      <div class="info"><h2>Supino máquina</h2><p class="code">supino-maquina</p>
+      <figure><img src="remada-articulada.svg" alt="Remada articulada: pessoa sentada com o peito no apoio e os braços estendidos nas pegadas, seta para trás" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Remada articulada</h3><p class="code">remada-articulada</p>
+        <p class="mus"><b>Trabalha:</b> meio das costas, dorsais e bíceps.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na linha do peito.</li><li><span>2</span>Apoio do peito: braços estendidos sem perder o apoio.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="remada-cavalinho.svg" alt="Remada cavalinho (barra T): pessoa inclinada à frente, costas retas, segurando a barra T com braços estendidos, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Remada cavalinho (barra T)</h3><p class="code">remada-cavalinho</p>
+        <p class="mus"><b>Trabalha:</b> meio das costas e dorsais; lombar estabiliza.</p>
+        <ol class="reg"><li><span>1</span>Pegada: triângulo ou pegador próprio, perto das anilhas.</li><li><span>2</span>Pivô no chão: barra presa e firme.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="pulldown-bracos-estendidos.svg" alt="Pulldown com braços estendidos: pessoa em pé, levemente inclinada, braços quase estendidos segurando a barra à frente, seta em arco até as coxas" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Pulldown com braços estendidos</h3><p class="code">pulldown-bracos-estendidos</p>
+        <p class="mus"><b>Trabalha:</b> dorsais.</p>
+        <ol class="reg"><li><span>1</span>Altura da polia: no alto.</li><li><span>2</span>Pegada: barra reta ou corda.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="barra-assistida.svg" alt="Barra fixa assistida: pessoa ajoelhada no apoio, braços estendidos segurando a barra no alto, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Barra fixa assistida</h3><p class="code">barra-assistida</p>
+        <p class="mus"><b>Trabalha:</b> dorsais e bíceps.</p>
+        <ol class="reg"><li><span>1</span>Carga de assistência: mais carga = mais ajuda.</li><li><span>2</span>Apoio dos joelhos: só suba nele com as mãos firmes.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="banco-lombar.svg" alt="Banco de lombar (45°): pessoa no banco inclinado com o tronco para baixo, seta em arco subindo até alinhar com as pernas" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Banco de lombar (45°)</h3><p class="code">banco-lombar</p>
+        <p class="mus"><b>Trabalha:</b> eretores da espinha, glúteos e posteriores da coxa.</p>
+        <ol class="reg"><li><span>1</span>Altura do apoio do quadril: borda logo abaixo do osso do quadril.</li><li><span>2</span>Apoio dos pés: calcanhares encaixados.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <section id="peito" class="grupo" aria-labelledby="peito-h">
+    <h2 id="peito-h">Peito</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="supino-maquina.svg" alt="Supino máquina: pessoa sentada com as pegadas na altura do peito, seta para a frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Supino máquina</h3><p class="code">supino-maquina</p>
         <p class="mus"><b>Trabalha:</b> peitoral; tríceps e ombro da frente ajudam.</p>
         <ol class="reg"><li><span>1</span>Altura do banco: pegadas na linha do meio do peito.</li><li><span>2</span>Posição inicial das pegadas: cotovelo pouco atrás da linha do corpo.</li><li><span>3</span>Encosto: costas apoiadas, sem arquear.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="desenvolvimento-maquina.svg" alt="Desenvolvimento máquina: pessoa sentada com as pegadas na altura dos ombros, seta para cima" width="800" height="600"></figure>
-      <div class="info"><h2>Desenvolvimento máquina</h2><p class="code">desenvolvimento-maquina</p>
+      <figure><img src="supino-inclinado-maquina.svg" alt="Supino inclinado máquina: pessoa sentada reclinada com as pegadas acima do peito, seta para cima e para a frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Supino inclinado máquina</h3><p class="code">supino-inclinado-maquina</p>
+        <p class="mus"><b>Trabalha:</b> peitoral (parte de cima), ombro da frente e tríceps.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na parte de cima do peito.</li><li><span>2</span>Posição das pegadas: cotovelo pouco atrás da linha do corpo.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="voador.svg" alt="Crucifixo máquina (voador): pessoa sentada de frente com os braços abertos nos apoios, setas fechando à frente do peito" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Crucifixo máquina (voador)</h3><p class="code">voador</p>
+        <p class="mus"><b>Trabalha:</b> peitoral; ombro da frente ajuda.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: braços na altura do peito.</li><li><span>2</span>Abertura inicial: mãos pouco atrás da linha dos ombros.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="crossover.svg" alt="Crossover (polias altas): pessoa em pé de frente entre duas torres, braços abertos, setas fechando à frente do corpo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Crossover (polias altas)</h3><p class="code">crossover</p>
+        <p class="mus"><b>Trabalha:</b> peitoral; ombro da frente ajuda.</p>
+        <ol class="reg"><li><span>1</span>Altura das polias: alta para o crucifixo de cima para baixo.</li><li><span>2</span>Pegador: alça simples, um em cada mão.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="smith-supino.svg" alt="Supino no Smith: pessoa deitada no banco com a barra guiada acima do peito, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Supino no Smith</h3><p class="code">smith-supino</p>
+        <p class="mus"><b>Trabalha:</b> peitoral, tríceps e ombro da frente.</p>
+        <ol class="reg"><li><span>1</span>Posição do banco: barra descendo no meio do peito.</li><li><span>2</span>Batentes de segurança: um pouco acima do peito.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="paralelas-assistidas.svg" alt="Paralelas assistidas: pessoa ajoelhada no apoio com os braços estendidos nas barras paralelas, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Paralelas assistidas</h3><p class="code">paralelas-assistidas</p>
+        <p class="mus"><b>Trabalha:</b> peitoral (parte de baixo) e tríceps.</p>
+        <ol class="reg"><li><span>1</span>Carga de assistência: mais carga = mais ajuda.</li><li><span>2</span>Apoio dos joelhos: só suba nele com as mãos firmes.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <section id="ombros" class="grupo" aria-labelledby="ombros-h">
+    <h2 id="ombros-h">Ombros</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="desenvolvimento-maquina.svg" alt="Desenvolvimento máquina: pessoa sentada com as pegadas na altura dos ombros, seta para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Desenvolvimento máquina</h3><p class="code">desenvolvimento-maquina</p>
         <p class="mus"><b>Trabalha:</b> ombros; tríceps ajuda.</p>
         <ol class="reg"><li><span>1</span>Altura do banco: pegadas na altura dos ombros.</li><li><span>2</span>Pegada: neutra (palmas para dentro) ou pronada.</li></ol></div>
     </article>
     <article class="card">
-      <figure><img src="crossover.svg" alt="Crossover: pessoa em pé de frente entre duas torres, braços abertos, setas fechando à frente do corpo" width="800" height="600"></figure>
-      <div class="info"><h2>Crossover</h2><p class="code">crossover</p>
-        <p class="mus"><b>Trabalha:</b> peitoral; ombro da frente ajuda.</p>
-        <ol class="reg"><li><span>1</span>Altura das polias: alta para o crucifixo de cima para baixo.</li><li><span>2</span>Pegador: alça simples, um em cada mão.</li></ol></div>
+      <figure><img src="elevacao-lateral-maquina.svg" alt="Elevação lateral máquina: pessoa sentada de frente com os braços ao lado do corpo nos apoios, setas abrindo os braços até a linha dos ombros" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Elevação lateral máquina</h3><p class="code">elevacao-lateral-maquina</p>
+        <p class="mus"><b>Trabalha:</b> ombro (parte do meio).</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: ombro alinhado ao eixo do aparelho.</li><li><span>2</span>Apoio dos braços: na parte de fora, perto do cotovelo.</li></ol></div>
     </article>
+    <article class="card">
+      <figure><img src="crucifixo-inverso.svg" alt="Crucifixo inverso máquina: pessoa sentada com o peito no apoio e os braços estendidos à frente, seta abrindo os braços para trás" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Crucifixo inverso máquina</h3><p class="code">crucifixo-inverso</p>
+        <p class="mus"><b>Trabalha:</b> ombro (parte de trás) e meio das costas.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na linha dos ombros.</li><li><span>2</span>Posição inicial das pegadas: braços à frente, sem tirar o peito do apoio.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="face-pull.svg" alt="Face pull na polia: pessoa em pé de frente para a polia, braços estendidos segurando a corda, seta puxando em direção ao rosto" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Face pull na polia</h3><p class="code">face-pull</p>
+        <p class="mus"><b>Trabalha:</b> ombro (parte de trás), manguito rotador e meio das costas.</p>
+        <ol class="reg"><li><span>1</span>Altura da polia: na linha do rosto.</li><li><span>2</span>Corda: segure com as palmas para dentro.</li></ol></div>
+    </article>
+    </div>
   </section>
-
-  <footer>DEGRAU · biblioteca de aparelhos · desenhos próprios, sem referência a marcas ou modelos de fabricantes. Uso interno até a aprovação técnica.</footer>
+  <section id="bracos" class="grupo" aria-labelledby="bracos-h">
+    <h2 id="bracos-h">Braços</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="rosca-polia.svg" alt="Rosca na polia baixa: pessoa em pé de frente para a polia baixa, cotovelos junto ao corpo, braços estendidos, seta em arco para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Rosca na polia baixa</h3><p class="code">rosca-polia</p>
+        <p class="mus"><b>Trabalha:</b> bíceps.</p>
+        <ol class="reg"><li><span>1</span>Altura da polia: embaixo.</li><li><span>2</span>Pegada: barra, corda ou alça.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="rosca-scott-maquina.svg" alt="Rosca Scott máquina: pessoa sentada com os braços sobre o apoio inclinado, cotovelos estendidos, seta em arco para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Rosca Scott máquina</h3><p class="code">rosca-scott-maquina</p>
+        <p class="mus"><b>Trabalha:</b> bíceps.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: axila encostada no topo do apoio.</li><li><span>2</span>Pegada: palmas para cima.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="triceps-polia.svg" alt="Tríceps na polia alta: pessoa em pé de frente para a polia alta, cotovelos junto ao corpo e antebraços na horizontal, seta em arco para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Tríceps na polia alta</h3><p class="code">triceps-polia</p>
+        <p class="mus"><b>Trabalha:</b> tríceps.</p>
+        <ol class="reg"><li><span>1</span>Altura da polia: no alto.</li><li><span>2</span>Pegada: barra ou corda.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="triceps-maquina.svg" alt="Tríceps máquina (mergulho sentado): pessoa sentada com as mãos nas pegadas ao lado do peito e cotovelos para trás, seta para baixo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Tríceps máquina (mergulho sentado)</h3><p class="code">triceps-maquina</p>
+        <p class="mus"><b>Trabalha:</b> tríceps; peitoral ajuda.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na altura do peito no início.</li><li><span>2</span>Pegadas: ao lado do corpo, palmas para dentro.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <section id="core" class="grupo" aria-labelledby="core-h">
+    <h2 id="core-h">Core</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="abdominal-maquina.svg" alt="Abdominal máquina: pessoa sentada com as mãos nas pegadas acima dos ombros, seta em arco levando o tronco à frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Abdominal máquina</h3><p class="code">abdominal-maquina</p>
+        <p class="mus"><b>Trabalha:</b> reto abdominal.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: pegadas na altura dos ombros.</li><li><span>2</span>Apoio dos pés: pés presos sob os rolos.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="elevacao-pernas-paralela.svg" alt="Elevação de pernas na paralela: pessoa apoiada nos antebraços com as costas no encosto e as pernas penduradas, seta em arco subindo os joelhos" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Elevação de pernas na paralela</h3><p class="code">elevacao-pernas-paralela</p>
+        <p class="mus"><b>Trabalha:</b> abdômen (parte de baixo) e flexores do quadril.</p>
+        <ol class="reg"><li><span>1</span>Apoio dos antebraços: cotovelos sob os ombros.</li><li><span>2</span>Encosto: costas encostadas o tempo todo.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="pallof-polia.svg" alt="Pallof na polia (antirrotação): pessoa em pé de lado para a polia, alça junto ao peito, seta empurrando para a frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Pallof na polia (antirrotação)</h3><p class="code">pallof-polia</p>
+        <p class="mus"><b>Trabalha:</b> oblíquos e transverso do abdômen.</p>
+        <ol class="reg"><li><span>1</span>Altura da polia: na linha do peito.</li><li><span>2</span>Alça: segure com as duas mãos junto ao peito.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="banco-abdominal-declinado.svg" alt="Banco de abdominal declinado: pessoa deitada no banco declinado com os pés presos, seta em arco enrolando o tronco para cima" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Banco de abdominal declinado</h3><p class="code">banco-abdominal-declinado</p>
+        <p class="mus"><b>Trabalha:</b> reto abdominal.</p>
+        <ol class="reg"><li><span>1</span>Inclinação do banco: comece com pouca inclinação.</li><li><span>2</span>Apoio dos pés: pés presos sob os rolos.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <section id="cardio" class="grupo" aria-labelledby="cardio-h">
+    <h2 id="cardio-h">Cardio e funcional</h2>
+    <div class="grid">
+    <article class="card">
+      <figure><img src="esteira.svg" alt="Esteira: pessoa caminhando sobre a esteira, painel à frente, seta para a frente" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Esteira</h3><p class="code">esteira</p>
+        <p class="mus"><b>Trabalha:</b> pernas e fôlego (cardiorrespiratório).</p>
+        <ol class="reg"><li><span>1</span>Painel: velocidade e inclinação; comece devagar.</li><li><span>2</span>Clipe de segurança: preso na roupa antes de ligar.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="bike-ergometrica.svg" alt="Bicicleta ergométrica: pessoa pedalando na bicicleta vertical, mãos no guidão, seta circular no pedal" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Bicicleta ergométrica</h3><p class="code">bike-ergometrica</p>
+        <p class="mus"><b>Trabalha:</b> quadríceps, glúteos e fôlego.</p>
+        <ol class="reg"><li><span>1</span>Altura do banco: joelho quase estendido no ponto mais baixo.</li><li><span>2</span>Guidão: alcance sem travar os cotovelos.</li><li><span>3</span>Carga: no botão ou no painel.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="eliptico.svg" alt="Elíptico (transport): pessoa em pé nos pedais do elíptico segurando as alças móveis, seta em elipse" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Elíptico (transport)</h3><p class="code">eliptico</p>
+        <p class="mus"><b>Trabalha:</b> pernas, braços e fôlego.</p>
+        <ol class="reg"><li><span>1</span>Painel: carga e programa.</li><li><span>2</span>Rampa: inclinação dos pedais (quando tem).</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="remo-ergometrico.svg" alt="Remo ergométrico: pessoa sentada no remo com joelhos dobrados e braços estendidos, seta para trás" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Remo ergométrico</h3><p class="code">remo-ergometrico</p>
+        <p class="mus"><b>Trabalha:</b> pernas, costas, braços e fôlego.</p>
+        <ol class="reg"><li><span>1</span>Amortecedor: resistência do ar (comece baixo).</li><li><span>2</span>Apoio dos pés: tira na parte mais larga do pé.</li></ol></div>
+    </article>
+    <article class="card">
+      <figure><img src="escada-ergometrica.svg" alt="Escada (simulador de degraus): pessoa subindo os degraus da escada ergométrica com as mãos nas laterais, seta subindo" width="800" height="600" loading="lazy"></figure>
+      <div class="info"><h3>Escada (simulador de degraus)</h3><p class="code">escada-ergometrica</p>
+        <p class="mus"><b>Trabalha:</b> glúteos, quadríceps e fôlego.</p>
+        <ol class="reg"><li><span>1</span>Painel: velocidade dos degraus.</li><li><span>2</span>Parada de emergência: botão ao alcance da mão.</li></ol></div>
+    </article>
+    </div>
+  </section>
+  <footer>DEGRAU · biblioteca de aparelhos · desenhos próprios, sem referência a marcas ou modelos de fabricantes. Uso interno até a aprovação técnica. Gerado por scripts/gerar_aparelhos.js.</footer>
 </main>
 </body>
 </html>
