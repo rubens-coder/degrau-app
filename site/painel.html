@@ -81,6 +81,13 @@ td textarea{width:100%;min-width:160px;min-height:38px;font-size:13px;resize:ver
 .mod.ok{border-color:#3d5a14}
 .mod table td,.mod table th{padding:6px 8px}
 .mod .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ed-row{display:grid;grid-template-columns:44px 1fr 64px 84px 76px auto;gap:6px;align-items:center;margin:6px 0}
+.ed-row img{width:44px;height:33px;object-fit:contain;background:var(--graf3);border-radius:6px}
+.ed-row select,.ed-row input,.ed-fin input,.ed-fin select,.ed-mot{background:var(--graf);color:var(--off);border:1px solid var(--line);border-radius:8px;padding:7px;font:14px Inter;width:100%}
+.ed-row .mini{display:flex;gap:2px}.ed-row .mini button{background:var(--graf3);color:var(--off);border:1px solid var(--line);border-radius:6px;padding:4px 7px;cursor:pointer}
+.ed-fin{display:grid;grid-template-columns:1fr 70px 80px 80px;gap:6px;margin:8px 0}
+.ed-head{display:grid;grid-template-columns:44px 1fr 64px 84px 76px auto;gap:6px;font-size:12px;color:var(--gray)}
+@media (max-width:640px){.ed-row,.ed-head{grid-template-columns:36px 1fr 52px 70px}.ed-row .desc,.ed-head .desc{display:none}.ed-row .mini{grid-column:1/-1;justify-content:flex-end}}
 .al{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .al .tp{color:var(--warn);font-weight:700;font-size:12px;text-transform:uppercase}
 footer{color:var(--gray);font-size:12px;padding:40px 0}
@@ -342,35 +349,70 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
 
 
   /* ---------- APROVAÇÃO TÉCNICA / ALERTAS / ALUNOS / EQUIPE ---------- */
-  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, filtroAprov = 'pendentes', REGRAS = [], SUGS = [], filtroSug = 'pendente', EU = null;
+  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, EXS = [], EDITANDO = null, filtroAprov = 'pendentes', REGRAS = [], SUGS = [], filtroSug = 'pendente', EU = null;
   var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
   async function carregarTecnico(){
     var r = await Promise.all([ sb.rpc('fn_meu_papel'), sb.from('modelos_treino').select('*').order('local').order('semana').order('treino'),
-      sb.from('exercicios').select('codigo,nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
+      sb.from('exercicios').select('codigo,nome,animacao_url').order('nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
       sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe'),
       sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser() ]);
-    PAPEL = r[0].data; MODELOS = r[1].data || []; (r[2].data||[]).forEach(function(e){ EXN[e.codigo] = e.nome; });
+    PAPEL = r[0].data; MODELOS = r[1].data || []; EXS = r[2].data || []; EXS.forEach(function(e){ EXN[e.codigo] = e.nome; });
     EQUIPE = r[5].data || []; REGRAS = r[6].data || []; SUGS = r[7].data || []; EU = r[8].data && r[8].data.user;
     renderRegras(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
   }
+  function chaveM(m){ return [m.degrau,m.ciclo,m.local,m.treino,m.semana].join('|'); }
+  function atuais(){ var mx = {}; MODELOS.forEach(function(m){ var k = chaveM(m); if (!mx[k] || m.versao > mx[k].versao) mx[k] = m; });
+    return MODELOS.filter(function(m){ return mx[chaveM(m)] === m; }); }
   function renderAprov(){
-    var pend = MODELOS.filter(function(m){ return !m.aprovado_em; }).length;
-    $('aprov-resumo').textContent = pend + ' pendente(s) de ' + MODELOS.length;
+    var ATU = atuais();
+    var pend = ATU.filter(function(m){ return !m.aprovado_em; }).length;
+    $('aprov-resumo').textContent = pend + ' pendente(s) de ' + ATU.length;
     $('aprov-filtros').innerHTML = [['pendentes','Pendentes'],['aprovados','Aprovados'],['todos','Todos']].map(function(f){
       return '<button class="chip'+(filtroAprov===f[0]?' on':'')+'" data-af="'+f[0]+'">'+f[1]+'</button>'; }).join('');
-    var lista = MODELOS.filter(function(m){ return filtroAprov==='todos' || (filtroAprov==='pendentes' ? !m.aprovado_em : !!m.aprovado_em); });
+    var lista = ATU.filter(function(m){ return filtroAprov==='todos' || (filtroAprov==='pendentes' ? !m.aprovado_em : !!m.aprovado_em); });
     var tec = PAPEL === 'tecnico';
     $('aprov-lista').innerHTML = lista.length ? lista.map(function(m){
+      if (EDITANDO && EDITANDO.id === m.id) return editorHTML(m);
       var itens = m.itens.map(function(i){ return '<tr><td>'+esc(EXN[i.ex]||i.ex)+'</td><td>'+i.series+' × '+esc(i.reps)+'</td><td>'+i.descanso+' s</td></tr>'; }).join('');
       var fin = m.finalizador ? '<p class="note">Finalizador: '+esc(EXN[m.finalizador.ex]||m.finalizador.ex)+' · '+m.finalizador.rodadas+' rodadas de '+m.finalizador.trabalho+' / '+m.finalizador.pausa+'</p>' : '';
       var st = m.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovado em '+new Date(m.aprovado_em).toLocaleDateString('pt-BR')+'</span>'
              : m.ajuste_pedido ? '<span class="tag" style="color:var(--warn)">ajuste pedido: '+esc(m.ajuste_pedido)+'</span>' : '<span class="tag">pendente</span>';
-      return '<div class="mod'+(m.aprovado_em?' ok':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana+'</b>'+st+'</div>'
+      return '<div class="mod'+(m.aprovado_em?' ok':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana+' <span class="note">v'+m.versao+(m.criado_por ? ' · editado por '+esc(nomeDe(m.criado_por))+' em '+new Date(m.criado_em).toLocaleDateString('pt-BR') : '')+'</span></b>'+st+'</div>'
+        + (m.motivo ? '<p class="note">Motivo da mudança: '+esc(m.motivo)+'</p>' : '')
         + '<div class="table"><table><thead><tr><th>Exercício</th><th>Séries × reps</th><th>Descanso</th></tr></thead><tbody>'+itens+'</tbody></table></div>'+fin
         + '<div class="acoes">' + (tec && !m.aprovado_em ? '<button class="btn sm" data-aprovar="'+m.id+'">✔ Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button>' : '')
+        + (tec ? '<button class="btn ghost sm" data-editar="'+m.id+'">✎ Editar</button>' : '')
+        + (tec && m.versao > 1 ? '<button class="btn ghost sm" data-versoes="'+m.id+'">Versões</button>' : '')
         + '<button class="btn ghost sm" data-sugerir-treino="'+m.id+'">💡 Sugerir</button></div>'
         + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
     if (!tec && pend) $('aprov-lista').insertAdjacentHTML('afterbegin', '<p class="note" style="margin-bottom:8px">Você está como <b>'+esc(PAPEL)+'</b>: pode ver, mas quem aprova é o responsável técnico.</p>');
+  }
+  function optsEx(sel){ return EXS.map(function(e){ return '<option value="'+esc(e.codigo)+'"'+(e.codigo===sel?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join(''); }
+  function imgEx(c){ var e = EXS.filter(function(x){ return x.codigo === c; })[0]; return e && e.animacao_url ? '<img src="'+esc(e.animacao_url)+'" alt="">' : '<span></span>'; }
+  function editorHTML(m){
+    var rows = EDITANDO.itens.map(function(i, k){
+      return '<div class="ed-row" data-k="'+k+'">'+imgEx(i.ex)+'<select data-f="ex">'+optsEx(i.ex)+'</select>'
+        + '<input data-f="series" type="number" min="1" max="10" value="'+esc(i.series)+'" title="Séries">'
+        + '<input data-f="reps" value="'+esc(i.reps)+'" title="Repetições (ex.: 10-12 ou 30 s)">'
+        + '<input class="desc" data-f="descanso" type="number" min="0" max="600" step="15" value="'+esc(i.descanso)+'" title="Descanso (s)">'
+        + '<span class="mini"><button data-mv="-1" title="Subir">↑</button><button data-mv="1" title="Descer">↓</button><button data-rm title="Tirar">✕</button></span></div>'; }).join('');
+    var f = EDITANDO.fin || {};
+    return '<div class="mod" style="border-color:var(--lime)"><b>Editando · '+tituloTreino(m)+' · nova versão v'+(m.versao+1)+'</b>'
+      + '<p class="note">Só exercícios da biblioteca. Ao salvar, a versão nova já fica aprovada por você e o aluno passa a ver a partir do próximo treino. A versão atual fica guardada.</p>'
+      + '<div class="ed-head"><span></span><span>Exercício</span><span>Séries</span><span>Reps</span><span class="desc">Descanso (s)</span><span></span></div>'
+      + '<div id="ed-itens">'+rows+'</div><button class="btn ghost sm" data-ed-add>+ Exercício</button>'
+      + '<p class="note" style="margin-top:12px"><b>Finalizador</b> (opcional)</p><div class="ed-fin"><select data-fin="ex"><option value="">Sem finalizador</option>'+optsEx(f.ex)+'</select>'
+      + '<input data-fin="rodadas" type="number" min="1" max="20" placeholder="rodadas" value="'+esc(f.rodadas||'')+'">'
+      + '<input data-fin="trabalho" placeholder="trabalho" value="'+esc(f.trabalho||'')+'"><input data-fin="pausa" placeholder="pausa" value="'+esc(f.pausa||'')+'"></div>'
+      + '<input class="ed-mot" id="ed-motivo" placeholder="Motivo da mudança (aparece no histórico)" value="'+esc(EDITANDO.motivo||'')+'">'
+      + '<div class="acoes"><button class="btn sm" data-ed-salvar>✔ Salvar e aprovar v'+(m.versao+1)+'</button><button class="btn ghost sm" data-ed-cancelar>Cancelar</button></div></div>';
+  }
+  function lerEditor(){
+    document.querySelectorAll('#ed-itens .ed-row').forEach(function(row){ var k = +row.dataset.k, it = EDITANDO.itens[k];
+      row.querySelectorAll('[data-f]').forEach(function(x){ var f = x.dataset.f; it[f] = (f==='series'||f==='descanso') ? parseInt(x.value||'0',10) : x.value; }); });
+    var fin = {}; document.querySelectorAll('[data-fin]').forEach(function(x){ fin[x.dataset.fin] = x.value; });
+    EDITANDO.fin = fin.ex ? { ex: fin.ex, rodadas: parseInt(fin.rodadas||'0',10) || 1, trabalho: fin.trabalho || '30s', pausa: fin.pausa || '30s' } : null;
+    var mo = document.getElementById('ed-motivo'); if (mo) EDITANDO.motivo = mo.value;
   }
   function tituloTreino(m){ return 'Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana; }
   function nomeDe(uid){ var e = EQUIPE.filter(function(x){ return x.user_id === uid; })[0]; return e ? (e.nome || e.email) : 'Equipe'; }
@@ -439,6 +481,26 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   document.addEventListener('click', async function(e){
     var t = e.target, v;
     if ((v = t.getAttribute('data-af'))){ filtroAprov = v; renderAprov(); }
+    if ((v = t.getAttribute('data-editar'))){ var m0e = MODELOS.filter(function(m){ return String(m.id) === v; })[0];
+      EDITANDO = { id: m0e.id, itens: JSON.parse(JSON.stringify(m0e.itens)), fin: m0e.finalizador ? JSON.parse(JSON.stringify(m0e.finalizador)) : null, motivo: '' }; renderAprov(); return; }
+    if (EDITANDO && t.closest && t.closest('#aprov-lista')){
+      if (t.hasAttribute('data-ed-cancelar')){ EDITANDO = null; renderAprov(); return; }
+      if (t.hasAttribute('data-ed-add')){ lerEditor(); EDITANDO.itens.push({ ex: EXS[0] && EXS[0].codigo, series: 3, reps: '10-12', descanso: 60 }); renderAprov(); return; }
+      var row = t.closest('.ed-row');
+      if (row && t.hasAttribute('data-rm')){ lerEditor(); EDITANDO.itens.splice(+row.dataset.k, 1); renderAprov(); return; }
+      if (row && t.getAttribute('data-mv')){ lerEditor(); var k1 = +row.dataset.k, k2 = k1 + parseInt(t.getAttribute('data-mv'),10);
+        if (k2 >= 0 && k2 < EDITANDO.itens.length){ var tmp = EDITANDO.itens[k1]; EDITANDO.itens[k1] = EDITANDO.itens[k2]; EDITANDO.itens[k2] = tmp; } renderAprov(); return; }
+      if (t.hasAttribute('data-ed-salvar')){ lerEditor();
+        if (!EDITANDO.itens.length) return alert('O treino precisa de pelo menos 1 exercício.');
+        if (!confirm('Salvar como nova versão, já aprovada por você?')) return;
+        t.disabled = true;
+        var rs = await sb.rpc('fn_salvar_modelo', { p_base_id: EDITANDO.id, p_itens: EDITANDO.itens, p_finalizador: EDITANDO.fin, p_motivo: EDITANDO.motivo || null });
+        if (rs.error){ t.disabled = false; return alert(rs.error.message); }
+        EDITANDO = null; alert('Nova versão salva e aprovada.'); carregarTecnico(); return; }
+    }
+    if ((v = t.getAttribute('data-versoes'))){ var mv = MODELOS.filter(function(m){ return String(m.id) === v; })[0];
+      var hist = MODELOS.filter(function(m){ return chaveM(m) === chaveM(mv); }).sort(function(a,b){ return b.versao - a.versao; });
+      alert(hist.map(function(m){ return 'v'+m.versao+' · '+(m.aprovado_em ? 'aprovada '+new Date(m.aprovado_em).toLocaleDateString('pt-BR') : 'não aprovada')+(m.criado_por ? ' · por '+nomeDe(m.criado_por) : ' · original')+(m.motivo ? ' · '+m.motivo : '')+'\n   '+m.itens.map(function(i){ return (EXN[i.ex]||i.ex)+' '+i.series+'×'+i.reps; }).join(' | '); }).join('\n\n')); return; }
     if ((v = t.getAttribute('data-sf'))){ filtroSug = v; renderSugestoes(); }
     if (t.hasAttribute('data-sugerir-geral')) return sugerir('geral', null, null);
     if ((v = t.getAttribute('data-sugerir-regra'))){ var g0 = REGRAS.filter(function(g){ return g.chave === v; })[0]; return sugerir('regra', v, g0 ? g0.titulo : v); }
