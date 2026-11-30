@@ -15,8 +15,8 @@ const ABERTURA = new Date("2026-12-12T09:00:00-03:00").getTime();
 const PLANOS: Record<string, { valor: number; nome: string }> = {
   fundador:    { valor: 39.90,  nome: "DEGRAU Essencial · Fundador" },
   essencial:   { valor: 49.90,  nome: "DEGRAU Essencial" },
-  acompanhado: { valor: 119.00, nome: "DEGRAU Acompanhado" },
-  premium:     { valor: 249.00, nome: "DEGRAU Premium" },
+  acompanhado: { valor: 149.00, nome: "DEGRAU Acompanhado" },
+  premium:     { valor: 349.00, nome: "DEGRAU Premium" },
 };
 
 const cors = {

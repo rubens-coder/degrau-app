@@ -50,8 +50,8 @@ Fim do ciclo (4 semanas) → planilha nova, nível acima
 | Plano | Preço | O que tem |
 |---|---|---|
 | **Essencial** | R$ 49,90/mês | Planilha pelo questionário, troca a cada 4 semanas, vídeos dos exercícios, check-in automático |
-| **Acompanhado** | R$ 119/mês | Tudo do Essencial + ajuste a cada 2 semanas pelo profissional + dúvidas pelo WhatsApp em até 24h |
-| **Premium** | R$ 249/mês | Tudo do Acompanhado + videochamada mensal de 30 min + correção de execução por vídeo |
+| **Acompanhado** | R$ 149/mês | Tudo do Essencial + ajuste a cada 2 semanas pelo profissional + dúvidas pelo WhatsApp em até 24h |
+| **Premium** | R$ 349/mês | Tudo do Acompanhado + videochamada mensal de 30 min + correção de execução por vídeo |
 | **Anual Essencial** | R$ 399/ano (≈ R$ 33/mês) | Para quem já confia; melhora o caixa |
 
 **Contas rápidas (receita recorrente mensal):**

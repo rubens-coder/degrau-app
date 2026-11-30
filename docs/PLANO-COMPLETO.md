@@ -280,7 +280,9 @@ Cada link na bio e nos Stories leva uma etiqueta (UTM) dizendo de qual post e de
 Com um ticket médio de R$ 75 por mês, depois de impostos e taxas, sobram cerca de R$ 65 por aluno. **Com uns 50 assinantes o negócio paga as ferramentas e o contador.** A partir daí, a remuneração do Eduardo e o lucro vêm dos alunos seguintes.
 
 ### 8.3 Planos (iguais aos do Kit)
-Essencial R$ 49,90 · Acompanhado R$ 119 · Premium R$ 249 · Anual R$ 399 · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
+Essencial R$ 49,90 · Acompanhado R$ 149 · Premium R$ 349 · Anual R$ 399 · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
+
+**Preços (decisão do Rubens em 30/11/2026, com base no estudo de viabilidade):** Acompanhado passou de R$ 119 para R$ 149 e Premium de R$ 249 para R$ 349, para que todos os planos fiquem positivos e remunerem a equipe e a estrutura. Quem assinou antes mantém o valor da própria assinatura.
 
 **Vitrine (decisão de 30/11/2026):** o site mostra 2 planos (Essencial, o plano de acesso, e Acompanhado, com vagas limitadas por turma). O Premium fica fora da grade, com 10 vagas por turma e lista de espera; no app ele só aparece por convite (`/app?plano=premium`). Posicionamento premium: não competir por preço. Os planos acompanhados precisam remunerar a equipe técnica (hora do Eduardo: R$ 150; formandos de educação física supervisionados por ele) e a estrutura (local de gravação, uniforme, Meta e marketing). Revisão de preço em `docs/estudos/PESQUISA-PRECOS-2026-11.md` e estudo de viabilidade em `docs/estudos/VIABILIDADE-2026-11.md` (planilha `.xlsx` gerada por `scripts/gerar_viabilidade.py`).
 
