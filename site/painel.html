@@ -128,7 +128,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   <main class="wrap">
     <h1>Visão geral</h1>
     <p class="sub" id="atualizado">Carregando…</p>
-    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a><a href="/personal">Meus alunos (personal) ↗</a></nav>
+    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-trocas">Trocas</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a><a href="/personal">Meus alunos (personal) ↗</a></nav>
 
     <h2>Captação · lista de fundadores</h2>
     <div class="grid kpis">
@@ -188,6 +188,12 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div class="toolbar"><h2 style="margin:0">Regras do método</h2><span class="note" id="regras-resumo"></span></div>
       <p class="note">Como o treino da DEGRAU funciona e evolui. Viu algo para melhorar? Toque em <b>Sugerir</b>: a sugestão vai para o responsável técnico, que aceita ou recusa. Só ele muda ou aprova uma regra.</p>
       <div id="regras-lista"><p class="empty">Carregando…</p></div>
+    </div>
+
+    <div class="card" style="margin-top:28px" id="sec-trocas">
+      <div class="toolbar"><h2 style="margin:0">Trocas por equipamento de casa</h2><span class="note" id="trocas-resumo"></span></div>
+      <p class="note">Quando o aluno diz que tem halter ou elástico em casa, o app troca o exercício pela versão com o equipamento e mantém séries, repetições e descanso. Só entra no treino a troca aprovada pelo responsável técnico. Vale para os degraus 1 e 2.</p>
+      <div id="trocas-lista"><p class="empty">Carregando…</p></div>
     </div>
 
     <div class="card" style="margin-top:14px" id="sec-sugestoes">
@@ -349,16 +355,18 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
 
 
   /* ---------- APROVAÇÃO TÉCNICA / ALERTAS / ALUNOS / EQUIPE ---------- */
-  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, EXS = [], EDITANDO = null, filtroAprov = 'pendentes', REGRAS = [], SUGS = [], filtroSug = 'pendente', EU = null;
+  var PAPEL = null, EQUIPE = [], MODELOS = [], EXN = {}, EXS = [], EDITANDO = null, filtroAprov = 'pendentes', REGRAS = [], TROCAS = [], SUGS = [], filtroSug = 'pendente', EU = null;
   var LOC = {casa:'Casa', academia:'Academia', hotel:'Hotel'};
   async function carregarTecnico(){
     var r = await Promise.all([ sb.rpc('fn_meu_papel'), sb.from('modelos_treino').select('*').order('local').order('semana').order('treino'),
       sb.from('exercicios').select('codigo,nome,animacao_url,equipamento,padrao').order('nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
       sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe'),
-      sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser() ]);
+      sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser(),
+      sb.from('trocas_equipamento').select('*').order('ex_origem').order('equipamento') ]);
     PAPEL = r[0].data; MODELOS = r[1].data || []; EXS = r[2].data || []; EXS.forEach(function(e){ EXN[e.codigo] = e.nome; });
     EQUIPE = r[5].data || []; REGRAS = r[6].data || []; SUGS = r[7].data || []; EU = r[8].data && r[8].data.user;
-    renderRegras(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
+    TROCAS = (r[9] && r[9].data) || [];
+    renderRegras(); renderTrocas(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
   }
   function chaveM(m){ return [m.degrau,m.ciclo,m.local,m.treino,m.semana].join('|'); }
   function atuais(){ var mx = {}; MODELOS.forEach(function(m){ var k = chaveM(m); if (!mx[k] || m.versao > mx[k].versao) mx[k] = m; });
@@ -431,6 +439,15 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         + (tec && !g.aprovado_em ? '<button class="btn sm" data-regra-aprovar="'+esc(g.chave)+'">✔ Aprovar</button>' : '')
         + (tec ? '<button class="btn ghost sm" data-regra-editar="'+esc(g.chave)+'">Editar</button>' : '')
         + '<button class="btn ghost sm" data-sugerir-regra="'+esc(g.chave)+'">💡 Sugerir</button></div></div>'; }).join('') : '<p class="empty">Nenhuma regra cadastrada.</p>';
+  }
+  function renderTrocas(){
+    var tec = PAPEL === 'tecnico', pend = TROCAS.filter(function(t){ return !t.aprovado_em; }).length;
+    $('trocas-resumo').textContent = TROCAS.length + ' trocas · ' + pend + ' aguardando o responsável técnico';
+    $('trocas-lista').innerHTML = TROCAS.length ? TROCAS.map(function(t){
+      var st = t.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovada</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação</span>';
+      return '<div class="rg"><div><b>'+esc(EXN[t.ex_origem] || t.ex_origem)+'</b> '+st+'<p>Com '+(t.equipamento === 'halter' ? 'halter ou kettlebell' : 'elástico')+': <b>'+esc(EXN[t.ex_troca] || t.ex_troca)+'</b></p></div><div class="acoes">'
+        + (tec ? (t.aprovado_em ? '<button class="btn ghost sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|0">Tirar a aprovação</button>' : '<button class="btn sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|1">✔ Aprovar</button>') : '')
+        + '</div></div>'; }).join('') : '<p class="empty">Nenhuma troca cadastrada.</p>';
   }
   function renderSugestoes(){
     var tec = PAPEL === 'tecnico', pend = SUGS.filter(function(x){ return x.status === 'pendente'; }).length;
@@ -509,6 +526,9 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     if (t.hasAttribute('data-sugerir-geral')) return sugerir('geral', null, null);
     if ((v = t.getAttribute('data-sugerir-regra'))){ var g0 = REGRAS.filter(function(g){ return g.chave === v; })[0]; return sugerir('regra', v, g0 ? g0.titulo : v); }
     if ((v = t.getAttribute('data-sugerir-treino'))){ var m0 = MODELOS.filter(function(m){ return String(m.id) === v; })[0]; return sugerir('treino', v, m0 ? tituloTreino(m0) : 'Treino ' + v); }
+    if ((v = t.getAttribute('data-troca'))){ var pt = v.split('|');
+      if (!confirm(pt[2] === '1' ? 'Aprovar esta troca? Ela passa a valer no treino de casa de quem tem o equipamento.' : 'Tirar a aprovação desta troca? Ela deixa de aparecer no treino.')) return;
+      var rt = await sb.rpc('fn_troca_aprovar', { p_origem: pt[0], p_equipamento: pt[1], p_aprovar: pt[2] === '1' }); if (rt.error) return alert(rt.error.message); carregarTecnico(); return; }
     if ((v = t.getAttribute('data-regra-aprovar'))){ if (!confirm('Aprovar esta regra do método?')) return;
       var ra = await sb.rpc('fn_regra_aprovar', { p_chave: v }); if (ra.error) return alert(ra.error.message); carregarTecnico(); }
     if ((v = t.getAttribute('data-regra-editar'))){ var g1 = REGRAS.filter(function(g){ return g.chave === v; })[0]; var nt1 = prompt('Novo texto da regra "'+g1.titulo+'":', g1.texto); if (!nt1 || nt1 === g1.texto) return;
