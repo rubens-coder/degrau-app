@@ -246,6 +246,38 @@ function telaTeste(){
 }
 
 /* ---------------- HOJE ---------------- */
+/* ---------------- TREINO NO TEMPO DO DIA ----------------
+   Regra provisória, aguarda revisão do responsável técnico (docs/treino-no-tempo.md).
+   Ordem do corte: 1) finalizador  2) aquecimento de 5 para 3 min  3) descanso menor nos exercícios de apoio (do 3º em diante, mínimo 30 s)
+   4) tira exercícios de apoio a partir do último, ficando no mínimo 3  5) se ainda não couber, mostra a versão mínima e avisa.
+   Os 2 primeiros exercícios do modelo são tratados como principais e nunca perdem série nem descanso. */
+var TEMPOS = [15, 20, 30, 45, 60];
+function segS(x){ var n = parseInt(String(x == null ? '' : x)); return isNaN(n) ? 0 : n; }
+function segReps(r){ r = String(r || ''); var lados = /cada lado/.test(r) ? 2 : 1, m = r.match(/(\d+)\s*s\b/);
+  if (m) return parseInt(m[1]) * lados;
+  var n = r.match(/\d+/g) || ['10'], v = n.length > 1 ? (parseInt(n[0]) + parseInt(n[1])) / 2 : parseInt(n[0]);
+  return v * 3 * lados; } /* ~3 s por repetição */
+function durItem(it, series, desc){ return series * segReps(it.reps) + (series - 1) * desc + 30; } /* +30 s para ajeitar e trocar de exercício */
+function durFin(f){ var r = Math.max(1, parseInt(f.rodadas) || 1); return r * segS(f.trabalho) + (r - 1) * segS(f.pausa) + 30; }
+function planoTempo(mod, minutos){
+  var p = { aquec: 5, fin: !!mod.finalizador, cortes: [], minimo: false,
+    itens: mod.itens.map(function(it, i){ return { i: i, it: it, series: parseInt(it.series) || 1, descanso: segS(it.descanso) }; }) };
+  function total(){ return p.aquec * 60 + p.itens.reduce(function(t, x){ return t + durItem(x.it, x.series, x.descanso); }, 0) + (p.fin ? durFin(mod.finalizador) : 0); }
+  p.total = total();
+  if (!minutos) return p;
+  var lim = minutos * 60;
+  if (p.total > lim && p.fin){ p.fin = false; p.cortes.push('sem o finalizador'); p.total = total(); }
+  if (p.total > lim){ p.aquec = 3; p.cortes.push('aquecimento de 3 min'); p.total = total(); }
+  if (p.total > lim){ var mudou = false; p.itens.forEach(function(x, k){ if (k >= 2 && x.descanso > 30){ x.descanso = Math.max(30, Math.round(x.descanso * 0.67 / 15) * 15); mudou = true; } });
+    if (mudou){ p.cortes.push('descanso menor nos exercícios de apoio'); p.total = total(); } }
+  var tirados = [];
+  while (p.total > lim && p.itens.length > 3){ var x = p.itens.pop(); tirados.unshift((S.ex[x.it.ex] || {}).nome || x.it.ex); p.total = total(); }
+  if (tirados.length) p.cortes.push('sem ' + tirados.join(', '));
+  if (p.total > lim) p.minimo = true;
+  return p;
+}
+function minDe(seg){ return Math.max(1, Math.round(seg / 60)); }
+
 async function telaHoje(){
   var a = S.aluno, hoje = hojeISO();
   var d = diasEntre(a.inicio_ciclo, hoje), semana = Math.min(4, Math.floor(d/7) + 1), cicloFim = d >= 28;
@@ -265,6 +297,7 @@ async function telaHoje(){
   if (sess && sess.registro && sess.registro._treino) treino = sess.registro._treino;
   var mod = (await sb.from('modelos_treino').select('*').eq('degrau', a.degrau).eq('ciclo', a.ciclo).eq('local', local).eq('treino', treino).eq('semana', semana).not('aprovado_em','is',null).order('versao',{ascending:false}).limit(1).maybeSingle()).data;
 
+  var tempoDia = ler('tempo-' + hoje); if (TEMPOS.indexOf(tempoDia) < 0) tempoDia = null;
   var h = '<p class="muted small">Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+' · Ciclo '+a.ciclo+' · Semana '+semana+' de 4</p>'
     + '<h1>Treino <span class="hl">'+treino+'</span> de hoje</h1>'
     + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?ic('halter')+'Academia':a.local_padrao==='hotel'?ic('mala')+'Hotel':ic('casa')+'Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">'+ic('mala')+'Estou viajando</button></div>'
@@ -279,8 +312,19 @@ async function telaHoje(){
     ligarSeg(); return;
   }
   var reg = (sess && Array.isArray(sess.registro && sess.registro.itens) ? sess.registro.itens : []);
-  h += '<div class="card"><p class="small muted">Aquecimento (5 min): marcha 1 min · círculos de braço 1 min · 10 agachamentos lentos · 10 dobradiças · 30 s de polichinelo sem salto.</p></div><div class="card" id="lista">';
-  mod.itens.forEach(function(it, i){
+  var plano = planoTempo(mod, tempoDia), cheio = planoTempo(mod, null);
+  h += '<div class="card"><h3 style="margin-top:0">Quanto tempo você tem hoje?</h3><p class="small muted" style="margin:4px 0 10px">O treino completo leva uns '+minDe(cheio.total)+' min, contando aquecimento e descansos.</p>'
+    + '<div class="seg tempo" style="flex-wrap:wrap">' + TEMPOS.map(function(m){ return '<button data-tempo="'+m+'" class="'+(tempoDia===m?'on':'')+'">'+m+' min</button>'; }).join('')
+    + '<button data-tempo="0" class="'+(tempoDia?'':'on')+'">Completo</button></div>';
+  if (tempoDia && plano.cortes.length) h += '<p class="small" style="margin:12px 0 0">Para caber em '+tempoDia+' min ('+minDe(plano.total)+' min): '+esc(plano.cortes.join(' · '))+'.</p>';
+  if (tempoDia && plano.minimo) h += '<p class="small" style="margin:8px 0 0">Esta é a versão mínima. Se não der hoje, faça só o aquecimento e os 2 primeiros exercícios: já conta.</p>';
+  var sobra = tempoDia ? Math.floor((tempoDia * 60 - plano.total) / 60) : 0;
+  if (sobra >= 8) h += '<div class="ok" style="margin-top:12px">'+ic('ideia')+' O treino leva uns '+minDe(plano.total)+' min e sobram '+sobra+'. Feche com '+Math.min(sobra, 40)+' min de caminhada leve, num ritmo em que dê para conversar. Se você já tem o costume de correr, pode trocar por uma corrida bem leve.</div>';
+  h += '</div>';
+  h += '<div class="card"><p class="small muted">'+(plano.aquec === 5
+      ? 'Aquecimento (5 min): marcha 1 min · círculos de braço 1 min · 10 agachamentos lentos · 10 dobradiças · 30 s de polichinelo sem salto.'
+      : 'Aquecimento (3 min): marcha 1 min · 10 agachamentos lentos · 10 dobradiças.')+'</p></div><div class="card" id="lista">';
+  plano.itens.forEach(function(px){ var it = { ex: px.it.ex, reps: px.it.reps, series: px.series, descanso: px.descanso }, i = px.i;
     var tr = trocaDe(it.ex), cod = tr ? tr.ex_troca : it.ex;
     var e = S.ex[cod] || { nome: cod, passos: [] }, r = reg.filter(function(x){ return x && x.ex === cod; })[0] || {};
     h += '<div class="ex" data-i="'+i+'" data-ex="'+esc(cod)+'"><div class="ex-h"><div><b>'+esc(e.nome)+'</b><div class="small muted">descanso '+it.descanso+' s'+(tr ? ' · com '+(tr.equipamento === 'halter' ? 'halter' : 'elástico')+', no lugar de '+esc((S.ex[it.ex]||{}).nome || it.ex) : '')+'</div></div><div class="ex-meta">'+it.series+' × '+esc(it.reps)+'</div></div>'
@@ -293,7 +337,7 @@ async function telaHoje(){
       + (local === 'academia' || (tr && tr.equipamento === 'halter') ? '<input placeholder="carga kg" data-c value="'+esc(r.carga||'')+'" style="width:96px">' : '')
       + '<button class="btn ghost sm" data-desc="'+it.descanso+'">'+ic('tempo')+' '+it.descanso+'s</button></div></div>';
   });
-  if (mod.finalizador){ var f = mod.finalizador, tf = trocaDe(f.ex), ef = S.ex[tf ? tf.ex_troca : f.ex] || {nome:f.ex};
+  if (mod.finalizador && plano.fin){ var f = mod.finalizador, tf = trocaDe(f.ex), ef = S.ex[tf ? tf.ex_troca : f.ex] || {nome:f.ex};
     h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div><button class="btn ghost sm" id="b-fin">'+ic('tempo')+' Iniciar</button></div></div>'; }
   h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
     + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
@@ -305,11 +349,12 @@ async function telaHoje(){
   if ($('#b-fin')) $('#b-fin').onclick = function(){ var f = mod.finalizador; iniciarCrono({ rodadas: Math.max(1, parseInt(f.rodadas)||1), trabalho: Math.max(5, parseInt(f.trabalho)||30), pausa: Math.max(0, parseInt(f.pausa)||0), prep: 10 }); };
   tela.querySelectorAll('.ex-h').forEach(function(x){ x.onclick = function(){ var b = x.nextElementSibling; if (b && b.classList.contains('ex-body')) b.hidden = !b.hidden; }; });
   tela.querySelectorAll('[data-desc]').forEach(function(b){ b.onclick = function(){ descanso(parseInt(b.dataset.desc)); }; });
+  tela.querySelectorAll('[data-tempo]').forEach(function(b){ b.onclick = function(){ var m = parseInt(b.dataset.tempo); guardar('tempo-' + hoje, m || null); telaHoje(); }; });
   tela.querySelectorAll('.esf button').forEach(function(b){ b.onclick = function(){ esforco = parseInt(b.dataset.e); tela.querySelectorAll('.esf button').forEach(function(x){ x.classList.toggle('on', x===b); }); }; });
   function coleta(){ return Array.from(tela.querySelectorAll('#lista .ex[data-i]')).map(function(el, i){
     return { ex: el.dataset.ex || mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
   async function salvar(concluido){
-    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito }, { onConflict:'user_id,data' });
+    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, _tempo:tempoDia, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito }, { onConflict:'user_id,data' });
   }
   tela.querySelectorAll('.sets input').forEach(function(x){ x.onchange = function(){ salvar(false); }; });
   $('#concluir').onclick = async function(){
