@@ -34,7 +34,7 @@ SEGURANÇA
 Antes de começar, você responde um questionário de prontidão para atividade física (PAR-Q). Se houver sinal de alerta, pedimos liberação médica antes do primeiro treino. Não prometemos quilos nem prazos: garantimos um plano que evolui com você.
 
 ASSINATURA
-Os primeiros 21 dias são grátis. Depois, a assinatura é cobrada todo mês pela sua conta do Google Play, até você cancelar. Cancele quando quiser em Google Play > Pagamentos e assinaturas; o acesso continua até o fim do período pago.
+Os primeiros 7 dias são grátis. Depois, a assinatura é cobrada todo mês pela sua conta do Google Play, até você cancelar. Cancele quando quiser em Google Play > Pagamentos e assinaturas; o acesso continua até o fim do período pago.
 
 Termos: https://degrau.fit/termos
 Privacidade: https://degrau.fit/privacidade
