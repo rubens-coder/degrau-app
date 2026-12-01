@@ -204,6 +204,7 @@ function telaTeste(){
   +'<div class="card"><h3>Objetivo</h3><div class="opts">'+opt('objetivo','emagrecer','Emagrecer')+opt('objetivo','fortalecer','Ficar mais forte')+opt('objetivo','os_dois','Os dois')+'</div></div>'
   +'<div class="card"><h3>Há quanto tempo treina?</h3><div class="opts">'+opt('experiencia','nunca','Nunca treinei ou parei há muito tempo')+opt('experiencia','menos_6m','Menos de 6 meses')+opt('experiencia','6_24m','De 6 meses a 2 anos')+opt('experiencia','mais_2a','Mais de 2 anos')+'</div></div>'
   +'<div class="card"><h3>Onde você mais vai treinar?</h3><div class="opts">'+opt('local','casa','Em casa, sem equipamento')+opt('local','academia','Na academia')+opt('local','hotel','Viajo muito (hotel)')+'</div><p class="small muted" style="margin-top:8px">Dá para trocar a qualquer dia no app, com o botão "Estou viajando".</p></div>'
+  +'<div class="card"><h3>O que você tem em casa?</h3><div class="opts"><label class="opt"><input type="checkbox" name="eq" value="halter"> Halter ou kettlebell</label><label class="opt"><input type="checkbox" name="eq" value="elastico"> Elástico (faixa ou com alças)</label></div><p class="small muted" style="margin-top:8px">Não tem nada? Deixe em branco: o treino de casa é só com o corpo. Dá para mudar depois, na aba Conta.</p></div>'
   +'<div class="card"><h3>Sua rotina</h3><label>Dias por semana<select name="dias" required><option value="3">3 dias (recomendado no Degrau 1)</option><option value="2">2 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></label>'
   +'<label>Tempo por treino<select name="minutos" required><option value="30">30 min</option><option value="20">20 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>'
   +'<label>Tem dor, lesão, cirurgia ou alguma limitação?<textarea name="limitacoes" rows="2" placeholder="Se não tiver, deixe em branco"></textarea></label></div>'
@@ -232,7 +233,7 @@ function telaTeste(){
       nascimento:d.get('nascimento'), peso_inicial:parseFloat(String(d.get('peso')).replace(',','.'))||null, altura_cm:parseInt(d.get('altura'))||null,
       objetivo:d.get('objetivo'), experiencia:d.get('experiencia'), local_padrao:d.get('local'), dias_semana:parseInt(d.get('dias')),
       minutos:parseInt(d.get('minutos')), limitacoes:d.get('limitacoes')||null, parq:parq, parq_ok:parqOk,
-      aceite_termos:TERMOS_VERSAO, aceite_saude:true, quer_desafio: !!d.get('desafio'), pede_presencial: !!d.get('presencial'), treinador_informado: d.get('treinador') || null };
+      aceite_termos:TERMOS_VERSAO, aceite_saude:true, equipamentos_casa: d.getAll('eq'), quer_desafio: !!d.get('desafio'), pede_presencial: !!d.get('presencial'), treinador_informado: d.get('treinador') || null };
     var r = await sb.from('alunos').upsert(reg, { onConflict:'user_id' });
     if (r.error){ m.innerHTML = '<div class="err">Não foi possível salvar: '+esc(r.error.message)+'</div>'; return; }
     iniciar();
@@ -247,6 +248,11 @@ async function telaHoje(){
   /* Viajando: o hotel pode ter academia. A resposta vale para o dia e fica lembrada para a próxima viagem. */
   var hDia = ler('hotel-academia-' + hoje), hotelAcad = viajando && (hDia != null ? hDia === true : ler('hotel-academia') === true);
   var local = viajando ? (hotelAcad ? 'academia' : 'hotel') : a.local_padrao;
+  var eqCasa = (local === 'casa' && Array.isArray(a.equipamentos_casa)) ? a.equipamentos_casa : [];
+  /* Ordem de preferência da tabela de trocas: halter antes de elástico. Mantém séries, repetições e descanso. */
+  function trocaDe(cod){ for (var k = 0, ord = ['halter','elastico']; k < ord.length; k++){ if (eqCasa.indexOf(ord[k]) < 0) continue;
+    var t = (S.trocas || []).filter(function(x){ return x.ex_origem === cod && x.equipamento === ord[k] && x.aprovado_em && a.degrau <= x.degrau_max && S.ex[x.ex_troca]; })[0];
+    if (t) return t; } return null; }
   var feitas = await sb.from('sessoes').select('data,concluido').eq('user_id', a.user_id).gte('data', a.inicio_ciclo).eq('concluido', true);
   var nFeitas = (feitas.data || []).filter(function(s){ return s.data !== hoje; }).length;
   var treino = nFeitas % 2 === 0 ? 'A' : 'B';
@@ -270,18 +276,19 @@ async function telaHoje(){
   var reg = (sess && Array.isArray(sess.registro && sess.registro.itens) ? sess.registro.itens : []);
   h += '<div class="card"><p class="small muted">Aquecimento (5 min): marcha 1 min · círculos de braço 1 min · 10 agachamentos lentos · 10 dobradiças · 30 s de polichinelo sem salto.</p></div><div class="card" id="lista">';
   mod.itens.forEach(function(it, i){
-    var e = S.ex[it.ex] || { nome: it.ex, passos: [] }, r = reg.filter(function(x){ return x && x.ex === it.ex; })[0] || {};
-    h += '<div class="ex" data-i="'+i+'"><div class="ex-h"><div><b>'+esc(e.nome)+'</b><div class="small muted">descanso '+it.descanso+' s</div></div><div class="ex-meta">'+it.series+' × '+esc(it.reps)+'</div></div>'
+    var tr = trocaDe(it.ex), cod = tr ? tr.ex_troca : it.ex;
+    var e = S.ex[cod] || { nome: cod, passos: [] }, r = reg.filter(function(x){ return x && x.ex === cod; })[0] || {};
+    h += '<div class="ex" data-i="'+i+'" data-ex="'+esc(cod)+'"><div class="ex-h"><div><b>'+esc(e.nome)+'</b><div class="small muted">descanso '+it.descanso+' s'+(tr ? ' · com '+(tr.equipamento === 'halter' ? 'halter' : 'elástico')+', no lugar de '+esc((S.ex[it.ex]||{}).nome || it.ex) : '')+'</div></div><div class="ex-meta">'+it.series+' × '+esc(it.reps)+'</div></div>'
       + '<div class="ex-body" hidden>'+(e.video_url ? '<video src="'+esc(e.video_url)+'" controls playsinline muted style="width:100%;border-radius:12px;margin-bottom:8px"></video>' : (e.animacao_url ? '<img src="'+esc(e.animacao_url)+'" alt="Como fazer: '+esc(e.nome)+'" loading="lazy" style="width:100%;max-width:360px;display:block;margin:0 auto 8px;border-radius:12px;background:#111">' : ''))
       + '<div class="t">Como fazer</div><ol>'+(e.passos||[]).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ol>'
       + (e.erro_comum ? '<div class="t">Erro comum</div>'+esc(e.erro_comum) : '')
       + (e.mais_facil ? '<div class="t">Mais fácil</div>'+esc(e.mais_facil) : '') + (e.mais_dificil ? '<div class="t">Mais difícil</div>'+esc(e.mais_dificil) : '')
       + (e.dica ? '<div class="t">Dica</div>'+esc(e.dica) : '') + '</div>'
       + '<div class="sets">' + Array.from({length: it.series}).map(function(_, k){ return '<input inputmode="numeric" placeholder="série '+(k+1)+'" data-s="'+k+'" value="'+esc((r.feito||[])[k]||'')+'">'; }).join('')
-      + (local === 'academia' ? '<input placeholder="carga kg" data-c value="'+esc(r.carga||'')+'" style="width:96px">' : '')
+      + (local === 'academia' || (tr && tr.equipamento === 'halter') ? '<input placeholder="carga kg" data-c value="'+esc(r.carga||'')+'" style="width:96px">' : '')
       + '<button class="btn ghost sm" data-desc="'+it.descanso+'">⏱ '+it.descanso+'s</button></div></div>';
   });
-  if (mod.finalizador){ var f = mod.finalizador, ef = S.ex[f.ex] || {nome:f.ex};
+  if (mod.finalizador){ var f = mod.finalizador, tf = trocaDe(f.ex), ef = S.ex[tf ? tf.ex_troca : f.ex] || {nome:f.ex};
     h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div><button class="btn ghost sm" id="b-fin">⏱ Iniciar</button></div></div>'; }
   h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
     + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
@@ -295,7 +302,7 @@ async function telaHoje(){
   tela.querySelectorAll('[data-desc]').forEach(function(b){ b.onclick = function(){ descanso(parseInt(b.dataset.desc)); }; });
   tela.querySelectorAll('.esf button').forEach(function(b){ b.onclick = function(){ esforco = parseInt(b.dataset.e); tela.querySelectorAll('.esf button').forEach(function(x){ x.classList.toggle('on', x===b); }); }; });
   function coleta(){ return Array.from(tela.querySelectorAll('#lista .ex[data-i]')).map(function(el, i){
-    return { ex: mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
+    return { ex: el.dataset.ex || mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
   async function salvar(concluido){
     return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito }, { onConflict:'user_id,data' });
   }
@@ -364,12 +371,18 @@ function telaConta(){
   var plano = a.plano === 'presencial' ? 'Presencial (com o seu treinador)' : S.acesso.assinatura ? 'Assinatura ativa' : S.acesso.cortesia ? 'Cortesia' : S.acesso.equipe ? 'Equipe DEGRAU' : 'Sem assinatura';
   tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
    + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
+   + '<div class="card"><h3>Equipamento em casa</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" data-eq="halter"'+((a.equipamentos_casa||[]).indexOf('halter')>=0?' checked':'')+'> Halter ou kettlebell</label><label class="opt"><input type="checkbox" data-eq="elastico"'+((a.equipamentos_casa||[]).indexOf('elastico')>=0?' checked':'')+'> Elástico (faixa ou com alças)</label></div><p class="small muted" id="m-eq" style="margin-top:8px">No treino de casa, o app usa a versão do exercício com o que você tem, quando ela existe.</p></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
    + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div><div class="row"><span>Próximo vencimento</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o botão "Cancelar assinatura" aqui nesta tela: é um clique, e o acesso continua até o fim do período já pago.</p></div>'
    + '<button class="btn ghost" id="b-crono2">⏱ Cronômetro de rounds e intervalos</button><br>'
    + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#b-crono2').onclick = telaCronometro;
+  tela.querySelectorAll('[data-eq]').forEach(function(c){ c.onchange = async function(){
+    var lista = Array.from(tela.querySelectorAll('[data-eq]')).filter(function(x){ return x.checked; }).map(function(x){ return x.dataset.eq; });
+    var r = await sb.from('alunos').update({ equipamentos_casa: lista }).eq('user_id', S.user.id);
+    if (r.error){ c.checked = !c.checked; $('#m-eq').textContent = 'Não foi possível salvar agora. Tente de novo.'; return; }
+    S.aluno.equipamentos_casa = lista; $('#m-eq').textContent = 'Salvo. Vale a partir do próximo treino de casa.'; }; });
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
   var bc = $('#cancelar'); if (bc) bc.onclick = async function(){
     if (!confirm('Cancelar a assinatura? Seu acesso continua até o fim do período já pago. Se você for fundador, perde o preço de fundador.')) return;
@@ -574,10 +587,11 @@ async function iniciar(){
   $('#pill').hidden = false; $('#pill').textContent = 'Degrau ' + S.aluno.degrau;
   if (S.aluno.situacao === 'aguardando_liberacao_medica') return telaMedico();
   if (!S.acesso.liberado && S.aluno.plano !== 'presencial') return telaSemAcesso();
-  if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; }); }
+  if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; });
+    var tq = await sb.from('trocas_equipamento').select('*'); S.trocas = tq.error ? [] : (tq.data || []); }
   abrir(S.aba || 'hoje');
 }
-sb.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_OUT') { S = { ex:{}, aba:'hoje' }; } if (ev === 'PASSWORD_RECOVERY') { RECUPERANDO = true; iniciar(); } });
+sb.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_OUT') { S = { ex:{}, trocas:[], aba:'hoje' }; } if (ev === 'PASSWORD_RECOVERY') { RECUPERANDO = true; iniciar(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
 iniciar();
 })();
