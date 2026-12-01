@@ -250,9 +250,9 @@ async function telaHoje(){
     + '<h1>Treino <span class="hl">'+treino+'</span> de hoje</h1>'
     + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?'🏋 Academia':a.local_padrao==='hotel'?'🧳 Hotel':'🏠 Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">🧳 Estou viajando</button></div>';
   if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! 🎉 Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
-  if (sess && sess.concluido){
-    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito ✔</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Amanhã é dia de caminhar!</p></div>';
-    ligarSeg(); return;
+  if (sess && sess.concluido && S.reabrir !== hoje){
+    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito ✔</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>';
+    ligarSeg(); $('#b-corrigir').onclick = function(){ S.reabrir = hoje; telaHoje(); }; return;
   }
   if (!mod){
     tela.innerHTML = h + '<div class="card"><h3>Treino em revisão técnica</h3><p class="muted" style="margin-top:6px">A planilha deste degrau ainda está sendo revisada pelo responsável técnico (Eduardo Geremias Lopes, CREF3/SC 009244). Assim que for aprovada, aparece aqui.</p></div>';
@@ -273,32 +273,35 @@ async function telaHoje(){
       + '<button class="btn ghost sm" data-desc="'+it.descanso+'">⏱ '+it.descanso+'s</button></div></div>';
   });
   if (mod.finalizador){ var f = mod.finalizador, ef = S.ex[f.ex] || {nome:f.ex};
-    h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div></div></div>'; }
+    h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div><button class="btn ghost sm" id="b-fin">⏱ Iniciar</button></div></div>'; }
   h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
     + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
     + '<button class="btn" id="concluir">Concluir treino ✔</button><p class="small muted" style="margin-top:10px">Sentiu dor aguda, tontura ou dor no peito? Pare e procure ajuda.</p></div>';
   tela.innerHTML = h; ligarSeg();
 
-  var esforco = null;
+  var esforco = (sess && sess.esforco != null) ? sess.esforco : null, jaFeito = !!(sess && sess.concluido);
+  if (esforco !== null){ var be = tela.querySelector('.esf button[data-e="'+esforco+'"]'); if (be) be.classList.add('on'); }
+  if ($('#b-fin')) $('#b-fin').onclick = function(){ var f = mod.finalizador; iniciarCrono({ rodadas: Math.max(1, parseInt(f.rodadas)||1), trabalho: Math.max(5, parseInt(f.trabalho)||30), pausa: Math.max(0, parseInt(f.pausa)||0), prep: 10 }); };
   tela.querySelectorAll('.ex-h').forEach(function(x){ x.onclick = function(){ var b = x.nextElementSibling; if (b && b.classList.contains('ex-body')) b.hidden = !b.hidden; }; });
   tela.querySelectorAll('[data-desc]').forEach(function(b){ b.onclick = function(){ descanso(parseInt(b.dataset.desc)); }; });
   tela.querySelectorAll('.esf button').forEach(function(b){ b.onclick = function(){ esforco = parseInt(b.dataset.e); tela.querySelectorAll('.esf button').forEach(function(x){ x.classList.toggle('on', x===b); }); }; });
   function coleta(){ return Array.from(tela.querySelectorAll('#lista .ex[data-i]')).map(function(el, i){
     return { ex: mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
   async function salvar(concluido){
-    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, itens:coleta() }, esforco:esforco, concluido:concluido }, { onConflict:'user_id,data' });
+    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito }, { onConflict:'user_id,data' });
   }
   tela.querySelectorAll('.sets input').forEach(function(x){ x.onchange = function(){ salvar(false); }; });
   $('#concluir').onclick = async function(){
     if (esforco === null){ alert('Marque o esforço de 0 a 10.'); return; }
     var r = await salvar(true); if (r.error){ alert('Não salvou: ' + r.error.message); return; }
-    telaHoje();
+    S.reabrir = null; telaHoje();
   };
 }
 function ligarSeg(){ tela.querySelectorAll('.seg button').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; }); }
 function descanso(s){
   var t = $('#timer'), n = $('#timer-n'); t.hidden = false; n.textContent = s;
-  var iv = setInterval(function(){ s--; n.textContent = s; if (s <= 0){ clearInterval(iv); t.hidden = true; if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000);
+  ligarSom();
+  var iv = setInterval(function(){ s--; n.textContent = s; if (s <= 3 && s > 0) bip(740, 0.08); if (s <= 0){ clearInterval(iv); t.hidden = true; bip(990, 0.4); if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000);
   $('#timer-x').onclick = function(){ clearInterval(iv); t.hidden = true; };
 }
 
@@ -309,7 +312,9 @@ async function telaEscada(){
   var chk = (await sb.from('checkins').select('*').eq('user_id', a.user_id).order('semana_inicio', {ascending:false}).limit(8)).data || [];
   var meta = a.dias_semana * 4, pct = Math.min(100, Math.round(ses.length / meta * 100));
   var semanas = {}; ses.forEach(function(s){ semanas[segunda(s.data)] = 1; });
-  var seq = 0, w = segunda(hoje); for (;;) { if (semanas[w]) { seq++; var d = new Date(w+'T12:00:00'); d.setDate(d.getDate()-7); w = d.toISOString().slice(0,10); } else break; }
+  var seq = 0, w = segunda(hoje);
+  if (!semanas[w]){ var d0 = new Date(w+'T12:00:00'); d0.setDate(d0.getDate()-7); w = d0.toISOString().slice(0,10); }
+  for (;;) { if (semanas[w]) { seq++; var d = new Date(w+'T12:00:00'); d.setDate(d.getDate()-7); w = d.toISOString().slice(0,10); } else break; }
   tela.innerHTML = '<h1>Minha <span class="hl">escada</span></h1><p class="muted">Você está no Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+'.</p>'
    + '<div class="stairs">' + [1,2,3,4,5].map(function(k){ return '<div class="'+(k<=a.degrau?'on':'')+'" style="height:'+(20+k*16)+'%">'+k+'</div>'; }).join('') + '</div>'
    + '<div class="card"><h3>Ciclo '+a.ciclo+'</h3><div class="row"><span>Treinos feitos</span><b>'+ses.length+' de '+meta+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div>'
@@ -452,6 +457,8 @@ async function telaPersonal(){
 
 /* ---------------- CRONÔMETRO DE ROUNDS / INTERVALOS ---------------- */
 var CRONO = null;
+/* O som precisa ser ligado dentro de um toque (regra do iPhone); o bip depois usa o mesmo canal. */
+function ligarSom(){ try { CRONO = CRONO || {}; var C = window.AudioContext || window.webkitAudioContext; CRONO.ac = CRONO.ac || new C(); if (CRONO.ac.state === 'suspended') CRONO.ac.resume(); } catch(e){} }
 function bip(f, d){ try { var C = window.AudioContext || window.webkitAudioContext; CRONO.ac = CRONO.ac || new C(); var o = CRONO.ac.createOscillator(), g = CRONO.ac.createGain();
   o.frequency.value = f; o.connect(g); g.connect(CRONO.ac.destination); g.gain.setValueAtTime(0.25, CRONO.ac.currentTime); o.start(); o.stop(CRONO.ac.currentTime + (d||0.15)); } catch(e){} }
 function telaCronometro(){
