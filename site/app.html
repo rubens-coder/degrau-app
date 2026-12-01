@@ -86,6 +86,12 @@ nav.tabs button span{font-size:20px;line-height:1}
 nav.tabs button.on{color:var(--lime)}
 .timer{position:fixed;inset:0;background:rgba(21,23,28,.96);display:grid;place-items:center;z-index:20;text-align:center}
 .timer .n{font-family:"Archivo Black";font-size:96px;color:var(--lime)}
+.timer.crono .n{font-size:min(44vw,52vh);line-height:.95;font-variant-numeric:tabular-nums}
+.timer.crono .f{font:800 clamp(20px,6vw,40px) Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gray)}
+.timer.crono .r{font:700 clamp(15px,4vw,24px) Inter,sans-serif;color:var(--gray)}
+.timer.trab{background:var(--lime)}
+.timer.trab .n,.timer.trab .f,.timer.trab .r{color:var(--graf)}
+.timer.trab .btn.ghost{color:var(--graf);border-color:var(--graf)}
 .esf{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:8px 0}
 .esf button{background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:8px;padding:8px 0;font:700 13px Inter;cursor:pointer}
 .esf button.on{background:var(--lime);color:var(--graf);border-color:var(--lime)}
@@ -301,6 +307,7 @@ async function telaHoje(){
   };
 }
 function ligarSeg(){
+  var bc = document.createElement('button'); bc.className = 'btn ghost'; bc.id = 'b-crono-h'; bc.style.marginTop = '14px'; bc.textContent = '🥊 Cronômetro de rounds'; bc.onclick = telaCronometro; tela.appendChild(bc);
   tela.querySelectorAll('.seg button[data-v]').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; });
   tela.querySelectorAll('.seg button[data-h]').forEach(function(b){ b.onclick = function(){ var v = b.dataset.h === '1'; guardar('hotel-academia-' + hojeISO(), v); guardar('hotel-academia', v); telaHoje(); }; });
 }
@@ -467,31 +474,48 @@ var CRONO = null;
 function ligarSom(){ try { CRONO = CRONO || {}; var C = window.AudioContext || window.webkitAudioContext; CRONO.ac = CRONO.ac || new C(); if (CRONO.ac.state === 'suspended') CRONO.ac.resume(); } catch(e){} }
 function bip(f, d){ try { var C = window.AudioContext || window.webkitAudioContext; CRONO.ac = CRONO.ac || new C(); var o = CRONO.ac.createOscillator(), g = CRONO.ac.createGain();
   o.frequency.value = f; o.connect(g); g.connect(CRONO.ac.destination); g.gain.setValueAtTime(0.25, CRONO.ac.currentTime); o.start(); o.stop(CRONO.ac.currentTime + (d||0.15)); } catch(e){} }
+/* Gongo e batida de madeira feitos pelo próprio app (sem arquivo de áudio). */
+function gongo(vezes){ try { ligarSom(); var ac = CRONO.ac, t0 = ac.currentTime;
+  for (var k = 0; k < (vezes||1); k++){ [[1,0.5],[2.01,0.3],[2.76,0.22],[4.07,0.12],[5.4,0.07]].forEach(function(p){
+    var o = ac.createOscillator(), g = ac.createGain(), t = t0 + k * 0.45; o.type = 'sine'; o.frequency.value = 587 * p[0];
+    o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[1] * 0.6, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+    o.start(t); o.stop(t + 1.9); }); } } catch(e){} }
+function madeira(){ try { ligarSom(); var ac = CRONO.ac, t0 = ac.currentTime;
+  [0, 0.18, 0.36].forEach(function(d){ var o = ac.createOscillator(), g = ac.createGain(), t = t0 + d; o.type = 'square'; o.frequency.value = 1150;
+    o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07); o.start(t); o.stop(t + 0.08); }); } catch(e){} }
+function mmss(x){ x = Math.max(0, Math.round(x)); var m = Math.floor(x / 60), s = x % 60; return m ? m + ':' + String(s).padStart(2,'0') : s + ' s'; }
 function telaCronometro(){
   var p = ler('crono-preset') || { rodadas: 5, trabalho: 180, pausa: 60, prep: 10 };
-  tela.innerHTML = '<h1>Cronômetro de <span class="hl">rounds</span></h1><p class="muted">Para luta, HIIT e circuitos. Toca bip e vibra na troca, e a tela fica ligada.</p>'
-    + '<div class="card"><div class="opts" style="grid-template-columns:repeat(2,1fr);display:grid;gap:8px">'
-    + [['Muay Thai / boxe', 5, 180, 60], ['HIIT 40/20', 8, 40, 20], ['Tabata 20/10', 8, 20, 10], ['Circuito 45/15', 10, 45, 15]].map(function(x){
-        return '<button class="btn ghost sm" data-pre="'+x[1]+','+x[2]+','+x[3]+'" style="width:100%">'+x[0]+'</button>'; }).join('') + '</div>'
-    + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">'
-    + '<label>Rounds<input id="c-r" type="number" min="1" max="60" value="'+p.rodadas+'"></label>'
-    + '<label>Trabalho (s)<input id="c-t" type="number" min="5" max="1800" value="'+p.trabalho+'"></label>'
-    + '<label>Pausa (s)<input id="c-p" type="number" min="0" max="900" value="'+p.pausa+'"></label></div>'
-    + '<button class="btn" id="c-go" style="margin-top:8px">▶ Começar</button></div>'
+  var ATALHOS = [['Boxe · 3 min / 1 min', 5, 180, 60], ['Muay Thai · 3 min / 2 min', 5, 180, 120], ['Iniciante · 2 min / 1 min', 4, 120, 60], ['HIIT · 40 s / 20 s', 8, 40, 20], ['Tabata · 20 s / 10 s', 8, 20, 10], ['Circuito · 45 s / 15 s', 10, 45, 15]];
+  tela.innerHTML = '<h1>Cronômetro de <span class="hl">rounds</span></h1><p class="muted">Para boxe, Muay Thai, HIIT e circuitos. Gongo no começo e no fim de cada round, aviso nos últimos 10 segundos, e a tela fica ligada.</p>'
+    + '<div class="card"><h3>Atalhos</h3><div style="grid-template-columns:repeat(2,1fr);display:grid;gap:8px;margin-top:10px">'
+    + ATALHOS.map(function(x){ return '<button class="btn ghost sm" data-pre="'+x[1]+','+x[2]+','+x[3]+'" style="width:100%">'+x[0]+'</button>'; }).join('') + '</div></div>'
+    + '<div class="card"><h3>Seus tempos</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">'
+    + '<label>Rounds<input id="c-r" type="number" inputmode="numeric" min="1" max="60" value="'+p.rodadas+'"></label>'
+    + '<label>Round (s)<input id="c-t" type="number" inputmode="numeric" min="5" max="1800" value="'+p.trabalho+'"></label>'
+    + '<label>Pausa (s)<input id="c-p" type="number" inputmode="numeric" min="0" max="900" value="'+p.pausa+'"></label></div>'
+    + '<p class="small muted" style="margin:10px 0 6px">Pausa rápida:</p><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + [15, 30, 40, 60, 120].map(function(v){ return '<button class="btn ghost sm" data-pausa="'+v+'">'+mmss(v)+'</button>'; }).join('') + '</div>'
+    + '<p class="small muted" id="c-res" style="margin-top:12px"></p>'
+    + '<button class="btn" id="c-go" style="margin-top:8px">▶ Começar</button><p class="small muted" style="margin-top:10px">O último ajuste fica guardado. No iPhone, tire do modo silencioso para ouvir o gongo.</p></div>'
     + '<button class="btn ghost" id="c-volta">Voltar</button>';
-  tela.querySelectorAll('[data-pre]').forEach(function(b){ b.onclick = function(){ var v = b.dataset.pre.split(','); $('#c-r').value = v[0]; $('#c-t').value = v[1]; $('#c-p').value = v[2]; }; });
-  $('#c-volta').onclick = function(){ abrir(S.aluno.treinador_id ? 'personal' : 'hoje'); };
-  $('#c-go').onclick = function(){
-    var cfg = { rodadas: Math.max(1, +$('#c-r').value||1), trabalho: Math.max(5, +$('#c-t').value||30), pausa: Math.max(0, +$('#c-p').value||0), prep: 10 };
-    guardar('crono-preset', cfg); iniciarCrono(cfg); };
+  function cfgAtual(){ return { rodadas: Math.min(60, Math.max(1, parseInt($('#c-r').value)||1)), trabalho: Math.min(1800, Math.max(5, parseInt($('#c-t').value)||30)), pausa: Math.min(900, Math.max(0, parseInt($('#c-p').value)||0)), prep: 10 }; }
+  function resumo(){ var c = cfgAtual(); $('#c-res').textContent = c.rodadas + ' rounds de ' + mmss(c.trabalho) + (c.pausa ? ', pausa de ' + mmss(c.pausa) : ', sem pausa') + ' · total ' + mmss(c.rodadas * c.trabalho + (c.rodadas - 1) * c.pausa); }
+  tela.querySelectorAll('[data-pre]').forEach(function(b){ b.onclick = function(){ var v = b.dataset.pre.split(','); $('#c-r').value = v[0]; $('#c-t').value = v[1]; $('#c-p').value = v[2]; resumo(); }; });
+  tela.querySelectorAll('[data-pausa]').forEach(function(b){ b.onclick = function(){ $('#c-p').value = b.dataset.pausa; resumo(); }; });
+  ['#c-r', '#c-t', '#c-p'].forEach(function(q){ $(q).oninput = resumo; });
+  resumo();
+  $('#c-volta').onclick = function(){ abrir(S.aba || 'hoje'); };
+  $('#c-go').onclick = function(){ var cfg = cfgAtual(); guardar('crono-preset', cfg); iniciarCrono(cfg); };
 }
 async function iniciarCrono(cfg){
   CRONO = { cfg: cfg, fases: [], i: 0, fim: 0, pausado: 0, ac: CRONO && CRONO.ac };
+  ligarSom();
   CRONO.fases.push({ tipo: 'prep', dur: cfg.prep, rodada: 0 });
   for (var k = 1; k <= cfg.rodadas; k++){ CRONO.fases.push({ tipo: 'trabalho', dur: cfg.trabalho, rodada: k }); if (cfg.pausa && k < cfg.rodadas) CRONO.fases.push({ tipo: 'pausa', dur: cfg.pausa, rodada: k }); }
   try { if ('wakeLock' in navigator) CRONO.wl = await navigator.wakeLock.request('screen'); } catch(e){}
-  var t = $('#timer'); t.hidden = false; bip(880, 0.05);
-  t.innerHTML = '<div><div class="muted" id="cr-f" style="font-size:20px;font-weight:700"></div><div class="n" id="cr-n"></div><div class="muted" id="cr-r"></div>'
+  var t = $('#timer'); t.hidden = false; t.className = 'timer crono'; bip(880, 0.05);
+  t.innerHTML = '<div><div class="f" id="cr-f"></div><div class="n" id="cr-n"></div><div class="r" id="cr-r"></div>'
     + '<div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn ghost sm" id="cr-pa">Pausar</button><button class="btn ghost sm" id="cr-x">Encerrar</button></div></div>';
   $('#cr-x').onclick = pararCrono;
   $('#cr-pa').onclick = function(){ if (CRONO.pausado){ CRONO.fim += Date.now() - CRONO.pausado; CRONO.pausado = 0; this.textContent = 'Pausar'; } else { CRONO.pausado = Date.now(); this.textContent = 'Continuar'; } };
@@ -500,24 +524,27 @@ async function iniciarCrono(cfg){
 }
 function tickCrono(){
   if (!CRONO || CRONO.pausado) return;
-  var f = CRONO.fases[CRONO.i], resta = Math.ceil((CRONO.fim - Date.now()) / 1000);
+  var f = CRONO.fases[CRONO.i], resta = Math.ceil((CRONO.fim - Date.now()) / 1000), t = $('#timer');
   if (resta <= 0){
     CRONO.i++;
-    if (CRONO.i >= CRONO.fases.length){ bip(660, 0.6); if (navigator.vibrate) navigator.vibrate([300,100,300,100,300]); $('#cr-f').textContent = 'Fim! 💪'; $('#cr-n').textContent = '✔'; $('#cr-r').textContent = ''; clearInterval(CRONO.iv); setTimeout(pararCrono, 2500); return; }
+    if (CRONO.i >= CRONO.fases.length){ gongo(3); if (navigator.vibrate) navigator.vibrate([300,100,300,100,300]); t.className = 'timer crono'; $('#cr-f').textContent = 'Fim! 💪'; $('#cr-n').textContent = '✔'; $('#cr-r').textContent = ''; clearInterval(CRONO.iv); setTimeout(pararCrono, 2500); return; }
     f = CRONO.fases[CRONO.i]; CRONO.fim = Date.now() + f.dur * 1000; resta = f.dur;
-    bip(f.tipo === 'trabalho' ? 990 : 520, 0.35); if (navigator.vibrate) navigator.vibrate(f.tipo === 'trabalho' ? [200,80,200] : [400]);
+    gongo(1); if (navigator.vibrate) navigator.vibrate(f.tipo === 'trabalho' ? [200,80,200] : [400]);
   }
-  if (resta <= 3 && resta !== CRONO.ult && resta > 0) bip(740, 0.08);
+  if (resta !== CRONO.ult && resta > 0){
+    if (f.tipo === 'trabalho'){ if (resta === 10 && f.dur >= 20) madeira(); }
+    else if (resta <= 3) bip(740, 0.08);
+  }
   CRONO.ult = resta;
-  var nome = f.tipo === 'prep' ? 'Prepare-se' : f.tipo === 'trabalho' ? 'Trabalho' : 'Pausa';
-  $('#cr-f').textContent = nome; $('#cr-f').style.color = f.tipo === 'trabalho' ? 'var(--lime)' : 'var(--gray)';
+  t.className = 'timer crono' + (f.tipo === 'trabalho' ? ' trab' : '');
+  $('#cr-f').textContent = f.tipo === 'prep' ? 'Prepare-se' : f.tipo === 'trabalho' ? 'Round ' + f.rodada : 'Pausa';
   var m = Math.floor(resta / 60), s = resta % 60;
   $('#cr-n').textContent = (m ? m + ':' + String(s).padStart(2,'0') : String(s));
-  $('#cr-r').textContent = f.rodada ? 'Round ' + f.rodada + ' de ' + CRONO.cfg.rodadas : '';
+  $('#cr-r').textContent = f.tipo === 'trabalho' ? f.rodada + ' de ' + CRONO.cfg.rodadas : f.tipo === 'pausa' ? 'Próximo: round ' + (f.rodada + 1) + ' de ' + CRONO.cfg.rodadas : '';
 }
 function pararCrono(){
   if (!CRONO) return; clearInterval(CRONO.iv); try { if (CRONO.wl) CRONO.wl.release(); } catch(e){}
-  var t = $('#timer'); t.hidden = true;
+  var t = $('#timer'); t.hidden = true; t.className = 'timer';
   t.innerHTML = '<div><div class="muted">Descanso</div><div class="n" id="timer-n">60</div><button class="btn ghost sm" id="timer-x">Pular</button></div>';
   CRONO.iv = null; CRONO.pausado = 0;
 }
