@@ -168,7 +168,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       </div>
       <p class="note" style="margin-top:12px"><b>Observações</b> (evolução, o que corrigir, dor)</p>
       <textarea id="a-obs" rows="2"></textarea>
-      <div style="margin-top:12px"><button class="btn" id="a-salvar">✔ Salvar aula</button></div>
+      <div style="margin-top:12px"><button class="btn" id="a-salvar">Salvar aula</button></div>
     </div>
     <div class="card" style="margin-top:14px">
       <div class="toolbar"><h2 style="margin:0">Últimas aulas</h2><span class="note" id="a-resumo"></span></div>
@@ -181,7 +181,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div class="f-grid" id="v-campos" style="margin-top:8px"></div>
       <p class="note" style="margin-top:10px"><b>Observações</b></p>
       <textarea id="v-obs" rows="2" style="background:var(--graf);color:var(--off);border:1px solid var(--line);border-radius:8px;padding:9px;font:14px Inter;width:100%"></textarea>
-      <div style="margin-top:12px"><button class="btn" id="v-salvar">✔ Salvar avaliação</button></div>
+      <div style="margin-top:12px"><button class="btn" id="v-salvar">Salvar avaliação</button></div>
       <h3 style="margin-top:22px">Evolução</h3>
       <div id="v-hist"><p class="note">Escolha um aluno para ver o histórico.</p></div>
       <p class="note" style="margin-top:8px">A evolução mostra o aluno comparado com ele mesmo. Não prometemos quilos nem prazo.</p>
@@ -189,6 +189,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     <footer>DEGRAU · área do personal. Dados de saúde dos alunos protegidos pela LGPD: use só para acompanhar o treino.</footer>
   </main>
 </div>
+<script src="/icones.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
@@ -238,7 +239,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       if (b.tipo === 'intervalo') c = '<div class="lin"><label>Trabalho<input data-b="trabalho" placeholder="40 s" value="'+esc(b.trabalho||'')+'"></label><label>Pausa<input data-b="pausa" placeholder="20 s" value="'+esc(b.pausa||'')+'"></label><label>Vezes<input data-b="rodadas" type="number" min="1" max="60" value="'+esc(b.rodadas||'')+'"></label></div>'
         + '<label>Exercícios do circuito<input data-b="descricao" placeholder="ex.: burpee, corrida estacionária, prancha" value="'+esc(b.descricao||'')+'"></label>';
       if (b.tipo === 'texto') c = '<label>Descrição<textarea data-b="descricao" rows="2">'+esc(b.descricao||'')+'</textarea></label>';
-      return '<div class="bl" data-i="'+i+'"><div class="cab">'+(i+1)+'. '+NOME[b.tipo]+'<button class="btn ghost sm" data-rmbl="'+i+'">✕</button></div>'+c+'</div>'; }).join('');
+      return '<div class="bl" data-i="'+i+'"><div class="cab">'+(i+1)+'. '+NOME[b.tipo]+'<button class="btn ghost sm" data-rmbl="'+i+'">'+ic('fechar')+'</button></div>'+c+'</div>'; }).join('');
   }
   function resumoBloco(b){
     if (b.tipo === 'exercicio'){ var n = b.ex ? (EXS.filter(function(e){ return e.codigo === b.ex; })[0] || {}).nome || b.ex : b.nome; return (n||'Exercício') + (b.series ? ' · ' + b.series + '×' + (b.reps||'') : '') + (b.carga ? ' · ' + b.carga : ''); }
@@ -363,7 +364,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
           + (a.alertas_abertos ? '<span class="pill w">' + a.alertas_abertos + ' alerta(s)</span>' : '')
           + (a.situacao !== 'ativo' ? '<span class="pill w">' + esc(String(a.situacao).replace(/_/g,' ')) + '</span>' : '');
       var acoes = a.pendente
-        ? '<button class="btn sm" data-ok="' + a.user_id + '">✔ Confirmar</button><button class="btn ghost sm" data-nao="' + a.user_id + '">Recusar</button>'
+        ? '<button class="btn sm" data-ok="' + a.user_id + '">'+ic('check')+' Confirmar</button><button class="btn ghost sm" data-nao="' + a.user_id + '">Recusar</button>'
         : (a.whatsapp ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/55' + esc(a.whatsapp) + '">WhatsApp</a>' : '') + '<button class="btn ghost sm" data-sai="' + a.user_id + '">Desvincular</button>';
       return '<div class="aluno"><div><div class="n">' + esc(a.nome) + '</div><div class="e">' + esc(a.email) + '</div>' + pills + '</div><div class="acoes">' + acoes + '</div></div>';
     }).join('') : '<p class="empty">Nenhum aluno ainda. Mande seu link de convite.</p>';
@@ -373,7 +374,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     var t = e.target, v;
     if (await cliqueAula(t)) return;
     if (await cliqueAval(t)) return;
-    if (t.id === 'b-copiar'){ try { await navigator.clipboard.writeText($('link').textContent); t.textContent = 'Copiado ✔'; } catch(_) { prompt('Copie o link:', $('link').textContent); } return; }
+    if (t.id === 'b-copiar'){ try { await navigator.clipboard.writeText($('link').textContent); t.textContent = 'Copiado'; } catch(_) { prompt('Copie o link:', $('link').textContent); } return; }
     if ((v = t.getAttribute('data-ok'))){ var r1 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: true }); if (r1.error) return alert(r1.error.message); carregar(); }
     if ((v = t.getAttribute('data-nao'))){ if (!confirm('Recusar este pedido?')) return; var r2 = await sb.rpc('fn_confirmar_aluno', { p_aluno: v, p_aceitar: false }); if (r2.error) return alert(r2.error.message); carregar(); }
     if ((v = t.getAttribute('data-sai'))){ if (!confirm('Desvincular este aluno? Ele volta ao plano online e precisa de assinatura para treinar.')) return; var r3 = await sb.rpc('fn_desvincular_aluno', { p_aluno: v }); if (r3.error) return alert(r3.error.message); carregar(); }

@@ -238,6 +238,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   </main>
 </div>
 
+<script src="/icones.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
@@ -293,7 +294,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     if (!vis.length){ $('linhas').innerHTML = '<tr><td colspan="7" class="empty">Ninguém aqui.</td></tr>'; return; }
     $('linhas').innerHTML = vis.map(function(l){
       var primeiro = (l.nome || '').split(' ')[0];
-      var msg = encodeURIComponent('Oi, ' + primeiro + '! Aqui é da DEGRAU 🙌 Vi que você entrou na lista de fundadores. Posso te contar como vai funcionar o Desafio Sobe 21?');
+      var msg = encodeURIComponent('Oi, ' + primeiro + '! Aqui é da DEGRAU. Vi que você entrou na lista de fundadores. Posso te contar como vai funcionar o Desafio Sobe 21?');
       var zap = l.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+(l.whatsapp.length <= 11 ? '55' : '')+l.whatsapp+'?text='+msg+'">WhatsApp</a>' : '<span class="note">sem WhatsApp</span>';
       var orig = l.utm_source || (l.origem && /instagram/i.test(l.origem) ? 'instagram' : (l.origem ? 'outro site' : 'direto'));
       return '<tr data-id="'+l.id+'">'
@@ -383,15 +384,15 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       if (EDITANDO && EDITANDO.id === m.id) return editorHTML(m);
       var itens = m.itens.map(function(i){ return '<tr><td>'+esc(EXN[i.ex]||i.ex)+'</td><td>'+i.series+' × '+esc(i.reps)+'</td><td>'+i.descanso+' s</td></tr>'; }).join('');
       var fin = m.finalizador ? '<p class="note">Finalizador: '+esc(EXN[m.finalizador.ex]||m.finalizador.ex)+' · '+m.finalizador.rodadas+' rodadas de '+m.finalizador.trabalho+' / '+m.finalizador.pausa+'</p>' : '';
-      var st = m.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovado em '+new Date(m.aprovado_em).toLocaleDateString('pt-BR')+'</span>'
+      var st = m.aprovado_em ? '<span class="tag" style="color:var(--lime)">'+ic('check')+' aprovado em '+new Date(m.aprovado_em).toLocaleDateString('pt-BR')+'</span>'
              : m.ajuste_pedido ? '<span class="tag" style="color:var(--warn)">ajuste pedido: '+esc(m.ajuste_pedido)+'</span>' : '<span class="tag">pendente</span>';
       return '<div class="mod'+(m.aprovado_em?' ok':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Degrau '+m.degrau+' · Ciclo '+m.ciclo+' · '+LOC[m.local]+' · Treino '+m.treino+' · Semana '+m.semana+' <span class="note">v'+m.versao+(m.criado_por ? ' · editado por '+esc(nomeDe(m.criado_por))+' em '+new Date(m.criado_em).toLocaleDateString('pt-BR') : '')+'</span></b>'+st+'</div>'
         + (m.motivo ? '<p class="note">Motivo da mudança: '+esc(m.motivo)+'</p>' : '')
         + '<div class="table"><table><thead><tr><th>Exercício</th><th>Séries × reps</th><th>Descanso</th></tr></thead><tbody>'+itens+'</tbody></table></div>'+fin
-        + '<div class="acoes">' + (tec && !m.aprovado_em ? '<button class="btn sm" data-aprovar="'+m.id+'">✔ Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button>' : '')
-        + (tec ? '<button class="btn ghost sm" data-editar="'+m.id+'">✎ Editar</button>' : '')
+        + '<div class="acoes">' + (tec && !m.aprovado_em ? '<button class="btn sm" data-aprovar="'+m.id+'">'+ic('check')+' Aprovar</button><button class="btn ghost sm" data-ajuste="'+m.id+'">Pedir ajuste</button>' : '')
+        + (tec ? '<button class="btn ghost sm" data-editar="'+m.id+'">'+ic('editar')+' Editar</button>' : '')
         + (tec && m.versao > 1 ? '<button class="btn ghost sm" data-versoes="'+m.id+'">Versões</button>' : '')
-        + '<button class="btn ghost sm" data-sugerir-treino="'+m.id+'">💡 Sugerir</button></div>'
+        + '<button class="btn ghost sm" data-sugerir-treino="'+m.id+'">'+ic('ideia')+' Sugerir</button></div>'
         + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
     if (!tec && pend) $('aprov-lista').insertAdjacentHTML('afterbegin', '<p class="note" style="margin-bottom:8px">Você está como <b>'+esc(PAPEL)+'</b>: pode ver, mas quem aprova é o responsável técnico.</p>');
   }
@@ -407,7 +408,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         + '<input data-f="series" type="number" min="1" max="10" value="'+esc(i.series)+'" title="Séries">'
         + '<input data-f="reps" value="'+esc(i.reps)+'" title="Repetições (ex.: 10-12 ou 30 s)">'
         + '<input class="desc" data-f="descanso" type="number" min="0" max="600" step="15" value="'+esc(i.descanso)+'" title="Descanso (s)">'
-        + '<span class="mini"><button data-mv="-1" title="Subir">↑</button><button data-mv="1" title="Descer">↓</button><button data-rm title="Tirar">✕</button></span></div>'; }).join('');
+        + '<span class="mini"><button data-mv="-1" title="Subir">'+ic('subir')+'</button><button data-mv="1" title="Descer">'+ic('descer')+'</button><button data-rm title="Tirar">'+ic('fechar')+'</button></span></div>'; }).join('');
     var f = EDITANDO.fin || {};
     return '<div class="mod" style="border-color:var(--lime)"><b>Editando · '+tituloTreino(m)+' · nova versão v'+(m.versao+1)+'</b>'
       + '<p class="note">Só exercícios da biblioteca. Ao salvar, a versão nova já fica aprovada por você e o aluno passa a ver a partir do próximo treino. A versão atual fica guardada.</p>'
@@ -417,7 +418,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       + '<input data-fin="rodadas" type="number" min="1" max="20" placeholder="rodadas" value="'+esc(f.rodadas||'')+'">'
       + '<input data-fin="trabalho" placeholder="trabalho" value="'+esc(f.trabalho||'')+'"><input data-fin="pausa" placeholder="pausa" value="'+esc(f.pausa||'')+'"></div>'
       + '<input class="ed-mot" id="ed-motivo" placeholder="Motivo da mudança (aparece no histórico)" value="'+esc(EDITANDO.motivo||'')+'">'
-      + '<div class="acoes"><button class="btn sm" data-ed-salvar>✔ Salvar e aprovar v'+(m.versao+1)+'</button><button class="btn ghost sm" data-ed-cancelar>Cancelar</button></div></div>';
+      + '<div class="acoes"><button class="btn sm" data-ed-salvar>'+ic('check')+' Salvar e aprovar v'+(m.versao+1)+'</button><button class="btn ghost sm" data-ed-cancelar>Cancelar</button></div></div>';
   }
   function lerEditor(){
     document.querySelectorAll('#ed-itens .ed-row').forEach(function(row){ var k = +row.dataset.k, it = EDITANDO.itens[k];
@@ -434,19 +435,19 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     $('regras-lista').innerHTML = REGRAS.length ? REGRAS.map(function(g){
       var abertas = SUGS.filter(function(x){ return x.alvo_tipo === 'regra' && x.alvo_ref === g.chave && x.status === 'pendente'; }).length;
       var h = g.grupo !== grupo ? '<div class="rg-grupo">'+esc(g.grupo.replace(/^\d+\.\s*/, ''))+'</div>' : ''; grupo = g.grupo;
-      var st = g.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovada · v'+g.versao+'</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação · v'+g.versao+'</span>';
+      var st = g.aprovado_em ? '<span class="tag" style="color:var(--lime)">'+ic('check')+' aprovada · v'+g.versao+'</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação · v'+g.versao+'</span>';
       return h + '<div class="rg"><div><b>'+esc(g.titulo)+'</b> '+st+(abertas ? ' <span class="tag">'+abertas+' sugestão(ões)</span>' : '')+'<p>'+esc(g.texto)+'</p></div><div class="acoes">'
-        + (tec && !g.aprovado_em ? '<button class="btn sm" data-regra-aprovar="'+esc(g.chave)+'">✔ Aprovar</button>' : '')
+        + (tec && !g.aprovado_em ? '<button class="btn sm" data-regra-aprovar="'+esc(g.chave)+'">'+ic('check')+' Aprovar</button>' : '')
         + (tec ? '<button class="btn ghost sm" data-regra-editar="'+esc(g.chave)+'">Editar</button>' : '')
-        + '<button class="btn ghost sm" data-sugerir-regra="'+esc(g.chave)+'">💡 Sugerir</button></div></div>'; }).join('') : '<p class="empty">Nenhuma regra cadastrada.</p>';
+        + '<button class="btn ghost sm" data-sugerir-regra="'+esc(g.chave)+'">'+ic('ideia')+' Sugerir</button></div></div>'; }).join('') : '<p class="empty">Nenhuma regra cadastrada.</p>';
   }
   function renderTrocas(){
     var tec = PAPEL === 'tecnico', pend = TROCAS.filter(function(t){ return !t.aprovado_em; }).length;
     $('trocas-resumo').textContent = TROCAS.length + ' trocas · ' + pend + ' aguardando o responsável técnico';
     $('trocas-lista').innerHTML = TROCAS.length ? TROCAS.map(function(t){
-      var st = t.aprovado_em ? '<span class="tag" style="color:var(--lime)">✔ aprovada</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação</span>';
+      var st = t.aprovado_em ? '<span class="tag" style="color:var(--lime)">'+ic('check')+' aprovada</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação</span>';
       return '<div class="rg"><div><b>'+esc(EXN[t.ex_origem] || t.ex_origem)+'</b> '+st+'<p>Com '+(t.equipamento === 'halter' ? 'halter ou kettlebell' : 'elástico')+': <b>'+esc(EXN[t.ex_troca] || t.ex_troca)+'</b></p></div><div class="acoes">'
-        + (tec ? (t.aprovado_em ? '<button class="btn ghost sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|0">Tirar a aprovação</button>' : '<button class="btn sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|1">✔ Aprovar</button>') : '')
+        + (tec ? (t.aprovado_em ? '<button class="btn ghost sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|0">Tirar a aprovação</button>' : '<button class="btn sm" data-troca="'+esc(t.ex_origem)+'|'+esc(t.equipamento)+'|1">'+ic('check')+' Aprovar</button>') : '')
         + '</div></div>'; }).join('') : '<p class="empty">Nenhuma troca cadastrada.</p>';
   }
   function renderSugestoes(){
@@ -457,11 +458,11 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     var TIPO = {regra:'Regra', treino:'Treino', geral:'Geral'};
     var lista = SUGS.filter(function(x){ return filtroSug === 'todas' || x.status === filtroSug; });
     $('sug-lista').innerHTML = lista.length ? lista.map(function(x){
-      var st = x.status === 'aceita' ? '<span class="tag" style="color:var(--lime)">✔ aceita</span>' : x.status === 'recusada' ? '<span class="tag" style="color:var(--warn)">recusada</span>' : '<span class="tag">pendente</span>';
+      var st = x.status === 'aceita' ? '<span class="tag" style="color:var(--lime)">'+ic('check')+' aceita</span>' : x.status === 'recusada' ? '<span class="tag" style="color:var(--warn)">recusada</span>' : '<span class="tag">pendente</span>';
       var resp = x.resposta ? '<p class="note">Resposta de '+esc(nomeDe(x.respondido_por))+': '+esc(x.resposta)+'</p>' : '';
       return '<div class="sg"><div><span class="tag">'+TIPO[x.alvo_tipo]+'</span> <b>'+esc(x.alvo_titulo || 'Sugestão geral')+'</b> '+st
         + '<p>'+esc(x.texto)+'</p><p class="note">'+esc(x.autor_nome || nomeDe(x.autor))+' · '+new Date(x.criado_em).toLocaleDateString('pt-BR')+'</p>'+resp+'</div>'
-        + (tec && x.status === 'pendente' ? '<div class="acoes"><button class="btn sm" data-sug-aceitar="'+x.id+'">✔ Aceitar</button><button class="btn ghost sm" data-sug-recusar="'+x.id+'">Recusar</button></div>' : '<div></div>')
+        + (tec && x.status === 'pendente' ? '<div class="acoes"><button class="btn sm" data-sug-aceitar="'+x.id+'">'+ic('check')+' Aceitar</button><button class="btn ghost sm" data-sug-recusar="'+x.id+'">Recusar</button></div>' : '<div></div>')
         + '</div>'; }).join('') : '<p class="empty">Nada aqui.</p>';
   }
   async function sugerir(tipo, ref, titulo){
@@ -477,7 +478,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     var TP = {parq:'PAR-Q', dor:'Dor', sumiu:'Sumiu', peso_rapido:'Peso', outro:'Outro'};
     $('alertas-lista').innerHTML = al.length ? al.map(function(a){
       return '<div class="al"><div><div class="tp">'+TP[a.tipo]+'</div><b>'+esc(nomes[a.user_id]||'Aluno')+'</b><div class="note">'+esc(a.detalhe)+' · '+new Date(a.criado_em).toLocaleDateString('pt-BR')+'</div></div>'
-        + '<div><button class="btn ghost sm" data-resolver="'+a.id+'">Resolvido</button></div></div>'; }).join('') : '<p class="note">Nenhum alerta em aberto. 👍</p>';
+        + '<div><button class="btn ghost sm" data-resolver="'+a.id+'">Resolvido</button></div></div>'; }).join('') : '<p class="note">Nenhum alerta em aberto.</p>';
   }
   function renderAlunos(al){
     $('alunos-resumo').textContent = al.length + ' aluno(s)';
