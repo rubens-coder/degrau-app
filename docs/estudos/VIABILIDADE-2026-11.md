@@ -37,7 +37,7 @@
 
 | Item | Valor usado | Fonte / status |
 |---|---|---|
-| Preços | Essencial R$ 49,90 · Fundador R$ 39,90 · Anual R$ 399 (R$ 33,25/mês) · Acompanhado R$ 119 → **149** · Premium R$ 249 → **349** | Decididos / proposta |
+| Preços | Essencial R$ 49,90 · Fundador R$ 39,90 · Anual R$ 449 (R$ 37,42/mês; promoção R$ 399 em jan/2027, contas abaixo feitas com 399) · Acompanhado R$ 119 → **149** · Premium R$ 249 → **349** | Decididos / proposta |
 | Hora do Eduardo | R$ 150 | Decidido (será negociado) |
 | Hora do formando | R$ 40 (cenários de R$ 25 e R$ 60) | A definir |
 | Hora de quem responde as dúvidas | R$ 30, com piso de 20 h/mês | **Estimativa** |

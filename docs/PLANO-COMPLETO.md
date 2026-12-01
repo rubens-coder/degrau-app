@@ -280,7 +280,7 @@ Cada link na bio e nos Stories leva uma etiqueta (UTM) dizendo de qual post e de
 Com um ticket médio de R$ 75 por mês, depois de impostos e taxas, sobram cerca de R$ 65 por aluno. **Com uns 50 assinantes o negócio paga as ferramentas e o contador.** A partir daí, a remuneração do Eduardo e o lucro vêm dos alunos seguintes.
 
 ### 8.3 Planos (iguais aos do Kit)
-Essencial R$ 49,90 · Acompanhado R$ 149 · Premium R$ 349 · Anual R$ 399 · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
+Essencial R$ 49,90 · Acompanhado R$ 149 · Premium R$ 349 · Anual R$ 449 (promoção R$ 399 de 04 a 24/01/2027; decisão de 01/12/2026) · Fundador R$ 39,90 (só para as 50 primeiras vagas, enquanto a assinatura estiver ativa).
 
 **Preços (decisão do Rubens em 30/11/2026, com base no estudo de viabilidade):** Acompanhado passou de R$ 119 para R$ 149 e Premium de R$ 249 para R$ 349, para que todos os planos fiquem positivos e remunerem a equipe e a estrutura. Quem assinou antes mantém o valor da própria assinatura.
 

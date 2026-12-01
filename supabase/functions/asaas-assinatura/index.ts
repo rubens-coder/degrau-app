@@ -19,12 +19,22 @@ const ABERTURA = new Date("2026-12-12T09:00:00-03:00").getTime();
 const TESTE_DIAS = 7;
 const TESTE_PLANOS = ["essencial"];
 
-const PLANOS: Record<string, { valor: number; nome: string }> = {
+const PLANOS: Record<string, { valor: number; nome: string; ciclo?: "MONTHLY" | "YEARLY" }> = {
   fundador:    { valor: 39.90,  nome: "DEGRAU Essencial · Fundador" },
   essencial:   { valor: 49.90,  nome: "DEGRAU Essencial" },
+  anual:       { valor: 449.00, nome: "DEGRAU Essencial · Anual", ciclo: "YEARLY" },
   acompanhado: { valor: 149.00, nome: "DEGRAU Acompanhado" },
   premium:     { valor: 349.00, nome: "DEGRAU Premium" },
 };
+
+// Promoção do anual por tempo limitado (decisão do Rubens, 01/12/2026: normal R$ 449, promoção R$ 399 no início de janeiro).
+// O preço vale para a 1ª anuidade e para as renovações dessa assinatura. O app repete estas datas em PROMO_ANUAL.
+const PROMO_ANUAL = { valor: 399.00, de: new Date("2027-01-04T00:00:00-03:00").getTime(), ate: new Date("2027-01-24T23:59:59-03:00").getTime() };
+function valorDo(plano: string) {
+  const p = PLANOS[plano];
+  if (plano === "anual" && Date.now() >= PROMO_ANUAL.de && Date.now() <= PROMO_ANUAL.ate) return PROMO_ANUAL.valor;
+  return p.valor;
+}
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -150,14 +160,15 @@ Deno.serve(async (req) => {
     const vencimento = teste ? diaBR(TESTE_DIAS) : hoje;       // 1ª cobrança no 8º dia
     const testeAte = diaBR(TESTE_DIAS - 1);                    // último dia grátis
 
+    const valor = valorDo(String(body.plano)), ciclo = plano.ciclo || "MONTHLY";
     const sub = await asaas("POST", "/subscriptions", {
-      customer: clienteId, billingType: forma, value: plano.valor, nextDueDate: vencimento, cycle: "MONTHLY",
+      customer: clienteId, billingType: forma, value: valor, nextDueDate: vencimento, cycle: ciclo,
       description: plano.nome, externalReference: user.id,
     });
     // Grava a assinatura já, para o acesso não esperar o webhook nem a consulta de 5 minutos.
     const agora = new Date().toISOString();
     await db.from("asaas_assinaturas").upsert({
-      asaas_id: sub.id, cliente_id: clienteId, valor: plano.valor, ciclo: "MONTHLY", status: sub.status || "ACTIVE",
+      asaas_id: sub.id, cliente_id: clienteId, valor, ciclo, status: sub.status || "ACTIVE",
       descricao: plano.nome, forma_pagamento: forma, proximo_vencimento: vencimento, criado_em: agora, atualizado_em: agora,
     }, { onConflict: "asaas_id" });
 
@@ -171,7 +182,7 @@ Deno.serve(async (req) => {
         await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: agora, atualizado_em: agora }).eq("asaas_id", sub.id);
         return resp({ erro: "Não foi possível iniciar o teste grátis. Tente de novo." }, 409);
       }
-      return resp({ ok: true, teste: true, teste_ate: testeAte, cobranca_em: vencimento, valor: plano.valor });
+      return resp({ ok: true, teste: true, teste_ate: testeAte, cobranca_em: vencimento, valor });
     }
 
     const pays = await asaas("GET", `/subscriptions/${sub.id}/payments`);

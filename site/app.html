@@ -489,22 +489,27 @@ function telaSemAcesso(){
   if (S.acesso.falta_pagar) return telaFaltaPagar();
   var vagas = S.acesso.fundador_vagas || 0, comTeste = !!S.acesso.teste_disponivel;
   var pre = new URLSearchParams(location.search).get('plano') || ler('plano-escolhido') || (vagas > 0 ? 'fundador' : 'essencial');
+  /* Anual: R$ 449, ou R$ 399 na promoção (mesmas datas de PROMO_ANUAL na função asaas-assinatura). */
+  var agora = Date.now(), promo = agora >= new Date('2027-01-04T00:00:00-03:00').getTime() && agora <= new Date('2027-01-24T23:59:59-03:00').getTime();
+  var anualTxt = promo ? 'R$ 399/ano <s class="muted" style="font-weight:400">R$ 449</s>' : 'R$ 449/ano';
   var P = [
-    ['fundador','Fundador','R$ 39,90','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
-    ['essencial','Essencial','R$ 49,90',(comTeste ? '<b style="color:var(--lime)">7 dias grátis.</b> ' : '')+'Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
-    ['acompanhado','Acompanhado','R$ 149','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
-    ['premium','Premium','R$ 349','Tudo do Acompanhado + videochamada mensal e correção por vídeo. Vaga por convite (10 por turma).', pre === 'premium']
+    ['fundador','Fundador','R$ 39,90/mês','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
+    ['essencial','Essencial','R$ 49,90/mês',(comTeste ? '<b style="color:var(--lime)">7 dias grátis.</b> ' : '')+'Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
+    ['anual','Anual',anualTxt,(promo ? '<b style="color:var(--lime)">Promoção até 24/01.</b> Sai a R$ 33,25 por mês: 4 meses grátis em relação ao mensal. ' : 'Sai a R$ 37,42 por mês: 3 meses grátis em relação ao mensal. ')+'Tudo do Essencial por 12 meses, pago uma vez.', true],
+    ['acompanhado','Acompanhado','R$ 149/mês','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
+    ['premium','Premium','R$ 349/mês','Tudo do Acompanhado + videochamada mensal e correção por vídeo. Vaga por convite (10 por turma).', pre === 'premium']
   ];
   var aviso = S.acesso.desafio_inicio ? '<div class="ok">Você está no <b>Desafio Sobe 21</b>. Seu acesso grátis abre em 04/01 e vai até 24/01. Se quiser começar antes, escolha um plano abaixo.</div>'
     : S.acesso.desafio_aberto ? '<div class="card"><h3>Desafio Sobe 21 · grátis</h3><p class="muted small">De 04 a 24 de janeiro, em casa e sem equipamento. Inscrições até 10/01.</p><button class="btn ghost" id="b-desafio">Quero participar</button></div>' : '';
   tela.innerHTML = '<h1>Seu degrau está <span class="hl">pronto</span></h1><p class="muted">Você começa no Degrau 1 · Base. Escolha o plano para liberar os treinos.</p>' + aviso
    + '<form id="f"><div class="card"><div class="opts">' + P.filter(function(p){ return p[4]; }).map(function(p){
-       return '<label class="opt" style="align-items:flex-start"><input type="radio" name="plano" value="'+p[0]+'"'+(p[0]===pre?' checked':'')+' style="margin-top:4px"><span><b>'+p[1]+' · '+p[2]+'/mês</b><br><span class="small muted">'+p[3]+'</span></span></label>'; }).join('')
+       return '<label class="opt" style="align-items:flex-start"><input type="radio" name="plano" value="'+p[0]+'"'+(p[0]===pre?' checked':'')+' style="margin-top:4px"><span><b>'+p[1]+' · '+p[2]+'</b><br><span class="small muted">'+p[3]+'</span></span></label>'; }).join('')
    + '</div></div><div class="card"><h3>Forma de pagamento</h3><div class="opts" style="margin-top:10px">'
-   + '<label class="opt"><input type="radio" name="forma" value="CREDIT_CARD" checked> Cartão de crédito <span class="small muted">· cobra sozinho todo mês</span></label>'
-   + '<label class="opt"><input type="radio" name="forma" value="PIX"> Pix <span class="small muted">· você recebe a cobrança todo mês</span></label></div>'
+   + '<label class="opt"><input type="radio" name="forma" value="CREDIT_CARD" checked> Cartão de crédito <span class="small muted">· cobra sozinho a cada renovação</span></label>'
+   + '<label class="opt"><input type="radio" name="forma" value="PIX"> Pix <span class="small muted">· você recebe a cobrança a cada renovação</span></label></div>'
    + '<label>CPF do titular<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>'
    + '<p class="small muted">O pagamento é feito na página segura do Asaas. Sem fidelidade: cancele quando quiser, pelo app. 7 dias de arrependimento com devolução integral.</p>'
+   + '<p class="small" id="nota-anual" hidden>No Anual, você paga uma vez e treina 12 meses. Se cancelar, a renovação é desligada e o acesso continua até o fim do ano pago.</p>'
    + '<p class="small" id="nota-teste" hidden>No Essencial, os <b>7 primeiros dias são grátis</b>: nada é cobrado hoje. A 1ª cobrança, de R$ 49,90, vence no 8º dia, e depois todo mês. Se cancelar antes, pelo app, não paga nada. Vale uma vez por pessoa.</p></div>'
    + '<div id="m"></div><button class="btn" id="b">Continuar para o pagamento →</button></form>'
    + '<p class="small muted" style="margin-top:12px">Já pagou? A liberação é automática em instantes. <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p><br><button class="btn ghost" id="sair">Sair</button>';
@@ -516,7 +521,7 @@ function telaSemAcesso(){
     if (r.error){ this.disabled = false; alert('Não foi possível agora: ' + r.error.message); return; }
     iniciar(); };
   function rotulo(){ var t = comTeste && tela.querySelector('[name=plano]:checked') && tela.querySelector('[name=plano]:checked').value === 'essencial';
-    $('#nota-teste').hidden = !t; return t ? 'Começar meus 7 dias grátis →' : 'Continuar para o pagamento →'; }
+    $('#nota-teste').hidden = !t; var ch = tela.querySelector('[name=plano]:checked'); $('#nota-anual').hidden = !(ch && ch.value === 'anual'); return t ? 'Começar meus 7 dias grátis →' : 'Continuar para o pagamento →'; }
   tela.querySelectorAll('[name=plano]').forEach(function(x){ x.onchange = function(){ $('#b').textContent = rotulo(); }; });
   $('#b').textContent = rotulo();
   $('#f').onsubmit = async function(e){
