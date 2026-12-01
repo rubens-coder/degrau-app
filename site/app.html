@@ -149,7 +149,10 @@ function telaEntrar(modo){
    +'<label>Senha<input name="senha" type="password" required minlength="8" autocomplete="'+(modo==='entrar'?'current-password':'new-password')+'"></label>'
    +'<div id="m"></div><button class="btn" type="submit">'+(modo==='entrar'?'Entrar':'Criar conta')+'</button></form>'
    +'<button class="btn ghost" id="troca">'+(modo==='entrar'?'Ainda não tenho conta':'Já tenho conta')+'</button>'
-   +'<p class="small muted" style="margin-top:14px;text-align:center"><a href="#" id="esqueci" style="color:var(--gray)">Esqueci a senha</a></p>';
+   +'<p class="small muted" style="margin-top:14px;text-align:center"><a href="#" id="esqueci" style="color:var(--gray)">Esqueci a senha</a></p>'
+   +'<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Cronômetro de rounds</h3><p class="small muted" style="margin:4px 0 12px">Boxe, Muay Thai, HIIT e circuito. Gongo, aviso dos 10 segundos e tela sempre ligada. Grátis, sem precisar de conta.</p>'
+   +'<button class="btn ghost" id="crono-livre">'+ic('tempo')+' Abrir o cronômetro</button></div>';
+  $('#crono-livre').onclick = function(){ telaCronometro(function(){ telaEntrar(modo); }); };
   $('#troca').onclick = function(){ telaEntrar(modo==='entrar'?'criar':'entrar'); };
   $('#esqueci').onclick = async function(e){ e.preventDefault();
     var em = prompt('Digite seu e-mail para receber o link de nova senha:'); if (!em) return;
@@ -499,7 +502,8 @@ function madeira(){ try { ligarSom(); var ac = CRONO.ac, t0 = ac.currentTime;
   [0, 0.18, 0.36].forEach(function(d){ var o = ac.createOscillator(), g = ac.createGain(), t = t0 + d; o.type = 'square'; o.frequency.value = 1150;
     o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07); o.start(t); o.stop(t + 0.08); }); } catch(e){} }
 function mmss(x){ x = Math.max(0, Math.round(x)); var m = Math.floor(x / 60), s = x % 60; return m ? m + ':' + String(s).padStart(2,'0') : s + ' s'; }
-function telaCronometro(){
+function telaCronometro(voltar){
+  if (typeof voltar !== 'function') voltar = null;
   var p = ler('crono-preset') || { rodadas: 5, trabalho: 180, pausa: 60, prep: 10 };
   var ATALHOS = [['Boxe · 3 min / 1 min', 5, 180, 60], ['Muay Thai · 3 min / 2 min', 5, 180, 120], ['Iniciante · 2 min / 1 min', 4, 120, 60], ['HIIT · 40 s / 20 s', 8, 40, 20], ['Tabata · 20 s / 10 s', 8, 20, 10], ['Circuito · 45 s / 15 s', 10, 45, 15]];
   tela.innerHTML = '<h1>Cronômetro de <span class="hl">rounds</span></h1><p class="muted">Para boxe, Muay Thai, HIIT e circuitos. Gongo no começo e no fim de cada round, aviso nos últimos 10 segundos, e a tela fica ligada.</p>'
@@ -520,7 +524,7 @@ function telaCronometro(){
   tela.querySelectorAll('[data-pausa]').forEach(function(b){ b.onclick = function(){ $('#c-p').value = b.dataset.pausa; resumo(); }; });
   ['#c-r', '#c-t', '#c-p'].forEach(function(q){ $(q).oninput = resumo; });
   resumo();
-  $('#c-volta').onclick = function(){ abrir(S.aba || 'hoje'); };
+  $('#c-volta').onclick = function(){ if (voltar) voltar(); else abrir(S.aba || 'hoje'); };
   $('#c-go').onclick = function(){ var cfg = cfgAtual(); guardar('crono-preset', cfg); iniciarCrono(cfg); };
 }
 async function iniciarCrono(cfg){
