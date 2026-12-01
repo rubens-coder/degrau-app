@@ -1,0 +1,56 @@
+# DEGRAU · idiomas do site em sintonia.
+# Roda em todo PR que mexe no site. Se algo não bater, o PR fica com a checagem vermelha
+# e a mensagem diz qual arquivo e o que falta.
+name: Idiomas em sintonia
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - 'site/**'
+      - 'scripts/checar_idiomas.mjs'
+      - '.github/workflows/idiomas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  idiomas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Mesma estrutura, preços, números e seletor em todos os idiomas
+        run: node scripts/checar_idiomas.mjs
+
+      # Texto mudado no português precisa ir para as traduções no mesmo PR.
+      # Exceção: mudança que só vale para o português (ex.: aviso de pagamento por Pix).
+      # Nesse caso, coloque a etiqueta "só português" no PR.
+      - name: Mudança no português chegou às traduções
+        if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'só português')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          idiomas=$(grep -o '<span class="langs"[^>]*>.*</span>' site/index.html | head -1 | grep -o 'hreflang="[a-z]*"' | cut -d'"' -f2 | grep -v '^pt$')
+          mudou=$(git diff --name-only "$BASE" "$HEAD" -- site)
+          falhou=0
+          for pag in index lista; do
+            if echo "$mudou" | grep -qx "site/$pag.html"; then
+              for l in $idiomas; do
+                if ! echo "$mudou" | grep -qx "site/$l/$pag.html"; then
+                  echo "::error file=site/$l/$pag.html::site/$pag.html mudou neste PR, mas site/$l/$pag.html não. Leve a mudança para o $l ou, se ela só vale para o português, coloque a etiqueta 'só português' no PR."
+                  falhou=1
+                fi
+              done
+            fi
+          done
+          [ $falhou -eq 0 ] && echo "Mudanças no português acompanhadas pelas traduções."
+          exit $falhou
