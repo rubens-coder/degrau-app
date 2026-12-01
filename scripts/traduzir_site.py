@@ -1,6 +1,10 @@
 """Gera as versões em inglês, francês e alemão do site (site/en, site/fr, site/de)
 a partir de site/index.html e site/lista.html. Rode sempre que mudar o texto em português.
-Uso: python3 scripts/traduzir_site.py"""
+Uso: python3 scripts/traduzir_site.py
+
+ATENÇÃO (01/12/2026): esta lista está atrás das páginas traduzidas, que receberam ajustes à mão e ganharam
+espanhol e italiano. Rodar o script hoje desfaz essas traduções. Antes de rodar, atualize a lista T e os idiomas,
+e confira com `node scripts/checar_idiomas.mjs` e `git diff`."""
 import os, re
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -13,7 +17,7 @@ T = [
  "Online training by subscription, wherever you are: at home, at the gym, in a hotel or in the park. A plan for your level that changes every 4 weeks. Opening on 12 December, 9 a.m. (Brasília).",
  "Entraînement en ligne par abonnement, où que vous soyez : à la maison, à la salle, à l'hôtel ou au parc. Un programme à votre niveau qui change toutes les 4 semaines. Ouverture le 12 décembre à 9 h (heure de Brasília).",
  "Online-Training im Abo, wo immer du bist: zu Hause, im Fitnessstudio, im Hotel oder im Park. Ein Plan für dein Level, der sich alle 4 Wochen ändert. Start am 12. Dezember um 9 Uhr (Brasília-Zeit)."),
-("DEGRAU · um por vez.", "DEGRAU · one step at a time.", "DEGRAU · une marche à la fois.", "DEGRAU · Stufe für Stufe."),
+("DEGRAU · Treino que sobe com você.", "DEGRAU · Training that steps up with you.", "DEGRAU · L'entraînement qui monte avec vous.", "DEGRAU · Training, das mit dir aufsteigt."),
 ("Treino online que sobe com você. Abertura em 12/12, às 9h.", "Online training that steps up with you. Opening on 12 December.", "L'entraînement en ligne qui monte avec vous. Ouverture le 12 décembre.", "Online-Training, das mit dir aufsteigt. Start am 12. Dezember."),
 ("Entrar na lista", "Join the list", "Rejoindre la liste", "Auf die Liste"),
 ("Abertura · sábado, 12/12, às 9h", "Opening · Saturday, 12 December, 9 a.m.", "Ouverture · samedi 12 décembre, 9 h", "Start · Samstag, 12. Dezember, 9 Uhr"),
@@ -24,7 +28,7 @@ T = [
  "Online training by subscription, wherever you are: at home, at the gym, in a hotel or in the park. You start at your level and, every 4 weeks, you climb one step.",
  "Entraînement en ligne par abonnement, où que vous soyez : à la maison, à la salle, à l'hôtel ou au parc. Vous commencez à votre niveau et, toutes les 4 semaines, vous montez d'une marche.",
  "Online-Training im Abo, wo immer du bist: zu Hause, im Studio, im Hotel oder im Park. Du startest auf deinem Level und steigst alle 4 Wochen eine Stufe höher."),
-("Um por vez.", "One step at a time.", "Une marche à la fois.", "Stufe für Stufe."),
+("Treino que sobe com você.", "Training that steps up with you.", "L'entraînement qui monte avec vous.", "Training, das mit dir aufsteigt."),
 ("Quero entrar na lista de fundadores →", "Join the founders list →", "Rejoindre la liste des fondateurs →", "Auf die Gründerliste →"),
 ("Como funciona", "How it works", "Comment ça marche", "So funktioniert's"),
 ("20 a 45 min", "20 to 45 min", "20 à 45 min", "20 bis 45 Min."),

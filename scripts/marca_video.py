@@ -39,7 +39,7 @@ def overlay_reels(W, H, titulo, apoio, path):
     for i, l in enumerate(linhas):
         d.text((70, y + i * 100), l, font=ft, fill=LIME if i == len(linhas) - 1 else OFF)
     d.text((70, y + len(linhas) * 100 + 45), apoio, font=fnt("Inter-SemiBold.otf", 42), fill=OFF)
-    d.text((70, H - 150), "degrau.fit · um por vez.", font=fnt("Inter-SemiBold.otf", 38), fill=GRAY)
+    d.text((70, H - 150), "degrau.fit · Treino que sobe com você.", font=fnt("Inter-SemiBold.otf", 38), fill=GRAY)
     d.rectangle([0, H - 14, W, H], fill=LIME + (255,))
     im.save(path)
 
@@ -58,7 +58,7 @@ def cartao_final(W, H, path):
     barras(d, (W - w) / 2, H * 0.30, h, [OFF, OFF, LIME])
     f = fnt("InterDisplay-Black.otf", 140)
     d.text((W / 2, H * 0.30 + h + 110), "DEGRAU", font=f, fill=OFF, anchor="mm")
-    d.text((W / 2, H * 0.30 + h + 220), "um por vez.", font=fnt("InterDisplay-ExtraBold.otf", 56), fill=LIME, anchor="mm")
+    d.text((W / 2, H * 0.30 + h + 220), "Treino que sobe com você.", font=fnt("InterDisplay-ExtraBold.otf", 56), fill=LIME, anchor="mm")
     d.text((W / 2, H * 0.74), "degrau.fit · @degrau.fit", font=fnt("Inter-SemiBold.otf", 46), fill=OFF, anchor="mm")
     d.text((W / 2, H * 0.74 + 70), "Resp. técnico CREF3/SC 009244", font=fnt("Inter-Medium.otf", 36), fill=GRAY, anchor="mm")
     im.save(path)

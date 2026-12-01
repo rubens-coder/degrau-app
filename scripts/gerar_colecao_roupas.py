@@ -49,7 +49,6 @@ def legging(d, W, H):
     # três faixas refletivas subindo pela lateral (degraus)
     for i, (y0, y1) in enumerate([(70, 88), (52, 76), (30, 62)]):
         d.line([ox + (27 - i * 0.6) * k, oy + y1 * k, ox + (25.5 - i * 0.6) * k, oy + y0 * k], fill=LIME, width=int(2.2 * k))
-    d.text((ox + 64 * k, oy + 4.5 * k), "um por vez.", font=fnt("Inter-SemiBold.otf", int(2.4 * k)), fill=GRAY, anchor="mm")
 
 def top(d, W, H):
     k, ox, oy = 7 * S, W / 2 - 50 * 7 * S, 300 * S

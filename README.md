@@ -1,4 +1,4 @@
-# DEGRAU · um por vez.
+# DEGRAU · Treino que sobe com você.
 
 Treino online por assinatura: planilha do seu nível, em casa ou na academia, que muda a cada 4 semanas.
 

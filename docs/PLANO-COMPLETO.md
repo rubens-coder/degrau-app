@@ -7,7 +7,7 @@ Versão 1 · 28/11/2026 · Responsável técnico: Eduardo Geremias Lopes, CREF3/
 ---
 
 ## Resumo em 6 linhas
-1. **Marca:** DEGRAU, com a assinatura "um por vez".
+1. **Marca:** DEGRAU, com o slogan "Treino que sobe com você.".
 2. **Empresa:** abrir a PJ agora (ME no Simples Nacional), em paralelo com o resto. Enquanto o CNPJ não sai, o trabalho anda com o CPF.
 3. **App:** um app web que se instala pela tela do celular, pronto em cerca de 5 semanas. Play Store e App Store entram depois, com as contas da PJ.
 4. **Instagram:** começa em **07/12/2026**. O desafio grátis começa em **04/01/2027**, aproveitando o "ano novo, vida nova". As vendas e a turma de fundadores abrem em **12/12/2026, às 9h** (decisão do Rubens em 30/11/2026).
@@ -36,8 +36,8 @@ Versão 1 · 28/11/2026 · Responsável técnico: Eduardo Geremias Lopes, CREF3/
 
 ### 2.1 Nome: **DEGRAU**
 - **Por quê:** o produto é a evolução por níveis. Cada ciclo de 4 semanas é um degrau. A palavra é simples, em português, fácil de falar e de lembrar.
-- **Assinatura da marca:** **DEGRAU · um por vez.** (decidido em 28/11: o nome já diz "degrau", então o lema não repete a palavra). Uso: logo com a assinatura embaixo, hashtag **#UmPorVez**, nome de campanhas. Domínios umporvez.com e umporvez.app também estão livres e podem ser comprados como proteção, apontando para o site.
-- **Frase de apoio:** *Treino que sobe com você.*
+- **Slogan da marca:** **Treino que sobe com você.** (decisão do Rubens em 01/12/2026, no lugar de "DEGRAU · um por vez.", que valia desde 28/11). Uso: logo com o slogan embaixo e nome de campanhas. **Na camiseta não vai slogan**, só o símbolo e o nome DEGRAU.
+- **Aguardam decisão do Rubens:** a hashtag **#UmPorVez** (manter, trocar ou aposentar) e os domínios umporvez.com e umporvez.app, que estavam previstos como proteção.
 - **Níveis com nome próprio (gera vontade de subir):** Degrau 1 Base · Degrau 2 Ritmo · Degrau 3 Força · Degrau 4 Performance · Degrau 5 Topo.
 - **Nome da comunidade:** "quem sobe".
 
