@@ -9,7 +9,7 @@ A roupa da DEGRAU segue a mesma lógica do treino: **você sobe um degrau por ve
 ## 2. As peças
 | # | Peça | Público | Tecido sugerido | Detalhe de marca | Preço de venda | Custo estimado* |
 |---|---|---|---|---|---|---|
-| 01 | **Camiseta Base** dry-fit | unissex | poliamida + elastano, secagem rápida | símbolo no peito esquerdo (lado do coração); sem slogan (decisão do Rubens em 01/12/2026: a camiseta leva só o símbolo e o nome DEGRAU) | R$ 99 | R$ 28 a 38 |
+| 01 | **Camiseta Base** dry-fit | unissex | poliamida + elastano, secagem rápida | símbolo no peito esquerdo (lado do coração); sem assinatura (decisão do Rubens em 01/12/2026: a camiseta leva só o símbolo e o nome DEGRAU) | R$ 99 | R$ 28 a 38 |
 | 02 | **Legging Degraus** cintura alta | feminino | poliamida + elastano compressão média, não transparente | 3 faixas refletivas verde-limão subindo pela lateral | R$ 179 | R$ 50 a 65 |
 | 03 | **Top Base** médio impacto | feminino | poliamida + elastano, bojo removível | faixa verde-limão no elástico, símbolo no centro | R$ 129 | R$ 32 a 42 |
 | 04 | **Short 2 em 1** | masculino | tactel leve + bermuda de compressão interna | cordão e vivo verde-limão, símbolo na barra | R$ 149 | R$ 40 a 52 |

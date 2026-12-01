@@ -2,19 +2,15 @@
 
 > **Decisão de 29/11/2026:** crescer em etapas. Agora é a **Etapa 1 (lançamento B2C em 12/12)**. As novas receitas (DEGRAU Pro, academias parceiras, corporativo) entram depois, conforme o negócio andar; ver `docs/NOVAS-RECEITAS-2027.md`.
 
-## Slogan novo "Treino que sobe com você." (decisão do Rubens em 01/12/2026) · aguarda o Rubens
-O site, os documentos e os geradores de arte já usam o slogan novo. Ficou de propósito com o texto antigo, até o Rubens decidir:
-- [ ] **Hashtag #UmPorVez**: manter, trocar ou aposentar. Ela está nas legendas do calendário (`scripts/gerar_pagina_conteudo.py`, `site/conteudo/index.html` e `docs/conteudo/`) e num slide do carrossel do Desafio (`scripts/gerar_2112_0301.py`).
-- [ ] **Artes e vídeos já prontos** (`site/conteudo/img`, os `.mp4` e os `.zip`): regerar tudo com o slogan novo ou deixar como está e só as novas saírem com ele. Enquanto isso, três artes com o slogan antigo no título seguem como estão, junto com as legendas: "DEGRAU. Um por vez." (`01-manifesto-5`), "Em breve" (`09-em-breve`, agendada para 10/12) e "2027, um por vez." (carrossel de ano novo).
-- [ ] **"Um degrau por vez."** como frase de texto: descrição curta da ficha da Google Play (`docs/loja/play/ficha-pt-BR.md`), descrição de compartilhamento de `site/app.html`, `lista.html`, `termos.html` e `privacidade.html`, legendas e e-book. Não é a assinatura antiga, mas vale decidir se muda.
-- [ ] **DEGRAU Cuida**: a assinatura "Cuidar antes. Um degrau por vez." foi aprovada em 29/11. Confirmar se continua.
-- [ ] **Legging Degraus**: o desenho tinha "um por vez." no cós e ficou sem texto. Confirmar se o cós leva alguma coisa.
-- [ ] **Domínios umporvez.com e umporvez.app**: ainda vale comprar como proteção?
-- [ ] **`scripts/traduzir_site.py` está desatualizado**: rodar hoje desfaz traduções feitas à mão e tira espanhol e italiano do seletor. A troca do slogan foi feita direto nas páginas traduzidas. Atualizar o script ou aposentar.
+## Assinaturas da marca (decisão do Rubens em 01/12/2026)
+A marca tem duas assinaturas, usadas de forma alternada: **"Treino que sobe com você."** e **"um por vez."**. A hashtag #UmPorVez continua. A camiseta não leva nenhuma das duas, só o símbolo e o nome DEGRAU.
+- Onde está cada uma hoje: no site, o título e o fecho usam "Treino que sobe com você." e o parágrafo do topo fecha com "Um por vez."; nas artes novas o rodapé sai com "Treino que sobe com você."; as artes e os vídeos já prontos seguem com "um por vez.".
+- [ ] **Logo em vetor com "um por vez."**: a pasta `site/conteudo/marca/dtf/vetor/` só tem a versão com "Treino que sobe com você." (`*-slogan_*`). Gerar também a versão com "um por vez.", se for usar em impressão.
+- [ ] **`scripts/traduzir_site.py` está desatualizado**: rodar hoje desfaz traduções feitas à mão e tira espanhol e italiano do seletor. A troca foi feita direto nas páginas traduzidas. Atualizar o script ou aposentar.
 
 ## Canva (pasta "DEGRAU – Kit visual") · atualizar quando houver créditos de IA
-- [ ] **Guia de marca**: trocar o lema antigo pelo slogan **"Treino que sobe com você."** (capa e slide do logo). Decisão do Rubens em 01/12/2026.
-- [ ] **Logo**: incluir o slogan "Treino que sobe com você." embaixo do nome. Os arquivos em vetor estão em `site/conteudo/marca/dtf/vetor/` (`*-slogan_*`).
+- [ ] **Guia de marca**: trocar o lema "Um degrau por vez." pelas duas assinaturas, **"Treino que sobe com você."** e **"um por vez."** (capa e slide do logo).
+- [ ] **Logo**: incluir a assinatura embaixo do nome ("Treino que sobe com você." ou "um por vez."). Os arquivos com a primeira em vetor estão em `site/conteudo/marca/dtf/vetor/` (`*-slogan_*`).
 - [ ] **Guia de marca**: incluir "onde você estiver: casa, academia, hotel, parque" no conceito.
 - [ ] **6 modelos de post**: trocar "Casa ou academia" por "Casa, academia ou hotel" e a data do desafio/abertura (abertura 12/12 às 9h; desafio 04/01).
 - [ ] **Carrossel "5 erros"**: conferir data e chamada final.

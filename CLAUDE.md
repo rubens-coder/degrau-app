@@ -1,6 +1,6 @@
 # DEGRAU · treino online por assinatura
 
-Treino que sobe com você. Responda sempre em português do Brasil, com linguagem simples.
+Treino que sobe com você, um por vez. Responda sempre em português do Brasil, com linguagem simples.
 
 ## Onde está cada coisa
 - `site/` · site público estático (degrau.fit), publicado no projeto Vercel `degrau-site`.

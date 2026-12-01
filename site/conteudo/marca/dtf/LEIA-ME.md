@@ -33,7 +33,7 @@ Cores da marca: verde-limão `#C8F135`, grafite `#15171C`, off-white `#F5F5F0`.
 
 Na frente, o topo da arte fica de 7 a 9 cm abaixo da gola. No peito esquerdo, o centro da arte fica uns 9 cm abaixo do ombro e 10 cm para o lado do centro da camiseta. Para tamanho P e infantil, reduza a arte grande para 22 a 24 cm.
 
-O slogan da marca é **"Treino que sobe com você."** (decisão do Rubens em 01/12/2026, no lugar de "um por vez."). **Na camiseta não vai slogan**, só o símbolo e o nome DEGRAU (decisão do Rubens em 01/12/2026). O slogan existe em vetor (`slogan_*` e `*-slogan_*`) para outros usos.
+A marca tem duas assinaturas, usadas de forma alternada: **"Treino que sobe com você."** e **"um por vez."** (decisão do Rubens em 01/12/2026). Os vetores desta pasta trazem a primeira. **Na camiseta não vai slogan**, só o símbolo e o nome DEGRAU (decisão do Rubens em 01/12/2026). O slogan existe em vetor (`slogan_*` e `*-slogan_*`) para outros usos.
 
 ## Garrafa térmica e brindes
 

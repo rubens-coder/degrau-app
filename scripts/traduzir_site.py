@@ -29,6 +29,7 @@ T = [
  "Entraînement en ligne par abonnement, où que vous soyez : à la maison, à la salle, à l'hôtel ou au parc. Vous commencez à votre niveau et, toutes les 4 semaines, vous montez d'une marche.",
  "Online-Training im Abo, wo immer du bist: zu Hause, im Studio, im Hotel oder im Park. Du startest auf deinem Level und steigst alle 4 Wochen eine Stufe höher."),
 ("Treino que sobe com você.", "Training that steps up with you.", "L'entraînement qui monte avec vous.", "Training, das mit dir aufsteigt."),
+("Um por vez.", "One step at a time.", "Une marche à la fois.", "Stufe für Stufe."),
 ("Quero entrar na lista de fundadores →", "Join the founders list →", "Rejoindre la liste des fondateurs →", "Auf die Gründerliste →"),
 ("Como funciona", "How it works", "Comment ça marche", "So funktioniert's"),
 ("20 a 45 min", "20 to 45 min", "20 à 45 min", "20 bis 45 Min."),
