@@ -103,6 +103,7 @@ nav.tabs button.on{color:var(--lime)}
   <div class="logo"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>DEGRAU</div>
   <span class="pill" id="pill" hidden></span>
 </div>
+<div class="wrap" id="aviso-teste" hidden style="padding-bottom:0"></div>
 <main class="wrap" id="tela"><p class="muted">Carregando…</p></main>
 <nav class="tabs" id="tabs" hidden><div class="in">
   <button data-t="hoje"><span class="ico" data-ic="hoje"></span>Hoje</button>
@@ -418,12 +419,12 @@ async function telaCheckin(){
 /* ---------------- CONTA ---------------- */
 function telaConta(){
   var a = S.aluno;
-  var plano = a.plano === 'presencial' ? 'Presencial (com o seu treinador)' : S.acesso.assinatura ? 'Assinatura ativa' : S.acesso.cortesia ? 'Cortesia' : S.acesso.equipe ? 'Equipe DEGRAU' : 'Sem assinatura';
+  var plano = a.plano === 'presencial' ? 'Presencial (com o seu treinador)' : S.acesso.em_teste ? 'Teste grátis (7 dias)' : S.acesso.assinatura ? 'Assinatura ativa' : S.acesso.cortesia ? 'Cortesia' : S.acesso.equipe ? 'Equipe DEGRAU' : 'Sem assinatura';
   tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
    + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
    + '<div class="card"><h3>Equipamento em casa</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" data-eq="halter"'+((a.equipamentos_casa||[]).indexOf('halter')>=0?' checked':'')+'> Halter ou kettlebell</label><label class="opt"><input type="checkbox" data-eq="elastico"'+((a.equipamentos_casa||[]).indexOf('elastico')>=0?' checked':'')+'> Elástico (faixa ou com alças)</label></div><p class="small muted" id="m-eq" style="margin-top:8px">No treino de casa, o app usa a versão do exercício com o que você tem, quando ela existe.</p></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
-   + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div><div class="row"><span>Próximo vencimento</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
+   + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div>'+(S.acesso.em_teste && !S.acesso.teste_cancelado ? '<div class="row"><span>Teste grátis até</span><span>'+fmt(S.acesso.teste_ate)+'</span></div>' : '')+'<div class="row"><span>'+(S.acesso.em_teste ? '1ª cobrança' : 'Próximo vencimento')+'</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o botão "Cancelar assinatura" aqui nesta tela: é um clique, e o acesso continua até o fim do período já pago.</p></div>'
    + '<button class="btn ghost" id="b-crono2">'+ic('tempo')+' Cronômetro de rounds e intervalos</button><br>'
    + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
@@ -435,9 +436,49 @@ function telaConta(){
     S.aluno.equipamentos_casa = lista; $('#m-eq').textContent = 'Salvo. Vale a partir do próximo treino de casa.'; }; });
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
   var bc = $('#cancelar'); if (bc) bc.onclick = async function(){
-    if (!confirm('Cancelar a assinatura? Seu acesso continua até o fim do período já pago. Se você for fundador, perde o preço de fundador.')) return;
+    if (!confirm(S.acesso.em_teste ? 'Cancelar a assinatura? Nada será cobrado, e seu acesso continua até o fim do teste grátis.' : 'Cancelar a assinatura? Seu acesso continua até o fim do período já pago. Se você for fundador, perde o preço de fundador.')) return;
     bc.disabled = true; var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'cancelar' } });
-    alert(r.error ? 'Não conseguimos cancelar agora. Fale com a gente no Instagram @degrau.fit.' : 'Assinatura cancelada. Seu acesso continua até o fim do período já pago. Obrigado por ter subido com a gente!'); iniciar(); };
+    alert(r.error ? 'Não conseguimos cancelar agora. Fale com a gente no Instagram @degrau.fit.' : (S.acesso.em_teste ? 'Assinatura cancelada. Nada será cobrado, e seu acesso continua até o fim do teste grátis.' : 'Assinatura cancelada. Seu acesso continua até o fim do período já pago. Obrigado por ter subido com a gente!')); iniciar(); };
+}
+
+/* ---------------- TESTE GRÁTIS DE 7 DIAS ---------------- */
+function reais(v){ return 'R$ ' + Number(v).toFixed(2).replace('.',','); }
+async function abrirFatura(b){
+  var txt = b.textContent; b.disabled = true; b.textContent = 'Abrindo o pagamento…';
+  var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'fatura' } });
+  if (r.error || !r.data || !r.data.url){ b.disabled = false; b.textContent = txt; alert('Não foi possível abrir o pagamento agora. Tente de novo em instantes.'); return; }
+  location.href = r.data.url;
+}
+/* Faixa no topo durante o teste: a data e o valor da cobrança ficam à vista desde o 1º dia; a partir do 5º dia vira lembrete. */
+function avisoTeste(){
+  var el = $('#aviso-teste'), ac = S.acesso || {};
+  if (!ac.em_teste){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  if (ac.teste_cancelado){ el.innerHTML = '<div class="card" style="margin:0"><p class="small muted" style="margin:0">Teste grátis até <b>'+fmt(ac.teste_ate)+'</b>. Você cancelou a assinatura: nada será cobrado e o acesso termina nesse dia.</p></div>'; return; }
+  var lembrete = (ac.teste_dia || 1) >= 5;
+  el.innerHTML = '<div class="'+(lembrete ? 'ok' : 'card')+'" style="margin:0">'
+    + (lembrete ? '<b>Seu teste grátis termina em '+fmt(ac.teste_ate)+'.</b><br>' : '')
+    + '<span class="small'+(lembrete ? '' : ' muted')+'">'+(lembrete ? '' : 'Teste grátis até <b>'+fmt(ac.teste_ate)+'</b>. ')
+    + 'A 1ª cobrança, de '+reais(ac.valor)+', vence em <b>'+fmt(ac.teste_cobranca)+'</b>. Para não ser cobrado, cancele até '+fmt(ac.teste_ate)+' na aba Conta: é um clique.</span>'
+    + (lembrete ? '<br><button class="btn" id="t-pagar" style="margin-top:10px">Pagar agora e continuar</button>' : '') + '</div>';
+  if ($('#t-pagar')) $('#t-pagar').onclick = function(){ abrirFatura(this); };
+}
+/* Tem assinatura, mas o teste acabou ou a cobrança está em aberto. */
+function telaFaltaPagar(){
+  var ac = S.acesso;
+  tela.innerHTML = '<h1>Falta o <span class="hl">pagamento</span></h1>'
+   + '<div class="card"><p style="margin-top:0">Seu acesso está em pausa até a confirmação do pagamento de <b>'+esc(ac.descricao || 'sua assinatura')+'</b> ('+reais(ac.valor)+' por mês).</p>'
+   + '<p class="small muted">O pagamento é feito na página segura do Asaas, no cartão ou por Pix. A liberação é automática em instantes.</p></div>'
+   + '<button class="btn" id="fp-pagar">Pagar agora →</button>'
+   + '<p class="small muted" style="margin-top:12px">Já pagou? <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p>'
+   + '<br><button class="btn ghost" id="fp-cancelar">Cancelar assinatura</button><br><button class="btn ghost" id="sair">Sair</button>';
+  $('#fp-pagar').onclick = function(){ abrirFatura(this); };
+  $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
+  $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+  $('#fp-cancelar').onclick = async function(){
+    if (!confirm('Cancelar a assinatura? Nenhuma cobrança nova será feita.')) return;
+    this.disabled = true; var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'cancelar' } });
+    alert(r.error ? 'Não conseguimos cancelar agora. Fale com a gente no Instagram @degrau.fit.' : 'Assinatura cancelada. Nada mais será cobrado.'); iniciar(); };
 }
 
 /* ---------------- SEM ACESSO / AGUARDANDO MÉDICO ---------------- */
@@ -445,11 +486,12 @@ function telaSemAcesso(){
   $('#tabs').hidden = true;
   if (S.aluno.pede_presencial){ tela.innerHTML = '<h1>Quase <span class="hl">lá</span></h1><div class="card"><p>Recebemos seu cadastro como <b>aluno presencial</b>'+(S.aluno.treinador_informado ? ' do(a) '+esc(S.aluno.treinador_informado) : '')+'.</p><br><p class="muted small">A equipe confere e libera seu acesso. Você recebe o aviso e é só abrir o app de novo.</p></div><button class="btn ghost" id="rec">Verificar de novo</button><br><button class="btn ghost" id="sair">Sair</button>';
     $('#rec').onclick = function(){ iniciar(); }; $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); }; return; }
-  var vagas = S.acesso.fundador_vagas || 0;
+  if (S.acesso.falta_pagar) return telaFaltaPagar();
+  var vagas = S.acesso.fundador_vagas || 0, comTeste = !!S.acesso.teste_disponivel;
   var pre = new URLSearchParams(location.search).get('plano') || ler('plano-escolhido') || (vagas > 0 ? 'fundador' : 'essencial');
   var P = [
     ['fundador','Fundador','R$ 39,90','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
-    ['essencial','Essencial','R$ 49,90','Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
+    ['essencial','Essencial','R$ 49,90',(comTeste ? '<b style="color:var(--lime)">7 dias grátis.</b> ' : '')+'Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
     ['acompanhado','Acompanhado','R$ 149','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
     ['premium','Premium','R$ 349','Tudo do Acompanhado + videochamada mensal e correção por vídeo. Vaga por convite (10 por turma).', pre === 'premium']
   ];
@@ -462,7 +504,8 @@ function telaSemAcesso(){
    + '<label class="opt"><input type="radio" name="forma" value="CREDIT_CARD" checked> Cartão de crédito <span class="small muted">· cobra sozinho todo mês</span></label>'
    + '<label class="opt"><input type="radio" name="forma" value="PIX"> Pix <span class="small muted">· você recebe a cobrança todo mês</span></label></div>'
    + '<label>CPF do titular<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>'
-   + '<p class="small muted">O pagamento é feito na página segura do Asaas. Sem fidelidade: cancele quando quiser, pelo app. 7 dias de arrependimento com devolução integral.</p></div>'
+   + '<p class="small muted">O pagamento é feito na página segura do Asaas. Sem fidelidade: cancele quando quiser, pelo app. 7 dias de arrependimento com devolução integral.</p>'
+   + '<p class="small" id="nota-teste" hidden>No Essencial, os <b>7 primeiros dias são grátis</b>: nada é cobrado hoje. A 1ª cobrança, de R$ 49,90, vence no 8º dia, e depois todo mês. Se cancelar antes, pelo app, não paga nada. Vale uma vez por pessoa.</p></div>'
    + '<div id="m"></div><button class="btn" id="b">Continuar para o pagamento →</button></form>'
    + '<p class="small muted" style="margin-top:12px">Já pagou? A liberação é automática em instantes. <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
@@ -472,13 +515,18 @@ function telaSemAcesso(){
     var r = await sb.from('alunos').update({ quer_desafio:true }).eq('user_id', S.user.id);
     if (r.error){ this.disabled = false; alert('Não foi possível agora: ' + r.error.message); return; }
     iniciar(); };
+  function rotulo(){ var t = comTeste && tela.querySelector('[name=plano]:checked') && tela.querySelector('[name=plano]:checked').value === 'essencial';
+    $('#nota-teste').hidden = !t; return t ? 'Começar meus 7 dias grátis →' : 'Continuar para o pagamento →'; }
+  tela.querySelectorAll('[name=plano]').forEach(function(x){ x.onchange = function(){ $('#b').textContent = rotulo(); }; });
+  $('#b').textContent = rotulo();
   $('#f').onsubmit = async function(e){
     e.preventDefault(); var d = new FormData(e.target), m = $('#m'), b = $('#b');
     guardar('plano-escolhido', d.get('plano'));
-    b.disabled = true; b.textContent = 'Gerando o pagamento…'; m.innerHTML = '';
+    b.disabled = true; b.textContent = 'Um instante…'; m.innerHTML = '';
     var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'assinar', plano:d.get('plano'), forma:d.get('forma'), cpf:d.get('cpf') } });
     var erro = r.error ? ((r.data && r.data.erro) || (r.error.context && (await r.error.context.json().catch(function(){ return {}; })).erro) || 'Não foi possível gerar o pagamento agora.') : (r.data && r.data.erro);
-    if (erro){ m.innerHTML = '<div class="err">'+esc(erro)+'</div>'; b.disabled = false; b.textContent = 'Continuar para o pagamento →'; return; }
+    if (erro){ m.innerHTML = '<div class="err">'+esc(erro)+'</div>'; b.disabled = false; b.textContent = rotulo(); return; }
+    if (r.data.teste) return iniciar();   /* teste grátis: nada a pagar agora, o acesso já está liberado */
     location.href = r.data.url;
   };
 }
@@ -640,6 +688,7 @@ function abrir(t){
 document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick = function(){ abrir(b.dataset.t); }; });
 
 async function iniciar(){
+  $('#aviso-teste').hidden = true;
   var s = (await sb.auth.getSession()).data.session;
   if (!s) return telaEntrar('entrar');
   S.user = s.user;
@@ -656,6 +705,7 @@ async function iniciar(){
   if (!S.acesso.liberado && S.aluno.plano !== 'presencial') return telaSemAcesso();
   if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; });
     var tq = await sb.from('trocas_equipamento').select('*'); S.trocas = tq.error ? [] : (tq.data || []); }
+  avisoTeste();
   abrir(S.aba || 'hoje');
 }
 sb.auth.onAuthStateChange(function(ev){ if (ev === 'SIGNED_OUT') { S = { ex:{}, trocas:[], aba:'hoje' }; } if (ev === 'PASSWORD_RECOVERY') { RECUPERANDO = true; iniciar(); } });

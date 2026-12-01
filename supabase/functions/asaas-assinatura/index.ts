@@ -2,6 +2,9 @@
 // Chamada pelo app (aluno logado). Ações:
 //   assinar  → cria/reaproveita o cliente no Asaas (externalReference = user_id), cria a assinatura
 //              e devolve o link da 1ª fatura (página segura do Asaas: cartão ou Pix).
+//              No Essencial, quem nunca testou ganha 7 dias grátis: a 1ª cobrança vence no 8º dia,
+//              o acesso libera na hora e nada é cobrado agora (devolve { teste: true, teste_ate }).
+//   fatura   → devolve o link da cobrança em aberto da assinatura ativa (para pagar antes ou depois do teste).
 //   cancelar → cancela a assinatura ativa do próprio aluno (cancelamento em um clique).
 // Segredos: ASAAS_API_KEY, ASAAS_BASE_URL (opcional; padrão sandbox).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -11,6 +14,10 @@ const BASE = (Deno.env.get("ASAAS_BASE_URL") || "https://api-sandbox.asaas.com/v
 const KEY = Deno.env.get("ASAAS_API_KEY") || "";
 // Vendas abrem no lançamento; equipe pode testar antes.
 const ABERTURA = new Date("2026-12-12T09:00:00-03:00").getTime();
+
+// Teste grátis: só nestes planos, uma vez por conta e por CPF.
+const TESTE_DIAS = 7;
+const TESTE_PLANOS = ["essencial"];
 
 const PLANOS: Record<string, { valor: number; nome: string }> = {
   fundador:    { valor: 39.90,  nome: "DEGRAU Essencial · Fundador" },
@@ -36,6 +43,15 @@ async function asaas(method: string, path: string, body?: unknown) {
   return j;
 }
 
+async function sha256(texto: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+// Data de hoje no horário de Brasília, somando dias.
+function diaBR(mais = 0) {
+  return new Date(Date.now() - 3 * 3600e3 + mais * 86400e3).toISOString().slice(0, 10);
+}
+
 function cpfValido(c: string) {
   if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
   for (const k of [9, 10]) {
@@ -57,7 +73,7 @@ Deno.serve(async (req) => {
 
   let body: Record<string, any> = {};
   try { body = await req.json(); } catch { /* vazio */ }
-  const { data: aluno } = await db.from("alunos").select("nome,email,whatsapp").eq("user_id", user.id).maybeSingle();
+  const { data: aluno } = await db.from("alunos").select("nome,email,whatsapp,quer_desafio").eq("user_id", user.id).maybeSingle();
   const { data: gest } = await db.from("gestores").select("papel").eq("user_id", user.id).maybeSingle();
 
   try {
@@ -72,6 +88,21 @@ Deno.serve(async (req) => {
         await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: new Date().toISOString(), atualizado_em: new Date().toISOString() }).eq("asaas_id", s.asaas_id);
       }
       return resp({ ok: true, canceladas: (subs || []).length });
+    }
+
+    // ---- fatura: link da cobrança em aberto ----
+    if (body.acao === "fatura") {
+      const { data: cli } = await db.from("asaas_clientes").select("asaas_id").eq("user_id", user.id);
+      const ids = (cli || []).map((c) => c.asaas_id);
+      if (!ids.length) return resp({ erro: "Nenhuma assinatura encontrada." }, 404);
+      const { data: sub } = await db.from("asaas_assinaturas").select("asaas_id").in("cliente_id", ids).eq("status", "ACTIVE").limit(1).maybeSingle();
+      if (!sub) return resp({ erro: "Nenhuma assinatura ativa." }, 404);
+      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments`);
+      const aberta = (pays?.data || [])
+        .filter((p: any) => ["PENDING", "OVERDUE"].includes(p.status))
+        .sort((x: any, y: any) => String(x.dueDate).localeCompare(String(y.dueDate)))[0];
+      if (!aberta?.invoiceUrl) return resp({ erro: "Não há cobrança em aberto." }, 404);
+      return resp({ ok: true, url: aberta.invoiceUrl });
     }
 
     // ---- assinar ----
@@ -108,11 +139,41 @@ Deno.serve(async (req) => {
     }
     await db.from("asaas_clientes").upsert({ asaas_id: clienteId, nome, email, telefone: aluno?.whatsapp || null, user_id: user.id, atualizado_em: new Date().toISOString() }, { onConflict: "asaas_id" });
 
-    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    // Teste grátis: Essencial, nunca testou (conta e CPF) e não está no Desafio Sobe 21.
+    const hoje = diaBR();
+    const cpfHash = await sha256("degrau:" + cpf);
+    let teste = false;
+    if (TESTE_PLANOS.includes(String(body.plano)) && !aluno?.quer_desafio) {
+      const { data: ja } = await db.from("teste_gratis").select("user_id").or(`user_id.eq.${user.id},cpf_hash.eq.${cpfHash}`).limit(1);
+      teste = !(ja || []).length;
+    }
+    const vencimento = teste ? diaBR(TESTE_DIAS) : hoje;       // 1ª cobrança no 8º dia
+    const testeAte = diaBR(TESTE_DIAS - 1);                    // último dia grátis
+
     const sub = await asaas("POST", "/subscriptions", {
-      customer: clienteId, billingType: forma, value: plano.valor, nextDueDate: hoje, cycle: "MONTHLY",
+      customer: clienteId, billingType: forma, value: plano.valor, nextDueDate: vencimento, cycle: "MONTHLY",
       description: plano.nome, externalReference: user.id,
     });
+    // Grava a assinatura já, para o acesso não esperar o webhook nem a consulta de 5 minutos.
+    const agora = new Date().toISOString();
+    await db.from("asaas_assinaturas").upsert({
+      asaas_id: sub.id, cliente_id: clienteId, valor: plano.valor, ciclo: "MONTHLY", status: sub.status || "ACTIVE",
+      descricao: plano.nome, forma_pagamento: forma, proximo_vencimento: vencimento, criado_em: agora, atualizado_em: agora,
+    }, { onConflict: "asaas_id" });
+
+    if (teste) {
+      const { error: et } = await db.from("teste_gratis").upsert({
+        user_id: user.id, cpf_hash: cpfHash, assinatura_id: sub.id, plano: String(body.plano), inicio: hoje, fim: testeAte,
+      }, { onConflict: "user_id" });
+      if (et) {
+        // Não deu para registrar o teste (ex.: CPF já usado em outra conta ao mesmo tempo): desfaz e pede para tentar de novo.
+        await asaas("DELETE", `/subscriptions/${sub.id}`).catch(() => {});
+        await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: agora, atualizado_em: agora }).eq("asaas_id", sub.id);
+        return resp({ erro: "Não foi possível iniciar o teste grátis. Tente de novo." }, 409);
+      }
+      return resp({ ok: true, teste: true, teste_ate: testeAte, cobranca_em: vencimento, valor: plano.valor });
+    }
+
     const pays = await asaas("GET", `/subscriptions/${sub.id}/payments`);
     const fatura = pays?.data?.[0]?.invoiceUrl;
     if (!fatura) return resp({ erro: "Assinatura criada, mas a fatura não foi encontrada. Fale com a gente." }, 502);
