@@ -71,7 +71,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
 .sets input{width:64px;padding:8px;text-align:center}
 .done-ex{opacity:.55}
 .seg{display:flex;background:var(--graf3);border-radius:999px;padding:4px;gap:4px}
-.seg button{flex:1;background:transparent;color:var(--off);border:0;border-radius:999px;padding:9px;font:600 14px Inter;cursor:pointer}
+.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:var(--off);border:0;border-radius:999px;padding:9px;font:600 14px Inter;cursor:pointer}
 .seg button.on{background:var(--lime);color:var(--graf)}
 .stairs{display:flex;align-items:flex-end;gap:8px;height:150px;margin:14px 0}
 .stairs div{flex:1;border-radius:10px 10px 0 0;background:var(--graf3);display:flex;align-items:flex-end;justify-content:center;font:700 12px Inter;color:var(--gray);padding-bottom:6px}
@@ -82,7 +82,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(21,23,28,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 nav.tabs button{background:none;border:0;color:var(--gray);font:600 12px Inter;padding:12px 0;cursor:pointer;display:grid;gap:2px;justify-items:center}
-nav.tabs button span{font-size:20px;line-height:1}
+nav.tabs button .ic{width:23px;height:23px}
 nav.tabs button.on{color:var(--lime)}
 .timer{position:fixed;inset:0;background:rgba(21,23,28,.96);display:grid;place-items:center;z-index:20;text-align:center}
 .timer .n{font-family:"Archivo Black";font-size:96px;color:var(--lime)}
@@ -105,14 +105,16 @@ nav.tabs button.on{color:var(--lime)}
 </div>
 <main class="wrap" id="tela"><p class="muted">Carregando…</p></main>
 <nav class="tabs" id="tabs" hidden><div class="in">
-  <button data-t="hoje"><span>▶</span>Hoje</button>
-  <button data-t="escada"><span>▟</span>Escada</button>
-  <button data-t="checkin"><span>✓</span>Check-in</button>
-  <button data-t="personal" hidden><span>🥊</span>Personal</button>
-  <button data-t="conta"><span>☰</span>Conta</button>
+  <button data-t="hoje"><span class="ico" data-ic="hoje"></span>Hoje</button>
+  <button data-t="escada"><span class="ico" data-ic="escada"></span>Escada</button>
+  <button data-t="checkin"><span class="ico" data-ic="check"></span>Check-in</button>
+  <button data-t="personal" hidden><span class="ico" data-ic="personal"></span>Personal</button>
+  <button data-t="conta"><span class="ico" data-ic="conta"></span>Conta</button>
 </div></nav>
 <div class="timer" id="timer" hidden><div><div class="muted">Descanso</div><div class="n" id="timer-n">60</div><button class="btn ghost sm" id="timer-x">Pular</button></div></div>
 
+<script src="/icones.js"></script>
+<script>document.querySelectorAll('[data-ic]').forEach(function(e){ e.outerHTML = ic(e.dataset.ic); });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
@@ -262,11 +264,11 @@ async function telaHoje(){
 
   var h = '<p class="muted small">Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+' · Ciclo '+a.ciclo+' · Semana '+semana+' de 4</p>'
     + '<h1>Treino <span class="hl">'+treino+'</span> de hoje</h1>'
-    + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?'🏋 Academia':a.local_padrao==='hotel'?'🧳 Hotel':'🏠 Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">🧳 Estou viajando</button></div>'
-    + (viajando ? '<p class="small muted" style="margin:0 0 6px">O hotel tem academia?</p><div class="seg" style="margin:0 0 12px"><button data-h="1" class="'+(hotelAcad?'on':'')+'">🏋 Tem academia</button><button data-h="0" class="'+(hotelAcad?'':'on')+'">🛏 Só o quarto</button></div>' : '');
-  if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! 🎉 Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
+    + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?ic('halter')+'Academia':a.local_padrao==='hotel'?ic('mala')+'Hotel':ic('casa')+'Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">'+ic('mala')+'Estou viajando</button></div>'
+    + (viajando ? '<p class="small muted" style="margin:0 0 6px">O hotel tem academia?</p><div class="seg" style="margin:0 0 12px"><button data-h="1" class="'+(hotelAcad?'on':'')+'">'+ic('halter')+'Tem academia</button><button data-h="0" class="'+(hotelAcad?'':'on')+'">'+ic('cama')+'Só o quarto</button></div>' : '');
+  if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
   if (sess && sess.concluido && S.reabrir !== hoje){
-    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito ✔</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>';
+    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito '+ic('check')+'</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>';
     ligarSeg(); $('#b-corrigir').onclick = function(){ S.reabrir = hoje; telaHoje(); }; return;
   }
   if (!mod){
@@ -286,13 +288,13 @@ async function telaHoje(){
       + (e.dica ? '<div class="t">Dica</div>'+esc(e.dica) : '') + '</div>'
       + '<div class="sets">' + Array.from({length: it.series}).map(function(_, k){ return '<input inputmode="numeric" placeholder="série '+(k+1)+'" data-s="'+k+'" value="'+esc((r.feito||[])[k]||'')+'">'; }).join('')
       + (local === 'academia' || (tr && tr.equipamento === 'halter') ? '<input placeholder="carga kg" data-c value="'+esc(r.carga||'')+'" style="width:96px">' : '')
-      + '<button class="btn ghost sm" data-desc="'+it.descanso+'">⏱ '+it.descanso+'s</button></div></div>';
+      + '<button class="btn ghost sm" data-desc="'+it.descanso+'">'+ic('tempo')+' '+it.descanso+'s</button></div></div>';
   });
   if (mod.finalizador){ var f = mod.finalizador, tf = trocaDe(f.ex), ef = S.ex[tf ? tf.ex_troca : f.ex] || {nome:f.ex};
-    h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div><button class="btn ghost sm" id="b-fin">⏱ Iniciar</button></div></div>'; }
+    h += '<div class="ex"><div class="ex-h"><div><b>Finalizador · '+esc(ef.nome)+'</b><div class="small muted">'+f.rodadas+' rodadas: '+f.trabalho+' fazendo, '+f.pausa+' de pausa</div></div><button class="btn ghost sm" id="b-fin">'+ic('tempo')+' Iniciar</button></div></div>'; }
   h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
     + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
-    + '<button class="btn" id="concluir">Concluir treino ✔</button><p class="small muted" style="margin-top:10px">Sentiu dor aguda, tontura ou dor no peito? Pare e procure ajuda.</p></div>';
+    + '<button class="btn" id="concluir">Concluir treino '+ic('check')+'</button><p class="small muted" style="margin-top:10px">Sentiu dor aguda, tontura ou dor no peito? Pare e procure ajuda.</p></div>';
   tela.innerHTML = h; ligarSeg();
 
   var esforco = (sess && sess.esforco != null) ? sess.esforco : null, jaFeito = !!(sess && sess.concluido);
@@ -314,7 +316,7 @@ async function telaHoje(){
   };
 }
 function ligarSeg(){
-  var bc = document.createElement('button'); bc.className = 'btn ghost'; bc.id = 'b-crono-h'; bc.style.marginTop = '14px'; bc.textContent = '🥊 Cronômetro de rounds'; bc.onclick = telaCronometro; tela.appendChild(bc);
+  var bc = document.createElement('button'); bc.className = 'btn ghost'; bc.id = 'b-crono-h'; bc.style.marginTop = '14px'; bc.innerHTML = ic('tempo')+' Cronômetro de rounds'; bc.onclick = telaCronometro; tela.appendChild(bc);
   tela.querySelectorAll('.seg button[data-v]').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; });
   tela.querySelectorAll('.seg button[data-h]').forEach(function(b){ b.onclick = function(){ var v = b.dataset.h === '1'; guardar('hotel-academia-' + hojeISO(), v); guardar('hotel-academia', v); telaHoje(); }; });
 }
@@ -338,7 +340,7 @@ async function telaEscada(){
   tela.innerHTML = '<h1>Minha <span class="hl">escada</span></h1><p class="muted">Você está no Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+'.</p>'
    + '<div class="stairs">' + [1,2,3,4,5].map(function(k){ return '<div class="'+(k<=a.degrau?'on':'')+'" style="height:'+(20+k*16)+'%">'+k+'</div>'; }).join('') + '</div>'
    + '<div class="card"><h3>Ciclo '+a.ciclo+'</h3><div class="row"><span>Treinos feitos</span><b>'+ses.length+' de '+meta+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div>'
-   + '<div class="row"><span>Semanas seguidas treinando</span><b>'+seq+' 🔥</b></div><p class="small muted" style="margin-top:8px">Para subir de degrau: completar os ciclos com pelo menos 80% dos treinos e passar no teste de força e constância.</p></div>'
+   + '<div class="row"><span>Semanas seguidas treinando</span><b>'+seq+' '+ic('chama')+'</b></div><p class="small muted" style="margin-top:8px">Para subir de degrau: completar os ciclos com pelo menos 80% dos treinos e passar no teste de força e constância.</p></div>'
    + '<div class="card"><h3>Suas medidas</h3>' + (chk.length ? chk.map(function(c){ return '<div class="row"><span>Semana de '+fmt(c.semana_inicio)+'</span><span>'+(c.peso?c.peso+' kg':'–')+' · '+(c.cintura_cm?c.cintura_cm+' cm':'–')+'</span></div>'; }).join('') : '<p class="muted small">Faça seu primeiro check-in para ver a evolução aqui.</p>')
    + '<div class="row"><span>Início</span><span>'+(a.peso_inicial?a.peso_inicial+' kg':'–')+'</span></div></div>';
 }
@@ -361,7 +363,7 @@ async function telaCheckin(){
     var num = function(v){ v = parseFloat(String(v||'').replace(',','.')); return isNaN(v) ? null : v; };
     var r = await sb.from('checkins').upsert({ user_id:a.user_id, semana_inicio:sem, peso:num(d.get('peso')), cintura_cm:num(d.get('cintura')),
       esforco_medio: d.get('esf') === '' ? null : parseInt(d.get('esf')), dor:dor, dor_local:dor ? d.get('dor_local') : null, observacao:d.get('obs')||null }, { onConflict:'user_id,semana_inicio' });
-    $('#m').innerHTML = r.error ? '<div class="err">'+esc(r.error.message)+'</div>' : '<div class="ok">Check-in enviado! '+(dor ? 'O responsável técnico vai olhar a sua dor.' : 'Bora para a próxima semana 💪')+'</div>';
+    $('#m').innerHTML = r.error ? '<div class="err">'+esc(r.error.message)+'</div>' : '<div class="ok">Check-in enviado! '+(dor ? 'O responsável técnico vai olhar a sua dor.' : 'Bora para a próxima semana.')+'</div>';
   };
 }
 
@@ -375,7 +377,7 @@ function telaConta(){
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
    + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div><div class="row"><span>Próximo vencimento</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o botão "Cancelar assinatura" aqui nesta tela: é um clique, e o acesso continua até o fim do período já pago.</p></div>'
-   + '<button class="btn ghost" id="b-crono2">⏱ Cronômetro de rounds e intervalos</button><br>'
+   + '<button class="btn ghost" id="b-crono2">'+ic('tempo')+' Cronômetro de rounds e intervalos</button><br>'
    + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#b-crono2').onclick = telaCronometro;
   tela.querySelectorAll('[data-eq]').forEach(function(c){ c.onchange = async function(){
@@ -466,7 +468,7 @@ async function telaPersonal(){
   var aulas = (r[0].data || []).filter(function(x){ return x.aulas; }).sort(function(x, y){ return (y.aulas.data + (y.aulas.hora||'')).localeCompare(x.aulas.data + (x.aulas.hora||'')); });
   var av = r[1].data || [];
   var h = '<h1>Meu <span class="hl">personal</span></h1><p class="muted">Você treina com <b>'+esc(nome)+'</b>. Aqui ficam as aulas e as suas avaliações.</p>'
-    + '<button class="btn ghost" id="b-crono">⏱ Cronômetro de rounds e intervalos</button>';
+    + '<button class="btn ghost" id="b-crono">'+ic('tempo')+' Cronômetro de rounds e intervalos</button>';
   h += '<h2>Últimas aulas</h2>' + (aulas.length ? aulas.slice(0, 10).map(function(x){ var u = x.aulas;
       return '<div class="card"><div class="row" style="border:0;padding:0"><b>'+fmt(u.data)+' · '+(MODN[u.modalidade]||esc(u.modalidade))+'</b><span class="small muted">'+(u.duracao_min ? u.duracao_min+' min' : '')+(x.esforco != null ? ' · esforço '+x.esforco : '')+'</span></div>'
         + '<div class="small" style="margin-top:6px;color:#C4C8CE">'+(u.blocos||[]).map(function(b){ return '• '+esc(resumoBloco(b)); }).join('<br>')+'</div>'
@@ -510,7 +512,7 @@ function telaCronometro(){
     + '<p class="small muted" style="margin:10px 0 6px">Pausa rápida:</p><div style="display:flex;gap:8px;flex-wrap:wrap">'
     + [15, 30, 40, 60, 120].map(function(v){ return '<button class="btn ghost sm" data-pausa="'+v+'">'+mmss(v)+'</button>'; }).join('') + '</div>'
     + '<p class="small muted" id="c-res" style="margin-top:12px"></p>'
-    + '<button class="btn" id="c-go" style="margin-top:8px">▶ Começar</button><p class="small muted" style="margin-top:10px">O último ajuste fica guardado. No iPhone, tire do modo silencioso para ouvir o gongo.</p></div>'
+    + '<button class="btn" id="c-go" style="margin-top:8px">'+ic('hoje','cheio')+' Começar</button><p class="small muted" style="margin-top:10px">O último ajuste fica guardado. No iPhone, tire do modo silencioso para ouvir o gongo.</p></div>'
     + '<button class="btn ghost" id="c-volta">Voltar</button>';
   function cfgAtual(){ return { rodadas: Math.min(60, Math.max(1, parseInt($('#c-r').value)||1)), trabalho: Math.min(1800, Math.max(5, parseInt($('#c-t').value)||30)), pausa: Math.min(900, Math.max(0, parseInt($('#c-p').value)||0)), prep: 10 }; }
   function resumo(){ var c = cfgAtual(); $('#c-res').textContent = c.rodadas + ' rounds de ' + mmss(c.trabalho) + (c.pausa ? ', pausa de ' + mmss(c.pausa) : ', sem pausa') + ' · total ' + mmss(c.rodadas * c.trabalho + (c.rodadas - 1) * c.pausa); }
@@ -540,7 +542,7 @@ function tickCrono(){
   var f = CRONO.fases[CRONO.i], resta = Math.ceil((CRONO.fim - Date.now()) / 1000), t = $('#timer');
   if (resta <= 0){
     CRONO.i++;
-    if (CRONO.i >= CRONO.fases.length){ gongo(3); if (navigator.vibrate) navigator.vibrate([300,100,300,100,300]); t.className = 'timer crono'; $('#cr-f').textContent = 'Fim! 💪'; $('#cr-n').textContent = '✔'; $('#cr-r').textContent = ''; clearInterval(CRONO.iv); setTimeout(pararCrono, 2500); return; }
+    if (CRONO.i >= CRONO.fases.length){ gongo(3); if (navigator.vibrate) navigator.vibrate([300,100,300,100,300]); t.className = 'timer crono'; $('#cr-f').textContent = 'Fim!'; $('#cr-n').innerHTML = ic('check'); $('#cr-r').textContent = ''; clearInterval(CRONO.iv); setTimeout(pararCrono, 2500); return; }
     f = CRONO.fases[CRONO.i]; CRONO.fim = Date.now() + f.dur * 1000; resta = f.dur;
     gongo(1); if (navigator.vibrate) navigator.vibrate(f.tipo === 'trabalho' ? [200,80,200] : [400]);
   }
