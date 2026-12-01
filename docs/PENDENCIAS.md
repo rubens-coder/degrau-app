@@ -15,7 +15,10 @@
 ## Até 09/12 (reunião de decisão)
 - [ ] Eduardo cria conta, entra como Técnico e aprova as planilhas do Degrau 1.
 - [ ] Contador: CNAEs, regime, CREF da G3 e NFS-e.
-- [ ] Asaas de verdade no CNPJ da G3 e zerar os dados de teste.
+- [x] Asaas de verdade no CNPJ da G3 e zerar os dados de teste (01/12: chave de produção, conta G3 aprovada, banco zerado).
+- [ ] Asaas: criar cobrança pela API em produção dá erro 500 "erro desconhecido" (chamado aberto em 01/12). Sem isso o aluno não assina pelo app.
+- [ ] Asaas: webhook ativo, mas não envia nenhum evento (Logs de Webhooks vazio). Até resolver, a consulta `asaas-sync` lê o Asaas a cada 5 minutos.
+- [ ] Asaas: conta bancária da G3 pendente de aprovação.
 - [ ] Termos e privacidade: preencher razão social, CNPJ, endereço, e-mails e DPO; revisão do advogado.
 - [ ] Supabase: Site URL = https://degrau.fit e Redirect URLs = https://degrau.fit/**.
 - [ ] E-mail @degrau.fit (Google Workspace, código TXT).
