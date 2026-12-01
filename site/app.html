@@ -238,7 +238,9 @@ async function telaHoje(){
   var a = S.aluno, hoje = hojeISO();
   var d = diasEntre(a.inicio_ciclo, hoje), semana = Math.min(4, Math.floor(d/7) + 1), cicloFim = d >= 28;
   var viajando = ler('viajando-' + hoje) === true;
-  var local = viajando ? 'hotel' : a.local_padrao;
+  /* Viajando: o hotel pode ter academia. A resposta vale para o dia e fica lembrada para a próxima viagem. */
+  var hDia = ler('hotel-academia-' + hoje), hotelAcad = viajando && (hDia != null ? hDia === true : ler('hotel-academia') === true);
+  var local = viajando ? (hotelAcad ? 'academia' : 'hotel') : a.local_padrao;
   var feitas = await sb.from('sessoes').select('data,concluido').eq('user_id', a.user_id).gte('data', a.inicio_ciclo).eq('concluido', true);
   var nFeitas = (feitas.data || []).filter(function(s){ return s.data !== hoje; }).length;
   var treino = nFeitas % 2 === 0 ? 'A' : 'B';
@@ -248,7 +250,8 @@ async function telaHoje(){
 
   var h = '<p class="muted small">Degrau '+a.degrau+' · '+NOMES_DEGRAU[a.degrau]+' · Ciclo '+a.ciclo+' · Semana '+semana+' de 4</p>'
     + '<h1>Treino <span class="hl">'+treino+'</span> de hoje</h1>'
-    + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?'🏋 Academia':a.local_padrao==='hotel'?'🧳 Hotel':'🏠 Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">🧳 Estou viajando</button></div>';
+    + '<div class="seg" style="margin:12px 0"><button data-v="0" class="'+(viajando?'':'on')+'">'+(a.local_padrao==='academia'?'🏋 Academia':a.local_padrao==='hotel'?'🧳 Hotel':'🏠 Casa')+'</button><button data-v="1" class="'+(viajando?'on':'')+'">🧳 Estou viajando</button></div>'
+    + (viajando ? '<p class="small muted" style="margin:0 0 6px">O hotel tem academia?</p><div class="seg" style="margin:0 0 12px"><button data-h="1" class="'+(hotelAcad?'on':'')+'">🏋 Tem academia</button><button data-h="0" class="'+(hotelAcad?'':'on')+'">🛏 Só o quarto</button></div>' : '');
   if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! 🎉 Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
   if (sess && sess.concluido && S.reabrir !== hoje){
     tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito ✔</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>';
@@ -297,7 +300,10 @@ async function telaHoje(){
     S.reabrir = null; telaHoje();
   };
 }
-function ligarSeg(){ tela.querySelectorAll('.seg button').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; }); }
+function ligarSeg(){
+  tela.querySelectorAll('.seg button[data-v]').forEach(function(b){ b.onclick = function(){ guardar('viajando-' + hojeISO(), b.dataset.v === '1'); telaHoje(); }; });
+  tela.querySelectorAll('.seg button[data-h]').forEach(function(b){ b.onclick = function(){ var v = b.dataset.h === '1'; guardar('hotel-academia-' + hojeISO(), v); guardar('hotel-academia', v); telaHoje(); }; });
+}
 function descanso(s){
   var t = $('#timer'), n = $('#timer-n'); t.hidden = false; n.textContent = s;
   ligarSom();
