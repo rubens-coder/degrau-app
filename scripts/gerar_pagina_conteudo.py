@@ -147,7 +147,7 @@ ol{{margin:8px 0 0 20px;overflow-wrap:anywhere}} .grid{{max-width:100%}} .grid{{
 <p class="muted">Página interna (não aparece no Google). Cada bloco tem data, horário, tipo, as imagens na ordem certa e a legenda pronta. Clique numa imagem para baixar.</p>
 <h2 id="assistente">Instruções para o assistente (Claude no Chrome)</h2>
 <div class="box">
-<p><b>Contexto:</b> DEGRAU (@degrau.fit) é uma marca de treino online por assinatura. Lema: "DEGRAU · um por vez." Site: https://degrau.fit. Responsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244. Abertura das vendas: sábado, 12/12, às 9h. Desafio grátis "Sobe 21": 04/01.</p>
+<p><b>Contexto:</b> DEGRAU (@degrau.fit) é uma marca de treino online por assinatura. Assinaturas da marca: "Treino que sobe com você." e "um por vez." Site: https://degrau.fit. Responsável técnico: Eduardo Geremias Lopes, CREF3/SC 009244. Abertura das vendas: sábado, 12/12, às 9h. Desafio grátis "Sobe 21": 04/01.</p>
 <p><b>Fonte única:</b> esta página. Use exatamente as imagens (na ordem indicada) e as legendas de cada bloco. Não invente nem reescreva textos.</p>
 <p><b>Como publicar agora:</b> instagram.com → Criar → Postagem → imagens na ordem → formato 4:5 → colar a legenda → Compartilhar.</p>
 <p><b>Como agendar:</b> business.facebook.com → Planner (conta degrau.fit) → Create post → só Instagram @degrau.fit → imagens → legenda → Schedule na data e hora do bloco. Pule os blocos "Story (pelo celular)".</p>

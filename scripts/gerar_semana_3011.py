@@ -51,7 +51,7 @@ def card_reel(path, linhas, destaque_ultima=False, pequeno=None):
         cor = LIME if (destaque_ultima and i == len(linhas) - 1) else OFF
         y = rich(d, 90, y, l.upper(), BLACK(104), cor, LIME, RW - 180, lh=1.05) + 30
     if pequeno: rich(d, 90, y + 30, pequeno, SEMI(44), GRAY, GRAY, RW - 180, lh=1.3)
-    d.text((90, RH - 170), "@degrau.fit · um por vez.", font=SEMI(40), fill=GRAY)
+    d.text((90, RH - 170), "@degrau.fit · Treino que sobe com você.", font=SEMI(40), fill=GRAY)
     d.rectangle([0, RH - 16, RW, RH], fill=LIME)
     im.save(path)
 
@@ -60,7 +60,7 @@ def fim_reel(path, linha):
     h = 220; u = h / 4.6; w = 3 * u * 1.5 + 2 * u * .55
     bars(d, (RW - w) / 2, 560, h, [OFF, OFF, LIME])
     d.text((RW / 2, 560 + h + 110), "DEGRAU", font=BLACK(140), fill=OFF, anchor="mm")
-    d.text((RW / 2, 560 + h + 220), "um por vez.", font=BLACK(56), fill=LIME, anchor="mm")
+    d.text((RW / 2, 560 + h + 220), "Treino que sobe com você.", font=BLACK(56), fill=LIME, anchor="mm")
     d.text((RW / 2, 1400), linha, font=SEMI(48), fill=OFF, anchor="mm")
     d.text((RW / 2, 1470), "degrau.fit · @degrau.fit", font=SEMI(40), fill=GRAY, anchor="mm")
     im.save(path)

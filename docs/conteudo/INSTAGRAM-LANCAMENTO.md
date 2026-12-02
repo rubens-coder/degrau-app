@@ -156,7 +156,7 @@ Publique um por dia a partir de 07/12. Quem chegar ao perfil já encontra uma gr
 ## Parte 6 — Link da bio e lista de espera
 
 Até o app ficar pronto, o link leva a uma página simples de lista de espera:
-- título: **"DEGRAU · um por vez. Lançamento em janeiro."**
+- título: **"DEGRAU · Treino que sobe com você. Lançamento em janeiro."**
 - 3 frases do método, o selo do Eduardo com CREF e a data do Desafio Sobe 21 (04/01);
 - campos: nome, WhatsApp, e-mail, "casa ou academia?", "qual seu objetivo?";
 - aceite de contato pelo WhatsApp e e-mail (LGPD);

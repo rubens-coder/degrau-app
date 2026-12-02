@@ -38,7 +38,7 @@ def header(d, dark=True):
 def footer(d, dark=True, page=None):
     c = GRAY if dark else "#3A3F12"
     d.text((M, H - M), "@degrau.fit", font=SEMI(30), fill=c, anchor="ls")
-    d.text((W - M, H - M), page or "um por vez.", font=SEMI(30), fill=c, anchor="rs")
+    d.text((W - M, H - M), page or "Treino que sobe com você.", font=SEMI(30), fill=c, anchor="rs")
 
 
 def rich(d, x, y, text, fnt, base, hi, maxw, lh=1.08, align="left"):

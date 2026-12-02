@@ -50,7 +50,7 @@ def story(name, titulo, corpo=None, dark=True, extra=None, tsize=130):
         y = rich(d, M, y + 40, corpo, MED(50), "#B9BDC4" if dark else "#2B2F14", LIME if dark else GRAF, SW - 2 * M, lh=1.35)
     if extra: extra(d, y)
     # área do adesivo (link / enquete / contagem) fica livre entre 1350 e 1650
-    d.text((M, SH - 150), "@degrau.fit · um por vez.", font=SEMI(36), fill=GRAY if dark else "#3A3F12")
+    d.text((M, SH - 150), "@degrau.fit · Treino que sobe com você.", font=SEMI(36), fill=GRAY if dark else "#3A3F12")
     img.save(os.path.join(A.OUT, name))
 
 story("S01-amanha-9h.png", "Amanhã, *9h*", "Live com o Eduardo + abertura da turma de fundadores. \\n Coloque o lembrete aqui embaixo.")

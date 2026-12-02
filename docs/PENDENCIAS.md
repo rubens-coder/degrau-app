@@ -1,10 +1,16 @@
-# DEGRAU · Pendências (atualizado em 29/11/2026)
+# DEGRAU · Pendências (atualizado em 01/12/2026)
 
 > **Decisão de 29/11/2026:** crescer em etapas. Agora é a **Etapa 1 (lançamento B2C em 12/12)**. As novas receitas (DEGRAU Pro, academias parceiras, corporativo) entram depois, conforme o negócio andar; ver `docs/NOVAS-RECEITAS-2027.md`.
 
+## Assinaturas da marca (decisão do Rubens em 01/12/2026)
+A marca tem duas assinaturas, usadas de forma alternada: **"Treino que sobe com você."** e **"um por vez."**. A hashtag #UmPorVez continua. A camiseta não leva nenhuma das duas, só o símbolo e o nome DEGRAU.
+- Onde está cada uma hoje: no site, o título e o fecho usam "Treino que sobe com você." e o parágrafo do topo fecha com "Um por vez."; nas artes novas o rodapé sai com "Treino que sobe com você."; as artes e os vídeos já prontos seguem com "um por vez.".
+- [ ] **Logo em vetor com "um por vez."**: a pasta `site/conteudo/marca/dtf/vetor/` só tem a versão com "Treino que sobe com você." (`*-slogan_*`). Gerar também a versão com "um por vez.", se for usar em impressão.
+- [ ] **`scripts/traduzir_site.py` está desatualizado**: rodar hoje desfaz traduções feitas à mão e tira espanhol e italiano do seletor. A troca foi feita direto nas páginas traduzidas. Atualizar o script ou aposentar.
+
 ## Canva (pasta "DEGRAU – Kit visual") · atualizar quando houver créditos de IA
-- [ ] **Guia de marca**: trocar o lema "Um degrau por vez." por **"DEGRAU · um por vez."** (capa e slide do logo).
-- [ ] **Logo**: incluir a assinatura "um por vez." embaixo do nome.
+- [ ] **Guia de marca**: trocar o lema "Um degrau por vez." pelas duas assinaturas, **"Treino que sobe com você."** e **"um por vez."** (capa e slide do logo).
+- [ ] **Logo**: incluir a assinatura embaixo do nome ("Treino que sobe com você." ou "um por vez."). Os arquivos com a primeira em vetor estão em `site/conteudo/marca/dtf/vetor/` (`*-slogan_*`).
 - [ ] **Guia de marca**: incluir "onde você estiver: casa, academia, hotel, parque" no conceito.
 - [ ] **6 modelos de post**: trocar "Casa ou academia" por "Casa, academia ou hotel" e a data do desafio/abertura (abertura 12/12 às 9h; desafio 04/01).
 - [ ] **Carrossel "5 erros"**: conferir data e chamada final.

@@ -57,8 +57,8 @@ def cenas(W, H, k):
         p2 = ease((t - 2.0) / 0.6)
         if p2 > 0:
             f = fnt("InterDisplay-ExtraBold.otf", int(56 * k))
-            tw = d.textlength("um por vez.", font=f)
-            d.text(((W - tw) / 2, H * 0.53 + 175 * k), "um por vez.", font=f, fill=LIME + (int(255 * p2),))
+            tw = d.textlength("Treino que sobe com você.", font=f)
+            d.text(((W - tw) / 2, H * 0.53 + 175 * k), "Treino que sobe com você.", font=f, fill=LIME + (int(255 * p2),))
 
     def c_preguica(d, t):
         texto(d, [("Você não", False), ("desiste por", False), ("preguiça.", True)], H * 0.36, 3.2, t, big)
@@ -117,8 +117,8 @@ def cenas(W, H, k):
             tw = d.textlength("DEGRAU", font=f)
             d.text(((W - tw) / 2, H * 0.43), "DEGRAU", font=f, fill=OFF + (int(255 * p),))
             fs = fnt("InterDisplay-ExtraBold.otf", int(54 * k))
-            tw = d.textlength("um por vez.", font=fs)
-            d.text(((W - tw) / 2, H * 0.43 + 165 * k), "um por vez.", font=fs, fill=LIME + (int(255 * p),))
+            tw = d.textlength("Treino que sobe com você.", font=fs)
+            d.text(((W - tw) / 2, H * 0.43 + 165 * k), "Treino que sobe com você.", font=fs, fill=LIME + (int(255 * p),))
         p2 = ease((t - 26.6) / 0.5)
         if p2 > 0:
             for i, (tx, cor, sz) in enumerate([("degrau.fit · @degrau.fit", OFF, 46), ("Abertura: 12/12, às 9h", GRAY, 40)]):

@@ -563,7 +563,7 @@ No **app DEGRAU**, o seu treino é montado para o seu nível, para o seu tempo e
 
 [QR code para o app DEGRAU]
 
-**DEGRAU · um por vez.**
+**DEGRAU · Treino que sobe com você.**
 Eduardo Geremias Lopes · CREF3/SC 009244
 
 ---

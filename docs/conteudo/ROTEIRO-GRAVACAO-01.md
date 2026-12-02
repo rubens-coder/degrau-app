@@ -87,7 +87,7 @@ Câmera fixa, plano de meio corpo, olhando para a lente.
 > Não por preguiça. Por falta de um plano que respeite o momento de cada um.
 > Por isso a gente criou a DEGRAU. Aqui você começa no seu nível, em casa ou na academia, e a cada quatro semanas sobe um degrau.
 > Sem promessa milagrosa. Com método e com constância.
-> DEGRAU. Um por vez."
+> DEGRAU. Treino que sobe com você."
 
 > **[Eduardo pode ajustar a fala para o jeito dele; o importante é manter: nome + CREF + o problema (desistir) + o método (níveis a cada 4 semanas) + "sem promessa milagrosa".]**
 
