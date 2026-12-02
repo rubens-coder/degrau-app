@@ -78,6 +78,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
 .stairs div.on{background:var(--lime);color:var(--graf)}
 .bar{height:10px;background:var(--graf3);border-radius:8px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--lime)}
+.degs{display:flex;align-items:flex-end;gap:6px;height:72px}
+.degs i{flex:1;border-radius:6px 6px 0 0;background:var(--graf3)}
+.degs i.on{background:var(--lime)}
+.degs.p{display:inline-flex;height:20px;width:44px;gap:3px}
+.degs.p i{border-radius:2px 2px 0 0}
+#fc-mini{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--graf);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--off);font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(21,23,28,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
@@ -147,6 +153,74 @@ function pegarLugar(){ return new Promise(function(ok){
 }); }
 function linkMapa(lat, lon){ return '<a href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=14/'+lat+'/'+lon+'" target="_blank" rel="noopener" style="color:var(--lime)">ver no mapa</a>'; }
 var NOME_LOCAL = { casa:'Casa', academia:'Academia', hotel:'Hotel' };
+
+/* ---------------- INTENSIDADE EM DEGRAUS (frequencímetro por Bluetooth) ----------------
+   Só com "Usar frequencímetro" ligado na Conta. As faixas (fórmula e limites) vêm da tabela
+   faixas_intensidade e só valem depois de aprovadas pelo responsável técnico. Sem elas, mostra só o batimento.
+   Guarda no treino apenas o resumo: média, máximo e segundos em cada degrau. */
+var FC = { dev:null, estado:'off', bpm:null, n:0, soma:0, max:0, faixas:[0,0,0,0,0], ult:0, cfg:null };
+function fcPode(){ return !!(navigator.bluetooth && navigator.bluetooth.requestDevice); }
+function fcZerar(){ FC.n = 0; FC.soma = 0; FC.max = 0; FC.faixas = [0,0,0,0,0]; FC.ult = 0; }
+function fcMaxima(){ var a = S.aluno, c = FC.cfg; if (!c || !a || !a.nascimento) return null;
+  var h = hojeISO(), idade = parseInt(h.slice(0,4)) - parseInt(a.nascimento.slice(0,4)) - (h.slice(5) < a.nascimento.slice(5) ? 1 : 0);
+  if (!(idade >= 10 && idade <= 100)) return null;
+  return c.formula === '208-0.7*idade' ? Math.round(208 - 0.7 * idade) : 220 - idade; }
+function fcDegrau(bpm){ var m = fcMaxima(); if (!m || !bpm) return 0;
+  var pc = bpm / m * 100, d = 1; for (var k = 0; k < 4; k++) if (pc >= FC.cfg.limites[k]) d = k + 2; return d; }
+function degrausHTML(n, cls){ return '<span class="degs'+(cls ? ' '+cls : '')+'" aria-hidden="true">' + [1,2,3,4,5].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'" style="height:'+(20 + k*16)+'%"></i>'; }).join('') + '</span>'; }
+function fcResumo(){ if (FC.n < 10) return null; var tot = FC.faixas.reduce(function(x, y){ return x + y; }, 0);
+  return { media: Math.round(FC.soma / FC.n), max: FC.max, faixas: tot > 0 ? FC.faixas.map(function(x){ return Math.round(x); }) : null }; }
+function fcLeitura(ev){ var v = ev.target.value, bpm = (v.getUint8(0) & 1) ? v.getUint16(1, true) : v.getUint8(1);
+  if (!(bpm >= 30 && bpm <= 240)) return;
+  var agora = Date.now(), dt = FC.ult ? Math.min(5, (agora - FC.ult) / 1000) : 1; FC.ult = agora;
+  FC.bpm = bpm; FC.n++; FC.soma += bpm; if (bpm > FC.max) FC.max = bpm;
+  var d = fcDegrau(bpm); if (d) FC.faixas[d - 1] += dt; fcPinta(); }
+async function fcConectar(){
+  if (!fcPode()) return;
+  FC.estado = 'conectando'; fcPinta();
+  try {
+    if (!FC.dev){ FC.dev = await navigator.bluetooth.requestDevice({ filters: [{ services: ['heart_rate'] }] });
+      FC.dev.addEventListener('gattserverdisconnected', function(){ FC.estado = 'caiu'; FC.bpm = null; FC.ult = 0; fcPinta(); }); }
+    var srv = await FC.dev.gatt.connect(), sv = await srv.getPrimaryService('heart_rate'), ch = await sv.getCharacteristic('heart_rate_measurement');
+    ch.addEventListener('characteristicvaluechanged', fcLeitura); await ch.startNotifications();
+    FC.estado = 'on';
+  } catch(e){ FC.estado = FC.dev ? 'caiu' : 'off'; }
+  fcPinta();
+}
+function fcDesligar(){ try { if (FC.dev && FC.dev.gatt.connected) FC.dev.gatt.disconnect(); } catch(e){} FC.dev = null; FC.estado = 'off'; FC.bpm = null; fcZerar(); fcPinta(); }
+function fcCartao(){
+  if (!S.aluno || !S.aluno.usa_frequencimetro) return '';
+  var t = '<h3 style="margin-top:0">'+ic('coracao')+' Intensidade</h3>';
+  if (!fcPode()) return t + '<p class="small muted" style="margin-top:6px">Neste aparelho o navegador não conecta frequencímetro. Funciona no Chrome do Android e do computador.</p>';
+  if (FC.estado === 'conectando') return t + '<p class="small muted" style="margin-top:6px">Conectando…</p>';
+  if (FC.estado === 'off' || FC.estado === 'caiu') return t + '<p class="small muted" style="margin:6px 0 12px">'+(FC.estado === 'caiu' ? 'O frequencímetro desconectou.' : 'Coloque a cinta ou o relógio no modo de transmissão e conecte.')+'</p><button class="btn ghost" data-fc="conectar">'+(FC.estado === 'caiu' ? 'Reconectar' : 'Conectar frequencímetro')+'</button>';
+  if (!FC.bpm) return t + '<p class="small muted" style="margin-top:6px">Conectado. Esperando o primeiro batimento…</p>';
+  var d = fcDegrau(FC.bpm);
+  if (!d) return t + '<div class="row"><span>Batimento agora</span><b>'+FC.bpm+' bpm</b></div><p class="small muted" style="margin-top:8px">'
+    + (!FC.cfg ? 'As faixas de intensidade ainda aguardam a aprovação do responsável técnico. Por enquanto aparece só o batimento.' : 'Falta a sua data de nascimento para calcular as faixas.') + '</p>';
+  return t + '<div style="display:flex;align-items:flex-end;gap:16px;margin-top:10px"><div style="flex:1">'+degrausHTML(d)+'</div><div style="text-align:right"><div style="font:800 34px Inter,sans-serif;line-height:1">'+FC.bpm+'</div><div class="small muted">bpm</div></div></div>'
+    + '<p style="margin:10px 0 0;font-weight:700">Degrau '+d+' de 5 · '+esc(FC.cfg.nomes[d - 1])+'</p><p class="small muted" style="margin-top:6px">Guia de esforço. Não é exame nem orientação médica.</p>';
+}
+function fcPinta(){
+  var c = $('#fc-card'); if (c){ c.innerHTML = fcCartao(); var b = c.querySelector('[data-fc]'); if (b) b.onclick = fcConectar; }
+  var m = $('#fc-mini'), ligado = FC.estado === 'on' && FC.bpm;
+  if (!ligado){ if (m) m.remove(); return; }
+  if (!m){ m = document.createElement('div'); m.id = 'fc-mini'; document.body.appendChild(m); }
+  var d = fcDegrau(FC.bpm); m.innerHTML = ic('coracao') + '<span>'+FC.bpm+'</span>' + (d ? degrausHTML(d, 'p') : '');
+}
+function cartaoIntensidade(sess){
+  if (sess.fc_media){
+    var h = '<div class="card"><h3 style="margin-top:0">'+ic('coracao')+' Intensidade do treino</h3><div class="row"><span>Batimento médio</span><b>'+sess.fc_media+' bpm</b></div><div class="row"><span>Batimento máximo</span><b>'+(sess.fc_max || '–')+' bpm</b></div>';
+    var f = sess.fc_faixas, tot = Array.isArray(f) ? f.reduce(function(x, y){ return x + y; }, 0) : 0;
+    if (tot > 0) h += '<p class="small muted" style="margin-top:12px">Tempo em cada degrau</p>' + f.map(function(seg, k){
+      var mn = Math.floor(seg / 60), sg = seg % 60;
+      return '<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Degrau '+(k + 1)+(FC.cfg ? ' · '+esc(FC.cfg.nomes[k]) : '')+'</span><span>'+(mn ? mn+' min ' : '')+sg+' s</span></div><div class="bar"><i style="width:'+Math.round(seg / tot * 100)+'%"></i></div></div>'; }).join('');
+    return h + '<p class="small muted" style="margin-top:10px">Guia de esforço. Não é exame nem orientação médica.</p></div>';
+  }
+  if (sess.esforco == null) return '';
+  var d = Math.ceil(sess.esforco / 2);
+  return '<div class="card"><h3 style="margin-top:0">Esforço do treino</h3><div style="margin-top:10px">'+degrausHTML(d)+'</div><p class="small muted" style="margin-top:10px">Você marcou '+sess.esforco+' de 10.</p></div>';
+}
 
 /* ---------------- ENTRADA ---------------- */
 function telaEntrar(modo){
@@ -316,7 +390,7 @@ async function telaHoje(){
     + (viajando ? '<p class="small muted" style="margin:0 0 6px">O hotel tem academia?</p><div class="seg" style="margin:0 0 12px"><button data-h="1" class="'+(hotelAcad?'on':'')+'">'+ic('halter')+'Tem academia</button><button data-h="0" class="'+(hotelAcad?'':'on')+'">'+ic('cama')+'Só o quarto</button></div>' : '');
   if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
   if (sess && sess.concluido && S.reabrir !== hoje){
-    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito '+ic('check')+'</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>' + cartaoLugar(a, sess);
+    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito '+ic('check')+'</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>' + cartaoIntensidade(sess) + cartaoLugar(a, sess);
     ligarSeg(); $('#b-corrigir').onclick = function(){ S.reabrir = hoje; telaHoje(); }; ligarLugar(a, sess); return;
   }
   if (!mod){
@@ -325,6 +399,7 @@ async function telaHoje(){
   }
   var reg = (sess && Array.isArray(sess.registro && sess.registro.itens) ? sess.registro.itens : []);
   var plano = planoTempo(mod, tempoDia), cheio = planoTempo(mod, null);
+  if (a.usa_frequencimetro) h += '<div class="card" id="fc-card">'+fcCartao()+'</div>';
   h += '<div class="card"><h3 style="margin-top:0">Quanto tempo você tem hoje?</h3><p class="small muted" style="margin:4px 0 10px">O treino completo leva uns '+minDe(cheio.total)+' min, contando aquecimento e descansos.</p>'
     + '<div class="seg tempo" style="flex-wrap:wrap">' + TEMPOS.map(function(m){ return '<button data-tempo="'+m+'" class="'+(tempoDia===m?'on':'')+'">'+m+' min</button>'; }).join('')
     + '<button data-tempo="0" class="'+(tempoDia?'':'on')+'">Completo</button></div>';
@@ -354,7 +429,7 @@ async function telaHoje(){
   h += '</div><div class="card"><h3>Como foi o esforço?</h3><p class="small muted">0 = parado · 7–8 = difícil, mas sobrariam 2 ou 3 repetições · 10 = máximo</p><div class="esf">'
     + Array.from({length:11}).map(function(_,k){ return '<button data-e="'+k+'">'+k+'</button>'; }).join('') + '</div>'
     + '<button class="btn" id="concluir">Concluir treino '+ic('check')+'</button><p class="small muted" style="margin-top:10px">Sentiu dor aguda, tontura ou dor no peito? Pare e procure ajuda.</p></div>';
-  tela.innerHTML = h; ligarSeg();
+  tela.innerHTML = h; ligarSeg(); fcPinta();
 
   var esforco = (sess && sess.esforco != null) ? sess.esforco : null, jaFeito = !!(sess && sess.concluido);
   if (esforco !== null){ var be = tela.querySelector('.esf button[data-e="'+esforco+'"]'); if (be) be.classList.add('on'); }
@@ -368,6 +443,8 @@ async function telaHoje(){
   async function salvar(concluido, lugar){
     var linha = { user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, _tempo:tempoDia, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito };
     if (lugar){ linha.lat = lugar.lat; linha.lon = lugar.lon; }
+    var fr = (concluido && a.usa_frequencimetro) ? fcResumo() : null;
+    if (fr){ linha.fc_media = fr.media; linha.fc_max = fr.max; linha.fc_faixas = fr.faixas; }
     return sb.from('sessoes').upsert(linha, { onConflict:'user_id,data' });
   }
   tela.querySelectorAll('.sets input').forEach(function(x){ x.onchange = function(){ salvar(false); }; });
@@ -376,6 +453,7 @@ async function telaHoje(){
     var bt = $('#concluir'), lugar = null; bt.disabled = true;
     if (a.compartilha_local && local !== 'casa' && !(sess && sess.lat != null)) lugar = await pegarLugar();
     var r = await salvar(true, lugar); if (r.error){ bt.disabled = false; alert('Não salvou: ' + r.error.message); return; }
+    fcZerar();
     S.reabrir = null; telaHoje();
   };
 }
@@ -461,6 +539,9 @@ function telaConta(){
   tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
    + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
    + '<div class="card"><h3>Equipamento em casa</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" data-eq="halter"'+((a.equipamentos_casa||[]).indexOf('halter')>=0?' checked':'')+'> Halter ou kettlebell</label><label class="opt"><input type="checkbox" data-eq="elastico"'+((a.equipamentos_casa||[]).indexOf('elastico')>=0?' checked':'')+'> Elástico (faixa ou com alças)</label></div><p class="small muted" id="m-eq" style="margin-top:8px">No treino de casa, o app usa a versão do exercício com o que você tem, quando ela existe.</p></div>'
+   + '<div class="card"><h3>'+ic('coracao')+' Frequencímetro</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" id="cb-fc"'+(a.usa_frequencimetro?' checked':'')+'> Usar frequencímetro no treino</label></div>'
+   + '<p class="small muted" style="margin-top:8px">Desligado por padrão. Com ele ligado, você conecta uma cinta ou um relógio por Bluetooth e o app mostra a intensidade em 5 degraus durante o treino e o cronômetro. Batimento é dado de saúde: o app guarda só o resumo do treino (média, máximo e tempo em cada degrau), visível para você, para a equipe técnica da DEGRAU e para o seu personal, se tiver. Ao desligar, o que foi guardado é apagado. É um guia de esforço, não é exame nem orientação médica.</p>'
+   + '<p class="small" id="m-fc" style="margin-top:8px">'+(fcPode() ? '' : 'Neste aparelho o navegador não conecta frequencímetro. Funciona no Chrome do Android e do computador; no iPhone, só no app das lojas.')+'</p></div>'
    + '<div class="card"><h3>'+ic('pin')+' Lugar do treino</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" id="cb-local"'+(a.compartilha_local?' checked':'')+'> Guardar o lugar onde treinei</label></div>'
    + '<p class="small muted" style="margin-top:8px">Desligado por padrão. Com ele ligado, ao concluir um treino fora de casa o celular pede a sua permissão e o app guarda o lugar de forma aproximada (cerca de 1 km), nunca o ponto exato. Treino de casa nunca guarda lugar. Quem vê: você, a equipe DEGRAU e o seu personal, se tiver. Ao desligar, os lugares já guardados são apagados.</p><p class="small" id="m-local" style="margin-top:8px"></p><div id="lugares"></div></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
@@ -483,6 +564,13 @@ function telaConta(){
       return '<div class="row"><span>'+fmt(x.data)+' · '+esc(x.lugar || NOME_LOCAL[x.local] || 'Treino')+'</span><span class="small">'+linkMapa(x.lat, x.lon)+'</span></div>'; }).join('');
   }
   listarLugares();
+  $('#cb-fc').onchange = async function(){
+    var c = this, liga = c.checked, m = $('#m-fc');
+    if (!liga && !confirm('Desligar apaga os batimentos já guardados nos seus treinos. Continuar?')){ c.checked = true; return; }
+    var r = await sb.from('alunos').update({ usa_frequencimetro: liga }).eq('user_id', S.user.id);
+    if (r.error){ c.checked = !liga; m.textContent = 'Não foi possível salvar agora. Tente de novo.'; return; }
+    S.aluno.usa_frequencimetro = liga; if (!liga) fcDesligar();
+    m.textContent = liga ? (fcPode() ? 'Ligado. O botão de conectar aparece no treino do dia.' : 'Ligado, mas neste aparelho o navegador não conecta frequencímetro.') : 'Desligado. Os batimentos guardados foram apagados.'; };
   $('#cb-local').onchange = async function(){
     var c = this, liga = c.checked, m = $('#m-local');
     if (!liga && !confirm('Desligar apaga os lugares já guardados nos seus treinos. Continuar?')){ c.checked = true; return; }
@@ -766,7 +854,8 @@ async function iniciar(){
   if (S.aluno.situacao === 'aguardando_liberacao_medica') return telaMedico();
   if (!S.acesso.liberado && S.aluno.plano !== 'presencial') return telaSemAcesso();
   if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; });
-    var tq = await sb.from('trocas_equipamento').select('*'); S.trocas = tq.error ? [] : (tq.data || []); }
+    var tq = await sb.from('trocas_equipamento').select('*'); S.trocas = tq.error ? [] : (tq.data || []);
+    var fx = await sb.from('faixas_intensidade').select('*').maybeSingle(); FC.cfg = (!fx.error && fx.data && fx.data.aprovado_em) ? fx.data : null; }
   avisoTeste();
   abrir(S.aba || 'hoje');
 }
