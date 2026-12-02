@@ -136,6 +136,17 @@ function segunda(iso){ var d = new Date(iso+'T12:00:00'); var k = (d.getDay()+6)
 function fmt(iso){ return iso.split('-').reverse().slice(0,2).join('/'); }
 function guardar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function ler(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+/* Lugar do treino: só com o compartilhamento ligado na Conta, nunca em treino de casa.
+   Arredonda para 2 casas (cerca de 1 km) ainda no aparelho: o ponto exato não sai do celular. */
+function pegarLugar(){ return new Promise(function(ok){
+  if (!navigator.geolocation) return ok(null);
+  var fim = false, t = setTimeout(function(){ if (!fim){ fim = true; ok(null); } }, 9000);
+  navigator.geolocation.getCurrentPosition(function(p){ if (fim) return; fim = true; clearTimeout(t);
+    ok({ lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 }); },
+    function(){ if (fim) return; fim = true; clearTimeout(t); ok(null); }, { enableHighAccuracy:false, timeout:8000, maximumAge:600000 });
+}); }
+function linkMapa(lat, lon){ return '<a href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=14/'+lat+'/'+lon+'" target="_blank" rel="noopener" style="color:var(--lime)">ver no mapa</a>'; }
+var NOME_LOCAL = { casa:'Casa', academia:'Academia', hotel:'Hotel' };
 
 /* ---------------- ENTRADA ---------------- */
 function telaEntrar(modo){
@@ -305,8 +316,8 @@ async function telaHoje(){
     + (viajando ? '<p class="small muted" style="margin:0 0 6px">O hotel tem academia?</p><div class="seg" style="margin:0 0 12px"><button data-h="1" class="'+(hotelAcad?'on':'')+'">'+ic('halter')+'Tem academia</button><button data-h="0" class="'+(hotelAcad?'':'on')+'">'+ic('cama')+'Só o quarto</button></div>' : '');
   if (cicloFim) h += '<div class="ok">Você completou as 4 semanas do ciclo! Faça o check-in: o próximo degrau é liberado pelo responsável técnico.</div>';
   if (sess && sess.concluido && S.reabrir !== hoje){
-    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito '+ic('check')+'</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>';
-    ligarSeg(); $('#b-corrigir').onclick = function(){ S.reabrir = hoje; telaHoje(); }; return;
+    tela.innerHTML = h + '<div class="card"><h2 style="margin-top:0">Treino feito '+ic('check')+'</h2><p class="muted">Esforço: '+(sess.esforco ?? '–')+'/10. Descanse e volte no próximo dia de treino. Nos dias sem treino, uma caminhada leve ajuda.</p><br><button class="btn ghost" id="b-corrigir">Corrigir o que anotei</button></div>' + cartaoLugar(a, sess);
+    ligarSeg(); $('#b-corrigir').onclick = function(){ S.reabrir = hoje; telaHoje(); }; ligarLugar(a, sess); return;
   }
   if (!mod){
     tela.innerHTML = h + '<div class="card"><h3>Treino em revisão técnica</h3><p class="muted" style="margin-top:6px">A planilha deste degrau ainda está sendo revisada pelo responsável técnico (Eduardo Geremias Lopes, CREF3/SC 009244). Assim que for aprovada, aparece aqui.</p></div>';
@@ -354,15 +365,42 @@ async function telaHoje(){
   tela.querySelectorAll('.esf button').forEach(function(b){ b.onclick = function(){ esforco = parseInt(b.dataset.e); tela.querySelectorAll('.esf button').forEach(function(x){ x.classList.toggle('on', x===b); }); }; });
   function coleta(){ return Array.from(tela.querySelectorAll('#lista .ex[data-i]')).map(function(el, i){
     return { ex: el.dataset.ex || mod.itens[i].ex, feito: Array.from(el.querySelectorAll('[data-s]')).map(function(x){ return x.value; }), carga: (el.querySelector('[data-c]')||{}).value || null }; }); }
-  async function salvar(concluido){
-    return sb.from('sessoes').upsert({ user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, _tempo:tempoDia, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito }, { onConflict:'user_id,data' });
+  async function salvar(concluido, lugar){
+    var linha = { user_id:a.user_id, data:hoje, modelo_id:mod.id, local:local, registro:{ _treino:treino, _tempo:tempoDia, itens:coleta() }, esforco:esforco, concluido:concluido || jaFeito };
+    if (lugar){ linha.lat = lugar.lat; linha.lon = lugar.lon; }
+    return sb.from('sessoes').upsert(linha, { onConflict:'user_id,data' });
   }
   tela.querySelectorAll('.sets input').forEach(function(x){ x.onchange = function(){ salvar(false); }; });
   $('#concluir').onclick = async function(){
     if (esforco === null){ alert('Marque o esforço de 0 a 10.'); return; }
-    var r = await salvar(true); if (r.error){ alert('Não salvou: ' + r.error.message); return; }
+    var bt = $('#concluir'), lugar = null; bt.disabled = true;
+    if (a.compartilha_local && local !== 'casa' && !(sess && sess.lat != null)) lugar = await pegarLugar();
+    var r = await salvar(true, lugar); if (r.error){ bt.disabled = false; alert('Não salvou: ' + r.error.message); return; }
     S.reabrir = null; telaHoje();
   };
+}
+function cartaoLugar(a, sess){
+  if (!a.compartilha_local || sess.local === 'casa') return '';
+  if (sess.lat == null) return '<div class="card"><h3 style="margin-top:0">'+ic('pin')+' Lugar do treino</h3><p class="small muted" style="margin-top:6px" id="m-lugar">O lugar não foi guardado desta vez. Se quiser, guarde agora: o celular vai pedir a sua permissão.</p><br><button class="btn ghost" id="b-lugar-agora">Guardar o lugar agora</button></div>';
+  return '<div class="card"><h3 style="margin-top:0">'+ic('pin')+' Lugar do treino</h3><p class="small muted" style="margin-top:6px">Guardado de forma aproximada (cerca de 1 km) · '+linkMapa(sess.lat, sess.lon)+'</p>'
+    + '<label style="margin-top:12px">Nome do lugar (opcional)<input id="i-lugar" maxlength="60" placeholder="Ex.: academia do hotel" value="'+esc(sess.lugar || '')+'"></label>'
+    + '<p class="small muted" id="m-lugar" style="margin-top:8px"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" id="b-lugar-salvar">Salvar nome</button><button class="btn ghost sm" id="b-lugar-apagar">Apagar o lugar deste treino</button></div></div>';
+}
+function ligarLugar(a, sess){
+  var m = $('#m-lugar');
+  if ($('#b-lugar-agora')) $('#b-lugar-agora').onclick = async function(){
+    this.disabled = true; var lg = await pegarLugar();
+    if (!lg){ this.disabled = false; m.textContent = 'O celular não liberou a localização. Confira a permissão do navegador e tente de novo.'; return; }
+    var r = await sb.from('sessoes').update({ lat: lg.lat, lon: lg.lon }).eq('id', sess.id);
+    if (r.error){ this.disabled = false; m.textContent = 'Não foi possível salvar agora. Tente de novo.'; return; }
+    telaHoje(); };
+  if ($('#b-lugar-salvar')) $('#b-lugar-salvar').onclick = async function(){
+    var r = await sb.from('sessoes').update({ lugar: $('#i-lugar').value.trim() || null }).eq('id', sess.id);
+    m.textContent = r.error ? 'Não foi possível salvar agora. Tente de novo.' : 'Nome salvo.'; };
+  if ($('#b-lugar-apagar')) $('#b-lugar-apagar').onclick = async function(){
+    var r = await sb.from('sessoes').update({ lat: null, lon: null, lugar: null }).eq('id', sess.id);
+    if (r.error){ m.textContent = 'Não foi possível apagar agora. Tente de novo.'; return; }
+    telaHoje(); };
 }
 function ligarSeg(){
   var bc = document.createElement('button'); bc.className = 'btn ghost'; bc.id = 'b-crono-h'; bc.style.marginTop = '14px'; bc.innerHTML = ic('tempo')+' Cronômetro de rounds'; bc.onclick = telaCronometro; tela.appendChild(bc);
@@ -423,6 +461,8 @@ function telaConta(){
   tela.innerHTML = '<h1>Minha <span class="hl">conta</span></h1>'
    + '<div class="card"><div class="row"><span>Nome</span><b>'+esc(a.nome)+'</b></div><div class="row"><span>E-mail</span><span>'+esc(a.email)+'</span></div><div class="row"><span>Plano</span><span>'+plano+'</span></div><div class="row"><span>Onde treina</span><span>'+esc(a.local_padrao)+'</span></div></div>'
    + '<div class="card"><h3>Equipamento em casa</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" data-eq="halter"'+((a.equipamentos_casa||[]).indexOf('halter')>=0?' checked':'')+'> Halter ou kettlebell</label><label class="opt"><input type="checkbox" data-eq="elastico"'+((a.equipamentos_casa||[]).indexOf('elastico')>=0?' checked':'')+'> Elástico (faixa ou com alças)</label></div><p class="small muted" id="m-eq" style="margin-top:8px">No treino de casa, o app usa a versão do exercício com o que você tem, quando ela existe.</p></div>'
+   + '<div class="card"><h3>'+ic('pin')+' Lugar do treino</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" id="cb-local"'+(a.compartilha_local?' checked':'')+'> Guardar o lugar onde treinei</label></div>'
+   + '<p class="small muted" style="margin-top:8px">Desligado por padrão. Com ele ligado, ao concluir um treino fora de casa o celular pede a sua permissão e o app guarda o lugar de forma aproximada (cerca de 1 km), nunca o ponto exato. Treino de casa nunca guarda lugar. Quem vê: você, a equipe DEGRAU e o seu personal, se tiver. Ao desligar, os lugares já guardados são apagados.</p><p class="small" id="m-local" style="margin-top:8px"></p><div id="lugares"></div></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
    + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div>'+(S.acesso.em_teste && !S.acesso.teste_cancelado ? '<div class="row"><span>Teste grátis até</span><span>'+fmt(S.acesso.teste_ate)+'</span></div>' : '')+'<div class="row"><span>'+(S.acesso.em_teste ? '1ª cobrança' : 'Próximo vencimento')+'</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o botão "Cancelar assinatura" aqui nesta tela: é um clique, e o acesso continua até o fim do período já pago.</p></div>'
@@ -434,6 +474,23 @@ function telaConta(){
     var r = await sb.from('alunos').update({ equipamentos_casa: lista }).eq('user_id', S.user.id);
     if (r.error){ c.checked = !c.checked; $('#m-eq').textContent = 'Não foi possível salvar agora. Tente de novo.'; return; }
     S.aluno.equipamentos_casa = lista; $('#m-eq').textContent = 'Salvo. Vale a partir do próximo treino de casa.'; }; });
+  async function listarLugares(){
+    var el = $('#lugares'); if (!el) return; el.innerHTML = '';
+    if (!S.aluno.compartilha_local) return;
+    var q = await sb.from('sessoes').select('data,local,lat,lon,lugar').eq('user_id', S.user.id).not('lat','is',null).order('data',{ascending:false}).limit(5);
+    if (q.error || !q.data || !q.data.length || !$('#lugares')) return;
+    $('#lugares').innerHTML = '<p class="small muted" style="margin-top:12px">Últimos lugares guardados</p>' + q.data.map(function(x){
+      return '<div class="row"><span>'+fmt(x.data)+' · '+esc(x.lugar || NOME_LOCAL[x.local] || 'Treino')+'</span><span class="small">'+linkMapa(x.lat, x.lon)+'</span></div>'; }).join('');
+  }
+  listarLugares();
+  $('#cb-local').onchange = async function(){
+    var c = this, liga = c.checked, m = $('#m-local');
+    if (!liga && !confirm('Desligar apaga os lugares já guardados nos seus treinos. Continuar?')){ c.checked = true; return; }
+    var r = await sb.from('alunos').update({ compartilha_local: liga }).eq('user_id', S.user.id);
+    if (r.error){ c.checked = !liga; m.textContent = 'Não foi possível salvar agora. Tente de novo.'; return; }
+    S.aluno.compartilha_local = liga;
+    m.textContent = liga ? 'Ligado. Vale a partir do próximo treino fora de casa.' : 'Desligado. Os lugares guardados foram apagados.';
+    listarLugares(); };
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
   var bc = $('#cancelar'); if (bc) bc.onclick = async function(){
     if (!confirm(S.acesso.em_teste ? 'Cancelar a assinatura? Nada será cobrado, e seu acesso continua até o fim do teste grátis.' : 'Cancelar a assinatura? Seu acesso continua até o fim do período já pago. Se você for fundador, perde o preço de fundador.')) return;
