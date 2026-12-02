@@ -16,7 +16,8 @@
     ideia: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
     fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
     subir: '<path d="M6 15l6-6 6 6"/>',
-    descer: '<path d="M6 9l6 6 6-6"/>'
+    descer: '<path d="M6 9l6 6 6-6"/>',
+    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
   };
   window.ic = function (nome, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[nome] || '') + '</svg>';
