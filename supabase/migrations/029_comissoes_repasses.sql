@@ -141,8 +141,11 @@ declare cfg comissao_config; hoje date := (now() at time zone 'America/Sao_Paulo
 begin
   perform public.fn_comissoes_apurar();
   select * into cfg from comissao_config where chave = 'padrao';
+  -- Uma geração por vez, e o repasse leva exatamente as comissões somadas (ids lidos no mesmo passo).
+  perform pg_advisory_xact_lock(hashtext('degrau-repasses'));
   for r in
-    select k.parceiro_id, sum(k.valor) as saldo, rc.tipo_pessoa, rc.documento, rc.nome_titular, rc.chave_pix
+    select k.parceiro_id, sum(k.valor) as saldo, array_agg(k.id) as ids,
+           rc.tipo_pessoa, rc.documento, rc.nome_titular, rc.chave_pix
       from comissoes k join parceiros_recebimento rc on rc.parceiro_id = k.parceiro_id
      where k.status = 'liberada' and k.repasse_id is null
      group by k.parceiro_id, rc.tipo_pessoa, rc.documento, rc.nome_titular, rc.chave_pix
@@ -154,7 +157,7 @@ begin
     returning id into v_id;
     if v_id is not null then
       update comissoes set repasse_id = v_id, status = 'em_repasse', atualizado_em = now()
-       where parceiro_id = r.parceiro_id and status = 'liberada' and repasse_id is null;
+       where id = any(r.ids) and status = 'liberada' and repasse_id is null;
       n := n + 1;
     end if;
     v_id := null;
@@ -196,7 +199,7 @@ begin
         'origem', case when pa.comissao_pct is null then 'padrao' else 'parceiro' end,
         'entrou_no_painel', pa.user_id is not null,
         'recebimento', (select jsonb_build_object('tipo_pessoa', rc.tipo_pessoa, 'documento', rc.documento,
-                                                  'nome_titular', rc.nome_titular, 'chave_pix', rc.chave_pix)
+                                                  'nome_titular', rc.nome_titular, 'chave_pix', rc.chave_pix, 'atualizado_em', rc.atualizado_em)
                           from parceiros_recebimento rc where rc.parceiro_id = pa.id),
         'cupons', coalesce((select jsonb_agg(jsonb_build_object('codigo', cu.codigo, 'ativo', cu.ativo,
                               'comissao_pct', cu.comissao_pct, 'comissao_pct_alto', cu.comissao_pct_alto, 'limite_usos', cu.limite_usos,
@@ -238,7 +241,8 @@ begin
   select id into v from parceiros where user_id = auth.uid();
   if v is null then
     update parceiros set user_id = auth.uid(), atualizado_em = now()
-     where lower(email) = lower((select email from auth.users where id = auth.uid())) and user_id is null
+     where lower(email) = lower((select email from auth.users where id = auth.uid() and email_confirmed_at is not null))
+       and user_id is null
     returning id into v;
   end if;
   return v;
@@ -296,27 +300,30 @@ revoke all on function public.fn_parceiro_resumo() from public, anon;
 grant execute on function public.fn_parceiro_resumo() to authenticated;
 
 -- O parceiro cadastra ou troca os dados do Pix (upsert pelo parceiro)
+drop function if exists public.fn_parceiro_recebimento_salvar(text,text,text,text);
 create or replace function public.fn_parceiro_recebimento_salvar(
-  p_tipo_pessoa text, p_documento text, p_nome_titular text, p_chave_pix text
+  p_tipo_pessoa text, p_documento text, p_nome_titular text, p_chave_pix text, p_cpf_responsavel text default null
 ) returns text
 language plpgsql security definer set search_path = public as $$
 declare pa_id uuid; doc text := regexp_replace(coalesce(p_documento, ''), '\D', '', 'g');
+  resp text := nullif(regexp_replace(coalesce(p_cpf_responsavel, ''), '\D', '', 'g'), '');
 begin
   pa_id := public.fn_parceiro_da_sessao();
   if pa_id is null then raise exception 'Conta de parceiro não encontrada.'; end if;
   if p_tipo_pessoa not in ('pf','mei','pj') then raise exception 'Escolha pessoa física, MEI ou empresa.'; end if;
   if p_tipo_pessoa = 'pf' and not public.fn_cpf_valido(doc) then raise exception 'CPF inválido.'; end if;
   if p_tipo_pessoa in ('mei','pj') and not public.fn_cnpj_valido(doc) then raise exception 'CNPJ inválido.'; end if;
+  if p_tipo_pessoa in ('mei','pj') and (resp is null or not public.fn_cpf_valido(resp)) then raise exception 'Informe o CPF do responsável pelo MEI ou pela empresa.'; end if;
   if char_length(trim(coalesce(p_chave_pix, ''))) < 5 then raise exception 'Informe a chave Pix.'; end if;
-  insert into parceiros_recebimento (parceiro_id, tipo_pessoa, documento, nome_titular, chave_pix)
-  values (pa_id, p_tipo_pessoa, doc, trim(p_nome_titular), trim(p_chave_pix))
+  insert into parceiros_recebimento (parceiro_id, tipo_pessoa, documento, nome_titular, chave_pix, cpf_responsavel)
+  values (pa_id, p_tipo_pessoa, doc, trim(p_nome_titular), trim(p_chave_pix), case when p_tipo_pessoa = 'pf' then doc else resp end)
   on conflict (parceiro_id) do update set
-    tipo_pessoa = excluded.tipo_pessoa, documento = excluded.documento,
-    nome_titular = excluded.nome_titular, chave_pix = excluded.chave_pix, atualizado_em = now();
+    tipo_pessoa = excluded.tipo_pessoa, documento = excluded.documento, nome_titular = excluded.nome_titular,
+    chave_pix = excluded.chave_pix, cpf_responsavel = excluded.cpf_responsavel, atualizado_em = now();
   return 'ok';
 end $$;
-revoke all on function public.fn_parceiro_recebimento_salvar(text,text,text,text) from public, anon;
-grant execute on function public.fn_parceiro_recebimento_salvar(text,text,text,text) to authenticated;
+revoke all on function public.fn_parceiro_recebimento_salvar(text,text,text,text,text) from public, anon;
+grant execute on function public.fn_parceiro_recebimento_salvar(text,text,text,text,text) to authenticated;
 
 -- ---------- Agendamentos ----------
 -- Apuração de hora em hora (a consulta de 5 minutos do Asaas também chama) e repasse todo dia 10, às 8h de Brasília.

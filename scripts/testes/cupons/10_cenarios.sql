@@ -70,3 +70,24 @@ select set_config('t.uid','00000000-0000-0000-0000-00000000000a', false);
 select fn_repasse_registrar((select id from repasses limit 1), 'pix-123');
 select status, count(*), sum(valor) from comissoes group by 1;
 select jsonb_pretty(fn_painel_parceiros()->'historico');
+\echo '--- revisão: MEI sem CPF do responsável (ERRO esperado) e com CPF'
+select set_config('t.uid','00000000-0000-0000-0000-00000000000b', false);
+select fn_parceiro_recebimento_salvar('mei','11.222.333/0001-81','Piloto ME','piloto@x.com');
+select fn_parceiro_recebimento_salvar('mei','11.222.333/0001-81','Piloto ME','piloto@x.com','111.444.777-35');
+select tipo_pessoa, documento, cpf_responsavel from parceiros_recebimento;
+\echo '--- revisão: teto baixo não impede desativar cupom acima do teto'
+select set_config('t.uid','00000000-0000-0000-0000-00000000000a', false);
+select fn_comissao_config_salvar(20,10,25);
+select codigo, ativo, comissao_pct from cupons;
+update cupons set ativo = false where comissao_pct > 25;
+select codigo, ativo, comissao_pct from cupons;
+select fn_comissao_config_salvar(20,10,50);
+\echo '--- revisão: histórico sem linhas fantasmas (upsert igual não grava)'
+select count(*) as antes from comissao_alteracoes;
+select fn_parceiro_salvar('piloto@x.com','Piloto Teste','piloto',35,null);
+select count(*) as depois_igual from comissao_alteracoes;
+\echo '--- revisão: e-mail não confirmado não vira parceiro'
+insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-0000-0000-0000000000ee','falso@x.com',null);
+insert into parceiros (email, nome, tipo) values ('falso@x.com','Falso','outro') on conflict (email) do nothing;
+select set_config('t.uid','00000000-0000-0000-0000-0000000000ee', false);
+select fn_parceiro_resumo()->>'parceiro' as parceiro_deve_ser_false, (select user_id from parceiros where email='falso@x.com') is null as nao_ligou;

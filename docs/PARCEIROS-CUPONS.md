@@ -58,6 +58,10 @@ Teste no sandbox do Asaas, com a migração aplicada num banco de teste:
 - [ ] Pagamento confirmado → comissão "a liberar"; 30 dias depois → "liberada"; reembolso → estorno.
 - [ ] Dia 10: o repasse aparece no painel; "Marcar como pago" fecha as comissões.
 - [ ] Parceiro tentando usar o próprio cupom: recusado. Mesmo CPF com o mesmo parceiro duas vezes: recusado.
+- [ ] Mesma conta com outro CPF digitado e o mesmo parceiro: recusado.
+- [ ] Assinar com cupom no teste grátis e cancelar antes de pagar: o uso do cupom é liberado.
+- [ ] Dois pedidos de cupom na mesma renovação ao mesmo tempo: só um vale.
+- [ ] No Supabase do degrau, Authentication → "Confirm email" ligado. Sem isso, alguém criaria conta com o e-mail do parceiro e veria o painel dele.
 
 **Data para ligar:** depois da abertura de 12/12, para não mexer na cobrança na semana do lançamento.
 

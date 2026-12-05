@@ -271,7 +271,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         <label class="note"><input type="checkbox" name="ativo" checked> ativo</label>
         <button class="btn sm">Salvar cupom</button>
       </form>
-      <p class="note" style="margin-top:6px">Percentual vazio usa o nível de cima: cupom → parceiro → regra padrão. Código vazou? Desative e crie outro. Mudança de percentual vale para as próximas cobranças; o que já foi calculado não muda.</p>
+      <p class="note" style="margin-top:6px">Para mudar um cupom, clique no código dele na tabela. Percentual vazio usa o nível de cima: cupom → parceiro → regra padrão. Código vazou? Desative e crie outro. Mudança de percentual vale para as próximas cobranças; o que já foi calculado não muda.</p>
       <h3 style="margin:20px 0 8px;font-size:14px">Repasses</h3>
       <div id="repasses-lista"></div>
       <p class="note" style="margin-top:6px">Pessoa física: o pagamento sai por RPA, com INSS e imposto retidos conforme o contador. MEI ou empresa: só com a nota fiscal do parceiro.</p>
@@ -629,12 +629,12 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     var ps = PARC.parceiros || [];
     $('parc-resumo').textContent = ps.filter(function(p){ return p.ativo; }).length + ' ativos · teto ' + pctTxt(c.pct_maximo);
     $('parc-linhas').innerHTML = ps.length ? ps.map(function(p){
-      var cups = (p.cupons||[]).map(function(cu){ return '<span style="'+(cu.ativo?'':'text-decoration:line-through;color:var(--gray)')+'">'+esc(cu.codigo)+'</span> <span class="e">('+cu.usos+(cu.limite_usos?'/'+cu.limite_usos:'')+')'+(cu.comissao_pct!=null?' · '+pctTxt(cu.comissao_pct):'')+'</span>'; }).join('<br>') || '<span class="e">sem cupom</span>';
+      var cups = (p.cupons||[]).map(function(cu){ return '<a href="#" title="Editar cupom" data-cupom-edit="'+esc(cu.codigo)+'" data-parc="'+esc(p.id)+'" style="color:inherit;'+(cu.ativo?'':'text-decoration:line-through;color:var(--gray)')+'">'+esc(cu.codigo)+'</a> <span class="e">('+cu.usos+(cu.limite_usos?'/'+cu.limite_usos:'')+')'+(cu.comissao_pct!=null?' · '+pctTxt(cu.comissao_pct):'')+'</span>'; }).join('<br>') || '<span class="e">sem cupom</span>';
       return '<tr><td><div class="n">'+esc(p.nome)+(p.ativo?'':' <span class="e">(inativo)</span>')+'</div><div class="e">'+esc(p.email)+' · '+(TIPO_P[p.tipo]||p.tipo)+(p.entrou_no_painel?'':' · ainda não entrou no painel')+'</div></td>'
         + '<td>'+cups+'</td>'
         + '<td>'+pctTxt(p.pct_efetivo)+' <span class="e">('+(p.origem==='parceiro'?'do parceiro':'padrão')+')</span><br><span class="e">Acomp./Premium '+pctTxt(p.pct_efetivo_alto)+'</span></td>'
         + '<td>'+num(p.vendas)+' / '+num(p.ativas)+'</td><td>'+brl(p.a_liberar)+'</td><td><b>'+brl(p.saldo)+'</b></td><td>'+brl(p.repassado)+'</td>'
-        + '<td>'+(p.recebimento ? (p.recebimento.tipo_pessoa||'').toUpperCase() : '<span class="e">não cadastrado</span>')+'</td>'
+        + '<td>'+(p.recebimento ? (p.recebimento.tipo_pessoa||'').toUpperCase()+(p.recebimento.atualizado_em?'<div class="e">Pix atualizado em '+data(p.recebimento.atualizado_em)+'</div>':'') : '<span class="e">não cadastrado</span>')+'</td>'
         + '<td><button class="btn ghost sm" data-parc-edit="'+esc(p.id)+'">Editar</button></td></tr>';
     }).join('') : '<tr><td colspan="9" class="empty">Nenhum parceiro ainda. Cadastre o primeiro abaixo.</td></tr>';
     $('f-cupom').parceiro.innerHTML = ps.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.nome)+'</option>'; }).join('');
@@ -663,6 +663,17 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   });
   $('parc-limpar').addEventListener('click', function(){ var f = $('f-parceiro'); f.reset(); f.email.readOnly = false; $('parc-form-tit').textContent = 'Novo parceiro'; });
   $('parc-linhas').addEventListener('click', function(e){
+    var cod = e.target.getAttribute('data-cupom-edit');
+    if (cod && PARC){
+      e.preventDefault();
+      var dono = PARC.parceiros.filter(function(x){ return x.id === e.target.getAttribute('data-parc'); })[0];
+      var cu = dono && (dono.cupons||[]).filter(function(x){ return x.codigo === cod; })[0], fc = $('f-cupom'); if (!cu) return;
+      // Carrega o cupom como está, para salvar sem apagar percentual nem limite.
+      fc.codigo.value = cu.codigo; fc.parceiro.value = dono.id;
+      fc.pct.value = cu.comissao_pct == null ? '' : cu.comissao_pct; fc.pct_alto.value = cu.comissao_pct_alto == null ? '' : cu.comissao_pct_alto;
+      fc.limite.value = cu.limite_usos == null ? '' : cu.limite_usos; fc.ativo.checked = !!cu.ativo;
+      fc.scrollIntoView({behavior:'smooth', block:'center'}); return;
+    }
     var id = e.target.getAttribute('data-parc-edit'); if (!id || !PARC) return;
     var p = PARC.parceiros.filter(function(x){ return x.id === id; })[0], f = $('f-parceiro'); if (!p) return;
     f.email.value = p.email; f.email.readOnly = true; f.nome.value = p.nome; f.tipo.value = p.tipo;
@@ -675,7 +686,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     var r = await sb.rpc('fn_cupom_salvar', { p_codigo: f.codigo.value, p_parceiro_id: f.parceiro.value,
       p_comissao_pct: numOuNulo(f.pct.value), p_comissao_pct_alto: numOuNulo(f.pct_alto.value), p_limite_usos: lim == null ? null : Math.round(lim), p_ativo: f.ativo.checked });
     if (r.error) return alert(r.error.message);
-    alert('Cupom ' + r.data + ' salvo. Link para o parceiro divulgar: degrau.fit/?cupom=' + r.data); f.codigo.value = ''; carregarParceiros();
+    alert('Cupom ' + r.data + ' salvo. Link para o parceiro divulgar: degrau.fit/?cupom=' + r.data); f.reset(); carregarParceiros();
   });
   $('repasses-lista').addEventListener('click', async function(e){
     var id = e.target.getAttribute('data-repasse'); if (!id) return;

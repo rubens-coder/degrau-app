@@ -130,10 +130,18 @@ Deno.serve(async (req) => {
     // 5. Cupom: assinatura com desconto na 1ª cobrança volta ao preço cheio assim que essa cobrança existe no Asaas
     let restaurados = 0;
     const { data: pendentes } = await db.from("atribuicoes")
-      .select("assinatura_id,inicio,valor_cheio,valor_desconto").eq("valor_restaurado", false).limit(50);
+      .select("assinatura_id,inicio,valor_cheio,valor_desconto").eq("valor_restaurado", false).order("criado_em").limit(50);
+    const { data: ativas } = await db.from("asaas_assinaturas").select("asaas_id")
+      .in("asaas_id", (pendentes || []).map((a) => a.assinatura_id)).eq("status", "ACTIVE");
+    const ativaSet = new Set((ativas || []).map((x) => x.asaas_id));
     for (const a of pendentes || []) {
       try {
-        const pays = (await asaas(`/subscriptions/${a.assinatura_id}/payments`))?.data || [];
+        if (!ativaSet.has(a.assinatura_id)) {
+          // Assinatura encerrada: não há preço a devolver. Marca para não ocupar a fila.
+          await db.from("atribuicoes").update({ valor_restaurado: true }).eq("assinatura_id", a.assinatura_id).eq("inicio", a.inicio);
+          continue;
+        }
+        const pays = (await asaas(`/subscriptions/${a.assinatura_id}/payments?limit=100`))?.data || [];
         const p = pays.find((x: any) => Math.abs(Number(x.value) - Number(a.valor_desconto)) < 0.005);
         if (!p) continue;
         const r = await fetch(`${BASE}/subscriptions/${a.assinatura_id}`, {

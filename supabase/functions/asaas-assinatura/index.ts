@@ -50,7 +50,7 @@ const PLANOS_COM_CUPOM = ["essencial", "semestral", "anual", "acompanhado", "pre
 const comDesconto = (cheio: number, pct: number) => Math.round(cheio * (100 - pct)) / 100; // em centavos, sem arredondar duas vezes
 
 type CupomOk = { codigo: string; parceiro_id: string; desconto_pct: number; meses: number };
-async function conferirCupom(codigoBruto: unknown, plano: string, user: { id: string; email?: string }, cpf: string, cpfHash: string):
+async function conferirCupom(codigoBruto: unknown, plano: string, user: { id: string; email?: string }, cpfs: string[], cpfHashes: string[]):
   Promise<{ ok: CupomOk } | { erro: string }> {
   const codigo = String(codigoBruto || "").trim().toUpperCase();
   if (!/^[A-Z0-9]{3,20}$/.test(codigo)) return { erro: "Cupom inválido." };
@@ -60,15 +60,16 @@ async function conferirCupom(codigoBruto: unknown, plano: string, user: { id: st
     .eq("codigo", codigo).maybeSingle();
   const pa = (c as any)?.parceiros;
   if (!c || !c.ativo || !pa?.ativo) return { erro: "Cupom não encontrado ou encerrado." };
-  const { data: rc } = await db.from("parceiros_recebimento").select("documento").eq("parceiro_id", c.parceiro_id).maybeSingle();
-  if (pa.user_id === user.id || String(pa.email).toLowerCase() === String(user.email || "").toLowerCase() || rc?.documento === cpf) {
+  const { data: rc } = await db.from("parceiros_recebimento").select("documento,cpf_responsavel").eq("parceiro_id", c.parceiro_id).maybeSingle();
+  if (pa.user_id === user.id || String(pa.email).toLowerCase() === String(user.email || "").toLowerCase() || cpfs.some((x) => x && (x === rc?.documento || x === rc?.cpf_responsavel))) {
     return { erro: "O cupom não vale para a conta do próprio parceiro." };
   }
   if (c.limite_usos) {
     const { count } = await db.from("atribuicoes").select("*", { count: "exact", head: true }).eq("cupom", codigo);
     if ((count || 0) >= c.limite_usos) return { erro: "Este cupom já atingiu o limite de usos." };
   }
-  const { data: ja } = await db.from("atribuicoes").select("assinatura_id").eq("cpf_hash", cpfHash).eq("parceiro_id", c.parceiro_id).limit(1);
+  const { data: ja } = await db.from("atribuicoes").select("assinatura_id").eq("parceiro_id", c.parceiro_id)
+    .or(`user_id.eq.${user.id},cpf_hash.in.(${cpfHashes.join(",")})`).limit(1);
   if ((ja || []).length) return { erro: "Você já usou um cupom deste parceiro." };
   const { data: cfg } = await db.from("comissao_config").select("desconto_pct,meses_comissao").eq("chave", "padrao").single();
   return { ok: { codigo, parceiro_id: c.parceiro_id, desconto_pct: Number(cfg?.desconto_pct ?? 10), meses: Number(cfg?.meses_comissao ?? 12) } };
@@ -82,7 +83,7 @@ function fimJanela(inicio: string, meses: number) {
 }
 // Depois que a 1ª cobrança (com desconto) existe, as próximas voltam ao preço cheio.
 async function restaurarPreco(subId: string, inicio: string, cheio: number, desconto: number, pagamentos?: any[]) {
-  const lista = pagamentos || (await asaas("GET", `/subscriptions/${subId}/payments`))?.data || [];
+  const lista = pagamentos || (await asaas("GET", `/subscriptions/${subId}/payments?limit=100`))?.data || [];
   const p = lista.find((x: any) => Math.abs(Number(x.value) - desconto) < 0.005);
   if (!p) return false;
   await asaas("PUT", `/subscriptions/${subId}`, { value: cheio, updatePendingPayments: false });
@@ -151,6 +152,10 @@ Deno.serve(async (req) => {
       for (const s of subs || []) {
         await asaas("DELETE", `/subscriptions/${s.asaas_id}`);
         await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: new Date().toISOString(), atualizado_em: new Date().toISOString() }).eq("asaas_id", s.asaas_id);
+        // Cancelou antes de pagar (ex.: no teste grátis): o cupom não conta como usado.
+        const { count: pagos } = await db.from("asaas_pagamentos").select("*", { count: "exact", head: true })
+          .eq("assinatura_id", s.asaas_id).not("pago_em", "is", null);
+        if (!pagos) await db.from("atribuicoes").delete().eq("assinatura_id", s.asaas_id);
       }
       return resp({ ok: true, canceladas: (subs || []).length });
     }
@@ -166,7 +171,7 @@ Deno.serve(async (req) => {
       const cheio = Number(sub.valor_cheio);
       if (sub.plano === "anual" && cheio !== PLANOS.anual.valor) return resp({ erro: "Sua assinatura já tem o preço da promoção do Anual." }, 400);
       const limite = diaBR(30);
-      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments`);
+      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments?limit=100`);
       const prox = (pays?.data || [])
         .filter((p: any) => p.status === "PENDING" && String(p.dueDate) <= limite && Math.abs(Number(p.value) - cheio) < 0.005)
         .sort((x: any, y: any) => String(x.dueDate).localeCompare(String(y.dueDate)))[0];
@@ -176,22 +181,26 @@ Deno.serve(async (req) => {
       const cliente = await asaas("GET", `/customers/${sub.cliente_id}`);
       const cpfR = String(cliente?.cpfCnpj || "").replace(/\D/g, "");
       const hashR = await sha256("degrau:" + cpfR);
-      const conf = await conferirCupom(body.cupom, String(sub.plano), user, cpfR, hashR);
+      const conf = await conferirCupom(body.cupom, String(sub.plano), user, [cpfR], [hashR]);
       if ("erro" in conf) return resp({ erro: conf.erro }, 400);
       const c = conf.ok, hoje = diaBR(), novo = comDesconto(cheio, c.desconto_pct);
-      await asaas("PUT", `/payments/${prox.id}`, { billingType: prox.billingType, dueDate: prox.dueDate, value: novo });
-      const { data: anteriores } = await db.from("atribuicoes").update({ encerrada_em: hoje })
-        .eq("assinatura_id", sub.asaas_id).is("encerrada_em", null).select("inicio");
-      const { error: ea } = await db.from("atribuicoes").upsert({
+      // 1) Reserva a renovação: só um pedido grava (chave assinatura+dia e cobrança única).
+      const { data: nova, error: ea } = await db.from("atribuicoes").upsert({
         assinatura_id: sub.asaas_id, inicio: hoje, cupom: c.codigo, parceiro_id: c.parceiro_id, user_id: user.id,
         cpf_hash: hashR, plano: sub.plano, valor_cheio: cheio, valor_desconto: novo, desconto_pagamento_id: prox.id,
         valor_restaurado: true, comissao_ate: fimJanela(hoje, c.meses),
-      }, { onConflict: "assinatura_id,inicio" });
-      if (ea) {
-        // Desfaz: cobrança volta ao preço cheio e a janela anterior reabre.
-        await asaas("PUT", `/payments/${prox.id}`, { billingType: prox.billingType, dueDate: prox.dueDate, value: cheio }).catch(() => {});
+      }, { onConflict: "assinatura_id,inicio", ignoreDuplicates: true }).select("inicio");
+      if (ea || !(nova || []).length) return resp({ erro: "Esta renovação já tem um cupom." }, 409);
+      // 2) Fecha a janela do parceiro anterior.
+      const { data: anteriores } = await db.from("atribuicoes").update({ encerrada_em: hoje })
+        .eq("assinatura_id", sub.asaas_id).is("encerrada_em", null).neq("inicio", hoje).select("inicio");
+      // 3) Muda a cobrança. Se o Asaas recusar, desfaz tudo.
+      try {
+        await asaas("PUT", `/payments/${prox.id}`, { billingType: prox.billingType, dueDate: prox.dueDate, value: novo });
+      } catch (e) {
+        await db.from("atribuicoes").delete().eq("assinatura_id", sub.asaas_id).eq("inicio", hoje);
         for (const a of anteriores || []) await db.from("atribuicoes").update({ encerrada_em: null }).eq("assinatura_id", sub.asaas_id).eq("inicio", a.inicio);
-        return resp({ erro: "Não foi possível aplicar o cupom. Tente de novo." }, 409);
+        throw e;
       }
       return resp({ ok: true, valor: novo, vencimento: prox.dueDate });
     }
@@ -203,7 +212,7 @@ Deno.serve(async (req) => {
       if (!ids.length) return resp({ erro: "Nenhuma assinatura encontrada." }, 404);
       const { data: sub } = await db.from("asaas_assinaturas").select("asaas_id").in("cliente_id", ids).eq("status", "ACTIVE").limit(1).maybeSingle();
       if (!sub) return resp({ erro: "Nenhuma assinatura ativa." }, 404);
-      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments`);
+      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments?limit=100`);
       const aberta = (pays?.data || [])
         .filter((p: any) => ["PENDING", "OVERDUE"].includes(p.status))
         .sort((x: any, y: any) => String(x.dueDate).localeCompare(String(y.dueDate)))[0];
@@ -224,14 +233,7 @@ Deno.serve(async (req) => {
       if ((count || 0) >= 50) return resp({ erro: "As 50 vagas de fundador acabaram. Escolha o Essencial." }, 409);
     }
 
-    // Cupom: confere antes de criar qualquer coisa no Asaas
-    const cpfHash = await sha256("degrau:" + cpf);
-    let cupom: CupomOk | null = null;
-    if (String(body.cupom || "").trim()) {
-      const conf = await conferirCupom(body.cupom, String(body.plano), user, cpf, cpfHash);
-      if ("erro" in conf) return resp({ erro: conf.erro }, 400);
-      cupom = conf.ok;
-    }
+    let cpfHash = await sha256("degrau:" + cpf);
 
     // já tem assinatura ativa? não duplica
     const { data: cliLocal } = await db.from("asaas_clientes").select("asaas_id").eq("user_id", user.id).maybeSingle();
@@ -251,6 +253,20 @@ Deno.serve(async (req) => {
         name: nome, email, cpfCnpj: cpf, mobilePhone: aluno?.whatsapp || undefined, externalReference: user.id,
       });
       clienteId = c.id;
+    }
+    // Cupom: confere com o CPF digitado e com o CPF que o cliente já tem no Asaas,
+    // para que trocar o CPF digitado não permita usar o cupom de novo.
+    let cupom: CupomOk | null = null;
+    if (String(body.cupom || "").trim()) {
+      const cpfs = [cpf], hashes = [cpfHash];
+      if (clienteId) {
+        const cli = await asaas("GET", `/customers/${clienteId}`).catch(() => null);
+        const cpfConta = String(cli?.cpfCnpj || "").replace(/\D/g, "");
+        if (cpfConta && cpfConta !== cpf) { cpfs.push(cpfConta); hashes.push(await sha256("degrau:" + cpfConta)); cpfHash = hashes[1]; }
+      }
+      const conf = await conferirCupom(body.cupom, String(body.plano), user, cpfs, hashes);
+      if ("erro" in conf) return resp({ erro: conf.erro }, 400);
+      cupom = conf.ok;
     }
     await db.from("asaas_clientes").upsert({ asaas_id: clienteId, nome, email, telefone: aluno?.whatsapp || null, user_id: user.id, atualizado_em: new Date().toISOString() }, { onConflict: "asaas_id" });
 
@@ -303,7 +319,7 @@ Deno.serve(async (req) => {
       if (ea) return await desfazer("Não foi possível aplicar o cupom. Tente de novo.");
     }
 
-    const pays = await asaas("GET", `/subscriptions/${sub.id}/payments`);
+    const pays = await asaas("GET", `/subscriptions/${sub.id}/payments?limit=100`);
     // Preço cheio de volta para as próximas cobranças. Se falhar aqui, a asaas-sync tenta de novo em 5 minutos.
     if (cupom) await restaurarPreco(sub.id, hoje, valorCheio, valor, pays?.data).catch(() => false);
 

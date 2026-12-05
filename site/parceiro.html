@@ -165,6 +165,7 @@ footer{color:var(--gray);font-size:12px;margin-top:32px;text-align:center}
     return resumo + '<form id="f-rc"' + (rc ? ' hidden' : '') + '>'
       + '<label>Como você recebe<select name="tipo"><option value="mei">MEI (emite nota fiscal)</option><option value="pj">Empresa (emite nota fiscal)</option><option value="pf">Pessoa física (RPA, com INSS e imposto retidos)</option></select></label>'
       + '<label><span id="lb-doc">CNPJ</span><input name="doc" inputmode="numeric" required></label>'
+      + '<label id="lb-resp">CPF do responsável (sócio ou titular do MEI)<input name="resp" inputmode="numeric"></label>'
       + '<label>Nome do titular<input name="nome" required></label>'
       + '<label>Chave Pix<input name="pix" required></label>'
       + '<p class="note" style="margin-top:8px">A chave Pix precisa ser do mesmo titular do documento. Como pessoa física, o valor sai com os descontos de INSS e imposto previstos em lei; como MEI ou empresa, você recebe o valor cheio contra a nota fiscal.</p>'
@@ -174,11 +175,11 @@ footer{color:var(--gray);font-size:12px;margin-top:32px;text-align:center}
     var f = $('#f-rc'); if (!f) return;
     if ($('#rc-editar')) $('#rc-editar').onclick = function(){ f.hidden = false; this.hidden = true; };
     if (rc) f.tipo.value = rc.tipo_pessoa;
-    var doc = function(){ $('#lb-doc').textContent = f.tipo.value === 'pf' ? 'CPF' : 'CNPJ'; };
+    var doc = function(){ var pf = f.tipo.value === 'pf'; $('#lb-doc').textContent = pf ? 'CPF' : 'CNPJ'; $('#lb-resp').style.display = pf ? 'none' : ''; f.resp.required = !pf; };
     f.tipo.onchange = doc; doc();
     f.onsubmit = async function(e){
       e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
-      var r = await sb.rpc('fn_parceiro_recebimento_salvar', { p_tipo_pessoa: f.tipo.value, p_documento: f.doc.value, p_nome_titular: f.nome.value, p_chave_pix: f.pix.value });
+      var r = await sb.rpc('fn_parceiro_recebimento_salvar', { p_tipo_pessoa: f.tipo.value, p_documento: f.doc.value, p_nome_titular: f.nome.value, p_chave_pix: f.pix.value, p_cpf_responsavel: f.tipo.value === 'pf' ? null : f.resp.value });
       b.disabled = false;
       if (r.error){ $('#m-rc').innerHTML = '<div class="err">' + esc(r.error.message) + '</div>'; return; }
       iniciar();

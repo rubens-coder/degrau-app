@@ -52,9 +52,12 @@ create table if not exists public.parceiros_recebimento (
   documento     text not null check (documento ~ '^(\d{11}|\d{14})$'),
   nome_titular  text not null check (char_length(nome_titular) between 2 and 120),
   chave_pix     text not null check (char_length(chave_pix) between 5 and 140),
+  cpf_responsavel text check (cpf_responsavel ~ '^\d{11}$'),  -- MEI e empresa: CPF de quem responde (trava do cupom próprio)
   atualizado_em timestamptz not null default now(),
   check ((tipo_pessoa = 'pf' and char_length(documento) = 11) or (tipo_pessoa in ('mei','pj') and char_length(documento) = 14))
 );
+
+alter table public.parceiros_recebimento add column if not exists cpf_responsavel text check (cpf_responsavel ~ '^\d{11}$');
 
 -- ---------- Cupons ----------
 create table if not exists public.cupons (
@@ -90,6 +93,10 @@ create table if not exists public.atribuicoes (
   unique (cpf_hash, parceiro_id)
 );
 create index if not exists atribuicoes_parceiro_idx on public.atribuicoes (parceiro_id);
+-- Uma vez por conta para cada parceiro, além de uma vez por CPF (quem troca o CPF digitado não ganha de novo).
+create unique index if not exists atribuicoes_conta_parceiro_uq on public.atribuicoes (user_id, parceiro_id) where user_id is not null;
+-- Uma cobrança com desconto pertence a um cupom só (evita dois cupons na mesma renovação).
+create unique index if not exists atribuicoes_pagamento_uq on public.atribuicoes (desconto_pagamento_id) where desconto_pagamento_id is not null;
 
 -- ---------- Histórico de mudanças de percentual ----------
 create table if not exists public.comissao_alteracoes (
@@ -104,31 +111,38 @@ create table if not exists public.comissao_alteracoes (
 );
 
 -- ---------- Trava do teto e registro das mudanças ----------
+-- A trava roda antes de gravar e só olha o percentual quando ele muda (desativar um parceiro acima de um teto
+-- novo continua possível). O registro roda depois de gravar, em gatilhos separados: assim um upsert que vira
+-- UPDATE não deixa linha fantasma de "criação" no histórico.
 create or replace function public.fn_comissao_trava_tg() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare mx numeric; v_alvo text := case tg_table_name when 'parceiros' then 'parceiro' else 'cupom' end;
-  v_id text := coalesce(to_jsonb(new)->>'codigo', to_jsonb(new)->>'id');
+declare mx numeric;
 begin
+  if tg_op = 'UPDATE' and new.comissao_pct is not distinct from old.comissao_pct
+     and new.comissao_pct_alto is not distinct from old.comissao_pct_alto then
+    return new;
+  end if;
   select pct_maximo into mx from comissao_config where chave = 'padrao';
   if coalesce(new.comissao_pct, 0) > mx or coalesce(new.comissao_pct_alto, 0) > mx then
     raise exception 'A comissão máxima permitida é de % por cento.', mx using errcode = 'check_violation';
   end if;
-  if tg_op = 'INSERT' then
-    if new.comissao_pct is not null then
-      insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct', null, new.comissao_pct, auth.uid());
-    end if;
-    if new.comissao_pct_alto is not null then
-      insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct_alto', null, new.comissao_pct_alto, auth.uid());
-    end if;
-  else
-    if new.comissao_pct is distinct from old.comissao_pct then
-      insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct', old.comissao_pct, new.comissao_pct, auth.uid());
-    end if;
-    if new.comissao_pct_alto is distinct from old.comissao_pct_alto then
-      insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct_alto', old.comissao_pct_alto, new.comissao_pct_alto, auth.uid());
-    end if;
-  end if;
   return new;
+end $$;
+
+create or replace function public.fn_comissao_log_tg() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v_alvo text := case tg_table_name when 'parceiros' then 'parceiro' else 'cupom' end;
+  v_id text := coalesce(to_jsonb(new)->>'codigo', to_jsonb(new)->>'id');
+  a_pct numeric := case when tg_op = 'UPDATE' then old.comissao_pct end;
+  a_alto numeric := case when tg_op = 'UPDATE' then old.comissao_pct_alto end;
+begin
+  if (tg_op = 'INSERT' and new.comissao_pct is not null) or (tg_op = 'UPDATE' and new.comissao_pct is distinct from old.comissao_pct) then
+    insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct', a_pct, new.comissao_pct, auth.uid());
+  end if;
+  if (tg_op = 'INSERT' and new.comissao_pct_alto is not null) or (tg_op = 'UPDATE' and new.comissao_pct_alto is distinct from old.comissao_pct_alto) then
+    insert into comissao_alteracoes (alvo, alvo_id, campo, antes, depois, por) values (v_alvo, v_id, 'comissao_pct_alto', a_alto, new.comissao_pct_alto, auth.uid());
+  end if;
+  return null;
 end $$;
 
 drop trigger if exists trg_parceiros_comissao on public.parceiros;
@@ -137,6 +151,18 @@ create trigger trg_parceiros_comissao before insert or update on public.parceiro
 drop trigger if exists trg_cupons_comissao on public.cupons;
 create trigger trg_cupons_comissao before insert or update on public.cupons
   for each row execute function public.fn_comissao_trava_tg();
+drop trigger if exists trg_parceiros_comissao_log_i on public.parceiros;
+create trigger trg_parceiros_comissao_log_i after insert on public.parceiros
+  for each row execute function public.fn_comissao_log_tg();
+drop trigger if exists trg_parceiros_comissao_log_u on public.parceiros;
+create trigger trg_parceiros_comissao_log_u after update on public.parceiros
+  for each row execute function public.fn_comissao_log_tg();
+drop trigger if exists trg_cupons_comissao_log_i on public.cupons;
+create trigger trg_cupons_comissao_log_i after insert on public.cupons
+  for each row execute function public.fn_comissao_log_tg();
+drop trigger if exists trg_cupons_comissao_log_u on public.cupons;
+create trigger trg_cupons_comissao_log_u after update on public.cupons
+  for each row execute function public.fn_comissao_log_tg();
 
 create or replace function public.fn_comissao_config_log_tg() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -289,6 +315,10 @@ begin
   end if;
   if c.user_id = auth.uid() or lower(c.email) = lower((select email from auth.users where id = auth.uid())) then
     return jsonb_build_object('valido', false, 'motivo', 'O cupom não vale para a conta do próprio parceiro.');
+  end if;
+  if exists (select 1 from atribuicoes a join cupons cu2 on cu2.codigo = c.codigo
+              where a.user_id = auth.uid() and a.parceiro_id = cu2.parceiro_id) then
+    return jsonb_build_object('valido', false, 'motivo', 'Você já usou um cupom deste parceiro.');
   end if;
   if c.limite_usos is not null then
     select count(*) into usos from atribuicoes where cupom = c.codigo;
