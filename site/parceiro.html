@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do parceiro · DEGRAU</title>
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F135;--graf:#15171C;--graf2:#1E2128;--graf3:#262A31;--line:#2A2E36;--off:#F5F5F0;--gray:#9AA0A8;--warn:#FF7A45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graf);color:var(--off);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 48px}
+header{border-bottom:1px solid var(--line);margin-bottom:8px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:19px;color:var(--off);text-decoration:none}
+.logo svg{height:20px}
+.logo small{font-family:Inter;font-weight:600;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(26px,5vw,34px);margin:24px 0 6px}
+h2{font-size:16px;margin-bottom:12px;letter-spacing:.02em}
+.hl{color:var(--lime)}
+.sub{color:var(--gray);margin-bottom:20px}
+.card{background:var(--graf2);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--graf2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi .l{color:var(--gray);font-size:13px;font-weight:600}
+.kpi .v{font-family:"Archivo Black";font-size:28px;line-height:1.15;margin-top:4px}
+.kpi .h{color:var(--gray);font-size:12px;margin-top:2px}
+.kpi.hl{border-color:var(--lime)} .kpi.hl .v{color:var(--lime)}
+.btn{background:var(--lime);color:var(--graf);font:700 14px Inter,sans-serif;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 0}
+input,select{display:block;width:100%;margin-top:6px;background:var(--graf);color:var(--off);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.note{color:var(--gray);font-size:13px}
+.err{background:#3a1d14;color:#FFB79A;border-radius:12px;padding:12px;font-weight:600;margin-top:12px}
+.ok{background:#25300F;color:#E4F7A8;border-radius:12px;padding:12px;font-weight:600;margin-top:12px}
+.cupom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cupom:last-child{border-bottom:0}
+.cupom code{font:700 20px "Archivo Black",Inter;letter-spacing:.04em;color:var(--lime)}
+.login{max-width:420px;margin:0 auto;padding:40px 20px}
+ul.regras{margin:6px 0 0 18px;color:#C4C8CE;font-size:14px}
+ul.regras li{margin:6px 0}
+footer{color:var(--gray);font-size:12px;margin-top:32px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="18" width="11" height="14" rx="2.5" fill="#F5F5F0"/><rect x="16" y="10" width="11" height="22" rx="2.5" fill="#F5F5F0"/><rect x="32" y="0" width="11" height="32" rx="2.5" fill="#C8F135"/></svg>DEGRAU <small>parceiros</small></a>
+  <button class="btn ghost sm" id="sair" hidden>Sair</button>
+</div></header>
+<main class="wrap" id="tela"><p class="sub" style="margin-top:24px">Carregando…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var sb = supabase.createClient(
+    "https://qfqfohsjrjvowryovldz.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmcWZvaHNqcmp2b3dyeW92bGR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTA4MTUsImV4cCI6MjExMTQ4NjgxNX0.6Lrqr89Do1pGp4dGHH5N9BHJjcWk-3Ub08cp3dzhSWo"
+  );
+  var RECUPERANDO = /type=recovery/.test(location.hash);
+  var tela = document.getElementById('tela');
+  var $ = function(s){ return tela.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function brl(v){ return Number(v || 0).toLocaleString('pt-BR', { style:'currency', currency:'BRL' }); }
+  function pct(v){ return String(Number(v)).replace('.', ',') + '%'; }
+  function mes(iso){ var m = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']; return m[Number(String(iso).slice(5,7)) - 1] + '/' + String(iso).slice(0,4); }
+  function dia(iso){ return new Date(iso).toLocaleDateString('pt-BR', { timeZone:'America/Sao_Paulo' }); }
+
+  /* ---------- ENTRAR / PRIMEIRO ACESSO / ESQUECI A SENHA ---------- */
+  function telaEntrar(modo, aviso){
+    document.getElementById('sair').hidden = true;
+    var criar = modo === 'criar';
+    tela.innerHTML = '<div class="login"><h1>Painel do <span class="hl">parceiro</span></h1>'
+      + '<p class="sub">' + (criar ? 'Primeiro acesso: use o mesmo e-mail que você passou para a equipe DEGRAU e crie uma senha.' : 'Acompanhe o seu cupom, a sua comissão e os seus repasses.') + '</p>'
+      + (aviso ? '<div class="ok">' + aviso + '</div>' : '')
+      + '<form id="f"><label>E-mail<input type="email" name="email" autocomplete="username" required></label>'
+      + '<label>Senha<input type="password" name="senha" minlength="8" autocomplete="' + (criar ? 'new-password' : 'current-password') + '" required></label>'
+      + '<div id="m"></div><button class="btn" style="width:100%;margin-top:16px">' + (criar ? 'Criar minha senha' : 'Entrar') + '</button></form>'
+      + '<p class="note" style="margin-top:14px">' + (criar ? 'Já tem senha? <a href="#" id="trocar" style="color:var(--lime)">Entrar</a>' : 'Primeiro acesso? <a href="#" id="trocar" style="color:var(--lime)">Criar senha</a> · <a href="#" id="esqueci" style="color:var(--lime)">Esqueci a senha</a>') + '</p>'
+      + '<p class="note" style="margin-top:14px">Também é aluno? Use a mesma conta: o app de treino fica em <a href="/app" style="color:var(--lime)">degrau.fit/app</a>.</p></div>';
+    $('#trocar').onclick = function(e){ e.preventDefault(); telaEntrar(criar ? 'entrar' : 'criar'); };
+    if ($('#esqueci')) $('#esqueci').onclick = async function(e){
+      e.preventDefault(); var em = $('[name=email]').value.trim();
+      if (!em){ $('#m').innerHTML = '<div class="err">Escreva o seu e-mail acima e toque de novo em "Esqueci a senha".</div>'; return; }
+      await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/parceiro' });
+      $('#m').innerHTML = '<div class="ok">Se o e-mail estiver cadastrado, você recebe um link para criar uma senha nova.</div>';
+    };
+    $('#f').onsubmit = async function(e){
+      e.preventDefault(); var d = new FormData(e.target), b = e.target.querySelector('button');
+      b.disabled = true;
+      var r = criar
+        ? await sb.auth.signUp({ email: d.get('email'), password: d.get('senha'), options: { emailRedirectTo: location.origin + '/parceiro' } })
+        : await sb.auth.signInWithPassword({ email: d.get('email'), password: d.get('senha') });
+      b.disabled = false;
+      if (r.error){ $('#m').innerHTML = '<div class="err">' + (criar ? esc(r.error.message) : 'E-mail ou senha incorretos.') + '</div>'; return; }
+      if (criar && !r.data.session){ telaEntrar('entrar', 'Enviamos um e-mail para confirmar o seu endereço. Depois de confirmar, entre aqui com a senha que você criou.'); return; }
+      iniciar();
+    };
+  }
+  function telaNovaSenha(){
+    tela.innerHTML = '<div class="login"><h1>Nova <span class="hl">senha</span></h1><form id="f"><label>Senha nova<input type="password" name="senha" minlength="8" autocomplete="new-password" required></label><div id="m"></div><button class="btn" style="width:100%;margin-top:16px">Salvar</button></form></div>';
+    $('#f').onsubmit = async function(e){
+      e.preventDefault(); var r = await sb.auth.updateUser({ password: new FormData(e.target).get('senha') });
+      if (r.error){ $('#m').innerHTML = '<div class="err">' + esc(r.error.message) + '</div>'; return; }
+      RECUPERANDO = false; history.replaceState(null, '', '/parceiro'); iniciar();
+    };
+  }
+
+  /* ---------- PAINEL ---------- */
+  function telaPainel(x){
+    document.getElementById('sair').hidden = false;
+    var cupons = (x.cupons || []).filter(function(c){ return c.ativo; });
+    var antigos = (x.cupons || []).filter(function(c){ return !c.ativo; });
+    tela.innerHTML = '<h1>Olá, <span class="hl">' + esc(String(x.nome).split(' ')[0]) + '</span></h1>'
+      + '<p class="sub">Quem assina com o seu cupom ganha ' + pct(x.desconto_pct) + ' de desconto no período contratado. Você ganha comissão sobre o que essa pessoa pagar nos primeiros ' + x.meses + ' meses.</p>'
+      + (x.ativo ? '' : '<div class="err">Sua parceria está pausada. Os valores já ganhos continuam sendo pagos normalmente.</div>')
+      + '<div class="kpis">'
+      + '<div class="kpi hl"><div class="l">Disponível para o próximo repasse</div><div class="v">' + brl(x.saldo) + '</div><div class="h">Pix no dia 10, a partir de ' + brl(x.repasse_minimo) + '</div></div>'
+      + '<div class="kpi"><div class="l">A liberar</div><div class="v">' + brl(x.a_liberar) + '</div><div class="h">' + x.dias_liberacao + ' dias depois do pagamento do aluno</div></div>'
+      + '<div class="kpi"><div class="l">Em repasse</div><div class="v">' + brl(x.em_repasse) + '</div><div class="h">Pix sendo feito</div></div>'
+      + '<div class="kpi"><div class="l">Já recebido</div><div class="v">' + brl(x.repassado) + '</div><div class="h">' + esc(x.ativas) + ' assinaturas ativas pelo seu cupom</div></div>'
+      + '</div>'
+      + '<div class="card"><h2>Seu cupom</h2>' + (cupons.length ? cupons.map(function(c){
+          var link = 'https://degrau.fit/?cupom=' + c.codigo;
+          return '<div class="cupom"><div><code>' + esc(c.codigo) + '</code><div class="note">Comissão de ' + pct(c.pct) + ' (' + pct(c.pct_alto) + ' no Acompanhado e no Premium)</div><div class="note">' + esc(link) + '</div></div>'
+            + '<button class="btn sm" data-copiar="' + esc(link) + '">Copiar link</button></div>'; }).join('')
+        : '<p class="note">Nenhum cupom ativo no momento. Fale com a equipe DEGRAU.</p>')
+      + (antigos.length ? '<p class="note" style="margin-top:10px">Encerrados: ' + antigos.map(function(c){ return esc(c.codigo); }).join(', ') + '</p>' : '') + '</div>'
+      + '<div class="card"><h2>Mês a mês</h2>' + ((x.meses_lista || []).length ? x.meses_lista.map(function(m){
+          return '<div class="row"><span>' + mes(m.mes) + ' · ' + esc(m.assinaturas) + ' assinatura' + (m.assinaturas === '1' ? '' : 's') + '</span><b>' + brl(m.comissao) + '</b></div>'; }).join('')
+        : '<p class="note">Assim que alguém assinar com o seu cupom, a comissão aparece aqui.</p>')
+      + '<p class="note" style="margin-top:10px">Para proteger os alunos, não mostramos quem assinou. Meses com menos de 3 assinaturas aparecem como "&lt;3". Reembolso ou contestação do aluno desconta a comissão daquela cobrança.</p></div>'
+      + '<div class="card"><h2>Repasses</h2>' + ((x.repasses || []).length ? x.repasses.map(function(r){
+          return '<div class="row"><span>' + mes(r.competencia) + '</span><span>' + brl(r.valor) + ' · ' + (r.status === 'pago' ? 'pago em ' + dia(r.pago_em) : 'Pix em andamento') + '</span></div>'; }).join('')
+        : '<p class="note">Nenhum repasse ainda.</p>') + '</div>'
+      + '<div class="card"><h2>Dados para receber</h2>' + formRecebimento(x.recebimento) + '</div>'
+      + '<div class="card"><h2>Regras para divulgar</h2><ul class="regras">'
+      + '<li>Marque como publicidade: use "parceria paga" da rede social ou comece o texto com <b>#publi</b>.</li>'
+      + '<li>Não prometa resultado: nada de quilos, medidas ou prazo. Conte a sua experiência com o treino.</li>'
+      + '<li>Nada de dieta nem de orientação de saúde. Para isso, médico e nutricionista.</li>'
+      + '<li>Divulgue o link do site (degrau.fit), não o de loja de aplicativos.</li>'
+      + '<li>Não use o seu cupom na sua própria assinatura: ele não vale para a conta do parceiro.</li>'
+      + '</ul></div>'
+      + '<footer>DEGRAU · painel do parceiro. Dúvidas: Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a></footer>';
+    tela.querySelectorAll('[data-copiar]').forEach(function(b){ b.onclick = function(){
+      var t = b.getAttribute('data-copiar');
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'Copiado!'; }, function(){ prompt('Copie o link:', t); });
+    }; });
+    ligarRecebimento(x.recebimento);
+  }
+  function formRecebimento(rc){
+    var resumo = rc ? '<div class="row"><span>Recebe como</span><b>' + (rc.tipo_pessoa === 'pf' ? 'Pessoa física' : rc.tipo_pessoa === 'mei' ? 'MEI' : 'Empresa') + '</b></div>'
+      + '<div class="row"><span>Titular</span><span>' + esc(rc.nome_titular) + '</span></div>'
+      + '<div class="row"><span>' + (rc.tipo_pessoa === 'pf' ? 'CPF' : 'CNPJ') + '</span><span>final ' + esc(rc.documento_final) + '</span></div>'
+      + '<div class="row"><span>Chave Pix</span><span>' + esc(rc.chave_pix) + '</span></div>'
+      + '<button class="btn ghost sm" id="rc-editar" style="margin-top:10px">Trocar dados</button>' : '';
+    return resumo + '<form id="f-rc"' + (rc ? ' hidden' : '') + '>'
+      + '<label>Como você recebe<select name="tipo"><option value="mei">MEI (emite nota fiscal)</option><option value="pj">Empresa (emite nota fiscal)</option><option value="pf">Pessoa física (RPA, com INSS e imposto retidos)</option></select></label>'
+      + '<label><span id="lb-doc">CNPJ</span><input name="doc" inputmode="numeric" required></label>'
+      + '<label id="lb-resp">CPF do responsável (sócio ou titular do MEI)<input name="resp" inputmode="numeric"></label>'
+      + '<label>Nome do titular<input name="nome" required></label>'
+      + '<label>Chave Pix<input name="pix" required></label>'
+      + '<p class="note" style="margin-top:8px">A chave Pix precisa ser do mesmo titular do documento. Como pessoa física, o valor sai com os descontos de INSS e imposto previstos em lei; como MEI ou empresa, você recebe o valor cheio contra a nota fiscal.</p>'
+      + '<div id="m-rc"></div><button class="btn" style="margin-top:12px">Salvar dados</button></form>';
+  }
+  function ligarRecebimento(rc){
+    var f = $('#f-rc'); if (!f) return;
+    if ($('#rc-editar')) $('#rc-editar').onclick = function(){ f.hidden = false; this.hidden = true; };
+    if (rc) f.tipo.value = rc.tipo_pessoa;
+    var doc = function(){ var pf = f.tipo.value === 'pf'; $('#lb-doc').textContent = pf ? 'CPF' : 'CNPJ'; $('#lb-resp').style.display = pf ? 'none' : ''; f.resp.required = !pf; };
+    f.tipo.onchange = doc; doc();
+    f.onsubmit = async function(e){
+      e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
+      var r = await sb.rpc('fn_parceiro_recebimento_salvar', { p_tipo_pessoa: f.tipo.value, p_documento: f.doc.value, p_nome_titular: f.nome.value, p_chave_pix: f.pix.value, p_cpf_responsavel: f.tipo.value === 'pf' ? null : f.resp.value });
+      b.disabled = false;
+      if (r.error){ $('#m-rc').innerHTML = '<div class="err">' + esc(r.error.message) + '</div>'; return; }
+      iniciar();
+    };
+  }
+  function telaNaoParceiro(email){
+    document.getElementById('sair').hidden = false;
+    tela.innerHTML = '<div class="login"><h1>Ainda não é <span class="hl">parceiro</span></h1>'
+      + '<p class="sub">O e-mail ' + esc(email) + ' não está cadastrado como parceiro da DEGRAU. Se você combinou uma parceria, peça à equipe para cadastrar este e-mail e entre de novo.</p>'
+      + '<a class="btn ghost" href="https://www.instagram.com/degrau.fit">Falar com a DEGRAU</a></div>';
+  }
+
+  async function iniciar(){
+    var s = (await sb.auth.getSession()).data.session;
+    if (RECUPERANDO && s) return telaNovaSenha();
+    if (!s) return telaEntrar('entrar');
+    var r = await sb.rpc('fn_parceiro_resumo');
+    if (r.error){ tela.innerHTML = '<div class="err" style="margin-top:24px">Não foi possível carregar agora. Tente de novo em instantes.</div>'; return; }
+    if (!r.data || !r.data.parceiro) return telaNaoParceiro(s.user.email);
+    telaPainel(r.data);
+  }
+  document.getElementById('sair').onclick = async function(){ await sb.auth.signOut(); telaEntrar('entrar'); };
+  sb.auth.onAuthStateChange(function(ev){ if (ev === 'PASSWORD_RECOVERY'){ RECUPERANDO = true; telaNovaSenha(); } });
+  iniciar();
+})();
+</script>
+</body>
+</html>

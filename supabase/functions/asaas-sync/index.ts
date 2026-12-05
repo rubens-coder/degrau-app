@@ -3,6 +3,8 @@
 // e as cobranças delas e grava no banco com upsert pelo id do Asaas, igual ao asaas-webhook.
 // Os dois convivem sem duplicar. Só grava o que é da DEGRAU: cobrança sem assinatura (feita à mão no
 // painel do Asaas) e o que é da DEGRAU Cuida (externalReference "cuida:") ficam de fora.
+// Também cuida dos cupons de parceiro (migrações 028 e 029): devolve o preço cheio às assinaturas que tiveram
+// desconto na 1ª cobrança e apura as comissões a cada rodada.
 // Quem chama precisa mandar o token do vault (asaas_sync_token) no cabeçalho x-sync-token.
 // Segredos: ASAAS_API_KEY, ASAAS_BASE_URL (opcional; padrão sandbox).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -125,9 +127,42 @@ Deno.serve(async (req) => {
       }
     }
 
+    // 5. Cupom: assinatura com desconto na 1ª cobrança volta ao preço cheio assim que essa cobrança existe no Asaas
+    let restaurados = 0;
+    const { data: pendentes } = await db.from("atribuicoes")
+      .select("assinatura_id,inicio,valor_cheio,valor_desconto").eq("valor_restaurado", false).order("criado_em").limit(50);
+    const { data: ativas } = await db.from("asaas_assinaturas").select("asaas_id")
+      .in("asaas_id", (pendentes || []).map((a) => a.assinatura_id)).eq("status", "ACTIVE");
+    const ativaSet = new Set((ativas || []).map((x) => x.asaas_id));
+    for (const a of pendentes || []) {
+      try {
+        if (!ativaSet.has(a.assinatura_id)) {
+          // Assinatura encerrada: não há preço a devolver. Marca para não ocupar a fila.
+          await db.from("atribuicoes").update({ valor_restaurado: true }).eq("assinatura_id", a.assinatura_id).eq("inicio", a.inicio);
+          continue;
+        }
+        const pays = (await asaas(`/subscriptions/${a.assinatura_id}/payments?limit=100`))?.data || [];
+        const p = pays.find((x: any) => Math.abs(Number(x.value) - Number(a.valor_desconto)) < 0.005);
+        if (!p) continue;
+        const r = await fetch(`${BASE}/subscriptions/${a.assinatura_id}`, {
+          method: "PUT",
+          headers: { access_token: KEY, "Content-Type": "application/json", "User-Agent": "degrau-app" },
+          body: JSON.stringify({ value: Number(a.valor_cheio), updatePendingPayments: false }),
+        });
+        if (!r.ok) continue;
+        await db.from("atribuicoes").update({ valor_restaurado: true, desconto_pagamento_id: p.id })
+          .eq("assinatura_id", a.assinatura_id).eq("inicio", a.inicio);
+        restaurados++;
+      } catch (_) { /* tenta de novo na próxima rodada */ }
+    }
+
+    // 6. Comissões dos parceiros (créditos, estornos e liberação depois de 30 dias)
+    const { data: apuracao } = await db.rpc("fn_comissoes_apurar");
+
     return json({
       ok: true, assinaturas: assinaturas.length, cobrancas: cobrancas.length,
       inativadas: sumiram.length, clientes_novos: clientesNovos, convertidos,
+      precos_restaurados: restaurados, comissoes: apuracao ?? null,
     });
   } catch (e) {
     return json({ ok: false, erro: String(e) }, 500);
