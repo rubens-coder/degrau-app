@@ -6,6 +6,13 @@
 //              o acesso libera na hora e nada é cobrado agora (devolve { teste: true, teste_ate }).
 //   fatura   → devolve o link da cobrança em aberto da assinatura ativa (para pagar antes ou depois do teste).
 //   cancelar → cancela a assinatura ativa do próprio aluno (cancelamento em um clique).
+//   cupom_renovacao → aplica o cupom de um parceiro na próxima renovação do Semestral ou do Anual
+//              (nos 30 dias antes do vencimento): 10% de desconto nessa cobrança e a janela de comissão passa ao novo parceiro.
+//
+// Cupom de parceiro (migrações 028 e 029): no "assinar", o campo cupom dá 10% de desconto na 1ª cobrança, ou seja,
+// no período contratado (1, 6 ou 12 meses). Logo depois o preço cheio volta para as próximas cobranças
+// (se o Asaas ainda não tiver criado a 1ª cobrança, a asaas-sync faz isso na rodada seguinte).
+// Não vale no Fundador nem no Anual em promoção. O desconto é calculado aqui, no servidor, nunca no navegador.
 // Segredos: ASAAS_API_KEY, ASAAS_BASE_URL (opcional; padrão sandbox).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -19,9 +26,10 @@ const ABERTURA = new Date("2026-12-12T09:00:00-03:00").getTime();
 const TESTE_DIAS = 7;
 const TESTE_PLANOS = ["essencial"];
 
-const PLANOS: Record<string, { valor: number; nome: string; ciclo?: "MONTHLY" | "YEARLY" }> = {
+const PLANOS: Record<string, { valor: number; nome: string; ciclo?: "MONTHLY" | "SEMIANNUALLY" | "YEARLY" }> = {
   fundador:    { valor: 39.90,  nome: "DEGRAU Essencial · Fundador" },
   essencial:   { valor: 49.90,  nome: "DEGRAU Essencial" },
+  semestral:   { valor: 249.90, nome: "DEGRAU Essencial · Semestral", ciclo: "SEMIANNUALLY" },
   anual:       { valor: 449.00, nome: "DEGRAU Essencial · Anual", ciclo: "YEARLY" },
   acompanhado: { valor: 149.00, nome: "DEGRAU Acompanhado" },
   premium:     { valor: 349.00, nome: "DEGRAU Premium" },
@@ -30,10 +38,57 @@ const PLANOS: Record<string, { valor: number; nome: string; ciclo?: "MONTHLY" | 
 // Promoção do anual por tempo limitado (decisão do Rubens, 01/12/2026: normal R$ 449, promoção R$ 399 no início de janeiro).
 // O preço vale para a 1ª anuidade e para as renovações dessa assinatura. O app repete estas datas em PROMO_ANUAL.
 const PROMO_ANUAL = { valor: 399.00, de: new Date("2027-01-04T00:00:00-03:00").getTime(), ate: new Date("2027-01-24T23:59:59-03:00").getTime() };
+const promoAnualAtiva = () => Date.now() >= PROMO_ANUAL.de && Date.now() <= PROMO_ANUAL.ate;
 function valorDo(plano: string) {
   const p = PLANOS[plano];
-  if (plano === "anual" && Date.now() >= PROMO_ANUAL.de && Date.now() <= PROMO_ANUAL.ate) return PROMO_ANUAL.valor;
+  if (plano === "anual" && promoAnualAtiva()) return PROMO_ANUAL.valor;
   return p.valor;
+}
+
+// ---- Cupom de parceiro ----
+const PLANOS_COM_CUPOM = ["essencial", "semestral", "anual", "acompanhado", "premium"];
+const comDesconto = (cheio: number, pct: number) => Math.round(cheio * (100 - pct)) / 100; // em centavos, sem arredondar duas vezes
+
+type CupomOk = { codigo: string; parceiro_id: string; desconto_pct: number; meses: number };
+async function conferirCupom(codigoBruto: unknown, plano: string, user: { id: string; email?: string }, cpf: string, cpfHash: string):
+  Promise<{ ok: CupomOk } | { erro: string }> {
+  const codigo = String(codigoBruto || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{3,20}$/.test(codigo)) return { erro: "Cupom inválido." };
+  if (!PLANOS_COM_CUPOM.includes(plano)) return { erro: "O cupom não vale para o plano Fundador." };
+  if (plano === "anual" && promoAnualAtiva()) return { erro: "O cupom não vale junto com a promoção do Anual." };
+  const { data: c } = await db.from("cupons").select("codigo,parceiro_id,ativo,limite_usos,parceiros(id,email,user_id,ativo)")
+    .eq("codigo", codigo).maybeSingle();
+  const pa = (c as any)?.parceiros;
+  if (!c || !c.ativo || !pa?.ativo) return { erro: "Cupom não encontrado ou encerrado." };
+  const { data: rc } = await db.from("parceiros_recebimento").select("documento").eq("parceiro_id", c.parceiro_id).maybeSingle();
+  if (pa.user_id === user.id || String(pa.email).toLowerCase() === String(user.email || "").toLowerCase() || rc?.documento === cpf) {
+    return { erro: "O cupom não vale para a conta do próprio parceiro." };
+  }
+  if (c.limite_usos) {
+    const { count } = await db.from("atribuicoes").select("*", { count: "exact", head: true }).eq("cupom", codigo);
+    if ((count || 0) >= c.limite_usos) return { erro: "Este cupom já atingiu o limite de usos." };
+  }
+  const { data: ja } = await db.from("atribuicoes").select("assinatura_id").eq("cpf_hash", cpfHash).eq("parceiro_id", c.parceiro_id).limit(1);
+  if ((ja || []).length) return { erro: "Você já usou um cupom deste parceiro." };
+  const { data: cfg } = await db.from("comissao_config").select("desconto_pct,meses_comissao").eq("chave", "padrao").single();
+  return { ok: { codigo, parceiro_id: c.parceiro_id, desconto_pct: Number(cfg?.desconto_pct ?? 10), meses: Number(cfg?.meses_comissao ?? 12) } };
+}
+// Último dia da janela de comissão: início + N meses - 1 dia (datas no formato AAAA-MM-DD).
+function fimJanela(inicio: string, meses: number) {
+  const d = new Date(inicio + "T12:00:00Z");
+  d.setUTCMonth(d.getUTCMonth() + meses);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+// Depois que a 1ª cobrança (com desconto) existe, as próximas voltam ao preço cheio.
+async function restaurarPreco(subId: string, inicio: string, cheio: number, desconto: number, pagamentos?: any[]) {
+  const lista = pagamentos || (await asaas("GET", `/subscriptions/${subId}/payments`))?.data || [];
+  const p = lista.find((x: any) => Math.abs(Number(x.value) - desconto) < 0.005);
+  if (!p) return false;
+  await asaas("PUT", `/subscriptions/${subId}`, { value: cheio, updatePendingPayments: false });
+  await db.from("atribuicoes").update({ valor_restaurado: true, desconto_pagamento_id: p.id })
+    .eq("assinatura_id", subId).eq("inicio", inicio);
+  return true;
 }
 
 const cors = {
@@ -100,6 +155,47 @@ Deno.serve(async (req) => {
       return resp({ ok: true, canceladas: (subs || []).length });
     }
 
+    // ---- cupom na renovação do Semestral ou do Anual ----
+    if (body.acao === "cupom_renovacao") {
+      const { data: cli } = await db.from("asaas_clientes").select("asaas_id").eq("user_id", user.id);
+      const ids = (cli || []).map((c) => c.asaas_id);
+      const { data: sub } = ids.length
+        ? await db.from("asaas_assinaturas").select("asaas_id,cliente_id,plano,valor_cheio").in("cliente_id", ids).eq("status", "ACTIVE").limit(1).maybeSingle()
+        : { data: null };
+      if (!sub || !["semestral", "anual"].includes(String(sub.plano))) return resp({ erro: "O cupom na renovação vale para os planos Semestral e Anual." }, 400);
+      const cheio = Number(sub.valor_cheio);
+      if (sub.plano === "anual" && cheio !== PLANOS.anual.valor) return resp({ erro: "Sua assinatura já tem o preço da promoção do Anual." }, 400);
+      const limite = diaBR(30);
+      const pays = await asaas("GET", `/subscriptions/${sub.asaas_id}/payments`);
+      const prox = (pays?.data || [])
+        .filter((p: any) => p.status === "PENDING" && String(p.dueDate) <= limite && Math.abs(Number(p.value) - cheio) < 0.005)
+        .sort((x: any, y: any) => String(x.dueDate).localeCompare(String(y.dueDate)))[0];
+      if (!prox) return resp({ erro: "O cupom pode ser usado nos 30 dias antes da renovação, quando a cobrança já está criada." }, 400);
+      const { data: jaTem } = await db.from("atribuicoes").select("cupom").eq("desconto_pagamento_id", prox.id).limit(1);
+      if ((jaTem || []).length) return resp({ erro: "Esta renovação já tem um cupom." }, 409);
+      const cliente = await asaas("GET", `/customers/${sub.cliente_id}`);
+      const cpfR = String(cliente?.cpfCnpj || "").replace(/\D/g, "");
+      const hashR = await sha256("degrau:" + cpfR);
+      const conf = await conferirCupom(body.cupom, String(sub.plano), user, cpfR, hashR);
+      if ("erro" in conf) return resp({ erro: conf.erro }, 400);
+      const c = conf.ok, hoje = diaBR(), novo = comDesconto(cheio, c.desconto_pct);
+      await asaas("PUT", `/payments/${prox.id}`, { billingType: prox.billingType, dueDate: prox.dueDate, value: novo });
+      const { data: anteriores } = await db.from("atribuicoes").update({ encerrada_em: hoje })
+        .eq("assinatura_id", sub.asaas_id).is("encerrada_em", null).select("inicio");
+      const { error: ea } = await db.from("atribuicoes").upsert({
+        assinatura_id: sub.asaas_id, inicio: hoje, cupom: c.codigo, parceiro_id: c.parceiro_id, user_id: user.id,
+        cpf_hash: hashR, plano: sub.plano, valor_cheio: cheio, valor_desconto: novo, desconto_pagamento_id: prox.id,
+        valor_restaurado: true, comissao_ate: fimJanela(hoje, c.meses),
+      }, { onConflict: "assinatura_id,inicio" });
+      if (ea) {
+        // Desfaz: cobrança volta ao preço cheio e a janela anterior reabre.
+        await asaas("PUT", `/payments/${prox.id}`, { billingType: prox.billingType, dueDate: prox.dueDate, value: cheio }).catch(() => {});
+        for (const a of anteriores || []) await db.from("atribuicoes").update({ encerrada_em: null }).eq("assinatura_id", sub.asaas_id).eq("inicio", a.inicio);
+        return resp({ erro: "Não foi possível aplicar o cupom. Tente de novo." }, 409);
+      }
+      return resp({ ok: true, valor: novo, vencimento: prox.dueDate });
+    }
+
     // ---- fatura: link da cobrança em aberto ----
     if (body.acao === "fatura") {
       const { data: cli } = await db.from("asaas_clientes").select("asaas_id").eq("user_id", user.id);
@@ -124,8 +220,17 @@ Deno.serve(async (req) => {
     if (!cpfValido(cpf)) return resp({ erro: "CPF inválido." }, 400);
 
     if (body.plano === "fundador") {
-      const { count } = await db.from("asaas_assinaturas").select("*", { count: "exact", head: true }).eq("status", "ACTIVE").eq("valor", 39.90);
+      const { count } = await db.from("asaas_assinaturas").select("*", { count: "exact", head: true }).eq("status", "ACTIVE").eq("plano", "fundador");
       if ((count || 0) >= 50) return resp({ erro: "As 50 vagas de fundador acabaram. Escolha o Essencial." }, 409);
+    }
+
+    // Cupom: confere antes de criar qualquer coisa no Asaas
+    const cpfHash = await sha256("degrau:" + cpf);
+    let cupom: CupomOk | null = null;
+    if (String(body.cupom || "").trim()) {
+      const conf = await conferirCupom(body.cupom, String(body.plano), user, cpf, cpfHash);
+      if ("erro" in conf) return resp({ erro: conf.erro }, 400);
+      cupom = conf.ok;
     }
 
     // já tem assinatura ativa? não duplica
@@ -151,7 +256,6 @@ Deno.serve(async (req) => {
 
     // Teste grátis: Essencial, nunca testou (conta e CPF) e não está no Desafio Sobe 21.
     const hoje = diaBR();
-    const cpfHash = await sha256("degrau:" + cpf);
     let teste = false;
     if (TESTE_PLANOS.includes(String(body.plano)) && !aluno?.quer_desafio) {
       const { data: ja } = await db.from("teste_gratis").select("user_id").or(`user_id.eq.${user.id},cpf_hash.eq.${cpfHash}`).limit(1);
@@ -160,7 +264,8 @@ Deno.serve(async (req) => {
     const vencimento = teste ? diaBR(TESTE_DIAS) : hoje;       // 1ª cobrança no 8º dia
     const testeAte = diaBR(TESTE_DIAS - 1);                    // último dia grátis
 
-    const valor = valorDo(String(body.plano)), ciclo = plano.ciclo || "MONTHLY";
+    const valorCheio = valorDo(String(body.plano)), ciclo = plano.ciclo || "MONTHLY";
+    const valor = cupom ? comDesconto(valorCheio, cupom.desconto_pct) : valorCheio;
     const sub = await asaas("POST", "/subscriptions", {
       customer: clienteId, billingType: forma, value: valor, nextDueDate: vencimento, cycle: ciclo,
       description: plano.nome, externalReference: user.id,
@@ -168,24 +273,42 @@ Deno.serve(async (req) => {
     // Grava a assinatura já, para o acesso não esperar o webhook nem a consulta de 5 minutos.
     const agora = new Date().toISOString();
     await db.from("asaas_assinaturas").upsert({
-      asaas_id: sub.id, cliente_id: clienteId, valor, ciclo, status: sub.status || "ACTIVE",
+      asaas_id: sub.id, cliente_id: clienteId, valor, valor_cheio: valorCheio, plano: String(body.plano), ciclo, status: sub.status || "ACTIVE",
       descricao: plano.nome, forma_pagamento: forma, proximo_vencimento: vencimento, criado_em: agora, atualizado_em: agora,
     }, { onConflict: "asaas_id" });
+
+    // Desfaz tudo quando um registro falha: a assinatura no Asaas é apagada e o aluno tenta de novo.
+    const desfazer = async (msg: string) => {
+      await asaas("DELETE", `/subscriptions/${sub.id}`).catch(() => {});
+      await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: agora, atualizado_em: agora }).eq("asaas_id", sub.id);
+      await db.from("teste_gratis").delete().eq("user_id", user.id).eq("assinatura_id", sub.id);
+      await db.from("atribuicoes").delete().eq("assinatura_id", sub.id);
+      return resp({ erro: msg }, 409);
+    };
 
     if (teste) {
       const { error: et } = await db.from("teste_gratis").upsert({
         user_id: user.id, cpf_hash: cpfHash, assinatura_id: sub.id, plano: String(body.plano), inicio: hoje, fim: testeAte,
       }, { onConflict: "user_id" });
-      if (et) {
-        // Não deu para registrar o teste (ex.: CPF já usado em outra conta ao mesmo tempo): desfaz e pede para tentar de novo.
-        await asaas("DELETE", `/subscriptions/${sub.id}`).catch(() => {});
-        await db.from("asaas_assinaturas").update({ status: "INACTIVE", cancelado_em: agora, atualizado_em: agora }).eq("asaas_id", sub.id);
-        return resp({ erro: "Não foi possível iniciar o teste grátis. Tente de novo." }, 409);
-      }
-      return resp({ ok: true, teste: true, teste_ate: testeAte, cobranca_em: vencimento, valor });
+      // Não deu para registrar o teste (ex.: CPF já usado em outra conta ao mesmo tempo): desfaz e pede para tentar de novo.
+      if (et) return await desfazer("Não foi possível iniciar o teste grátis. Tente de novo.");
+    }
+
+    if (cupom) {
+      const { error: ea } = await db.from("atribuicoes").upsert({
+        assinatura_id: sub.id, inicio: hoje, cupom: cupom.codigo, parceiro_id: cupom.parceiro_id, user_id: user.id,
+        cpf_hash: cpfHash, plano: String(body.plano), valor_cheio: valorCheio, valor_desconto: valor,
+        comissao_ate: fimJanela(hoje, cupom.meses),
+      }, { onConflict: "assinatura_id,inicio" });
+      if (ea) return await desfazer("Não foi possível aplicar o cupom. Tente de novo.");
     }
 
     const pays = await asaas("GET", `/subscriptions/${sub.id}/payments`);
+    // Preço cheio de volta para as próximas cobranças. Se falhar aqui, a asaas-sync tenta de novo em 5 minutos.
+    if (cupom) await restaurarPreco(sub.id, hoje, valorCheio, valor, pays?.data).catch(() => false);
+
+    if (teste) return resp({ ok: true, teste: true, teste_ate: testeAte, cobranca_em: vencimento, valor });
+
     const fatura = pays?.data?.[0]?.invoiceUrl;
     if (!fatura) return resp({ erro: "Assinatura criada, mas a fatura não foi encontrada. Fale com a gente." }, 502);
     return resp({ ok: true, url: fatura });

@@ -8,3 +8,11 @@
     a.removeAttribute('target');
   });
 })();
+
+// Cupom de parceiro: o link ?cupom=CODIGO fica guardado 30 dias no aparelho e o app preenche sozinho na hora de assinar.
+(function () {
+  try {
+    var c = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
+    if (/^[A-Z0-9]{3,20}$/.test(c)) localStorage.setItem('cupom', JSON.stringify({ c: c, ate: Date.now() + 30 * 864e5 }));
+  } catch (e) {}
+})();

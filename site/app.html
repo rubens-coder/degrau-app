@@ -128,6 +128,10 @@ var $ = function(s){ return document.querySelector(s); };
 var tela = $('#tela');
 var S = { user:null, aluno:null, acesso:null, ex:{}, aba:'hoje' };
 (function(){ try { var cv = new URLSearchParams(location.search).get('p'); if (cv) localStorage.setItem('convite-personal', JSON.stringify(cv)); } catch(e){} })();
+/* Cupom de parceiro: o link ?cupom=CODIGO fica guardado 30 dias no aparelho (o site também guarda, pelo app.js). */
+(function(){ try { var c = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
+  if (/^[A-Z0-9]{3,20}$/.test(c)) localStorage.setItem('cupom', JSON.stringify({ c: c, ate: Date.now() + 30*864e5 })); } catch(e){} })();
+function cupomGuardado(){ var x = null; try { x = JSON.parse(localStorage.getItem('cupom')); } catch(e){} return x && x.c && x.ate > Date.now() ? x.c : ''; }
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hojeISO(){ var d = new Date(Date.now() - 3*3600e3); return d.toISOString().slice(0,10); }
@@ -464,7 +468,9 @@ function telaConta(){
    + '<div class="card"><h3>'+ic('pin')+' Lugar do treino</h3><div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" id="cb-local"'+(a.compartilha_local?' checked':'')+'> Guardar o lugar onde treinei</label></div>'
    + '<p class="small muted" style="margin-top:8px">Desligado por padrão. Com ele ligado, ao concluir um treino fora de casa o celular pede a sua permissão e o app guarda o lugar de forma aproximada (cerca de 1 km), nunca o ponto exato. Treino de casa nunca guarda lugar. Quem vê: você, a equipe DEGRAU e o seu personal, se tiver. Ao desligar, os lugares já guardados são apagados.</p><p class="small" id="m-local" style="margin-top:8px"></p><div id="lugares"></div></div>'
    + '<div class="card"><h3>Instalar no celular</h3><p class="small muted" style="margin-top:6px">iPhone: no Safari, toque em Compartilhar → "Adicionar à Tela de Início". Android: no Chrome, menu ⋮ → "Instalar app".</p></div>'
-   + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>R$ '+String(S.acesso.valor).replace('.',',')+'/mês</b></div>'+(S.acesso.em_teste && !S.acesso.teste_cancelado ? '<div class="row"><span>Teste grátis até</span><span>'+fmt(S.acesso.teste_ate)+'</span></div>' : '')+'<div class="row"><span>'+(S.acesso.em_teste ? '1ª cobrança' : 'Próximo vencimento')+'</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
+   + (S.acesso.assinatura ? '<div class="card"><h3>Assinatura</h3><div class="row"><span>'+esc(S.acesso.descricao||'Plano')+'</span><b>'+reais(S.acesso.valor)+({SEMIANNUALLY:' a cada 6 meses', YEARLY:'/ano'}[S.acesso.ciclo] || '/mês')+'</b></div>'+(S.acesso.em_teste && !S.acesso.teste_cancelado ? '<div class="row"><span>Teste grátis até</span><span>'+fmt(S.acesso.teste_ate)+'</span></div>' : '')+'<div class="row"><span>'+(S.acesso.em_teste ? '1ª cobrança' : 'Próximo vencimento')+'</span><span>'+(S.acesso.proximo_vencimento ? fmt(S.acesso.proximo_vencimento) : '–')+'</span></div><br><button class="btn ghost" id="cancelar">Cancelar assinatura</button></div>' : '')
+   + (S.acesso.assinatura && (S.acesso.plano === 'semestral' || S.acesso.plano === 'anual') ? '<div class="card"><h3>Cupom na renovação</h3><p class="small muted" style="margin-top:6px">Tem o cupom de um parceiro? Nos 30 dias antes da renovação, ele dá 10% de desconto na próxima cobrança.</p>'
+      + '<form id="f-cupom-ren" style="display:flex;gap:8px;margin-top:10px"><input name="cupom" maxlength="20" autocapitalize="characters" placeholder="Código do cupom" value="'+esc(cupomGuardado())+'" required style="flex:1"><button class="btn sm">Aplicar</button></form><p class="small" id="m-cupom-ren"></p></div>' : '')
    + '<div class="card"><h3>Precisa de ajuda?</h3><p class="small muted" style="margin-top:6px">Fale com a gente pelo Instagram <a href="https://www.instagram.com/degrau.fit" style="color:var(--lime)">@degrau.fit</a>. Para cancelar a assinatura, use o botão "Cancelar assinatura" aqui nesta tela: é um clique, e o acesso continua até o fim do período já pago.</p></div>'
    + '<button class="btn ghost" id="b-crono2">'+ic('tempo')+' Cronômetro de rounds e intervalos</button><br>'
    + '<p class="small muted">Responsável técnico: Eduardo Geremias Lopes · CREF3/SC 009244</p><br><button class="btn ghost" id="sair">Sair</button>';
@@ -492,6 +498,16 @@ function telaConta(){
     m.textContent = liga ? 'Ligado. Vale a partir do próximo treino fora de casa.' : 'Desligado. Os lugares guardados foram apagados.';
     listarLugares(); };
   $('#sair').onclick = async function(){ await sb.auth.signOut(); iniciar(); };
+  if ($('#f-cupom-ren')) $('#f-cupom-ren').onsubmit = async function(e){
+    e.preventDefault(); var b = e.target.querySelector('button'), m = $('#m-cupom-ren');
+    b.disabled = true; m.textContent = 'Conferindo…';
+    var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'cupom_renovacao', cupom: new FormData(e.target).get('cupom') } });
+    var erro = r.error ? ((r.error.context && (await r.error.context.json().catch(function(){ return {}; })).erro) || 'Não foi possível aplicar o cupom agora.') : (r.data && r.data.erro);
+    b.disabled = false;
+    if (erro){ m.textContent = erro; return; }
+    try { localStorage.removeItem('cupom'); } catch(e2){}
+    m.innerHTML = '<b style="color:var(--lime)">Cupom aplicado.</b> A renovação de '+fmt(r.data.vencimento)+' sai por '+reais(r.data.valor)+'.';
+  };
   var bc = $('#cancelar'); if (bc) bc.onclick = async function(){
     if (!confirm(S.acesso.em_teste ? 'Cancelar a assinatura? Nada será cobrado, e seu acesso continua até o fim do teste grátis.' : 'Cancelar a assinatura? Seu acesso continua até o fim do período já pago. Se você for fundador, perde o preço de fundador.')) return;
     bc.disabled = true; var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'cancelar' } });
@@ -552,6 +568,7 @@ function telaSemAcesso(){
   var P = [
     ['fundador','Fundador','R$ 39,90/mês','Essencial com preço de fundador para sempre. '+vagas+' de 50 vagas restantes.', vagas > 0],
     ['essencial','Essencial','R$ 49,90/mês',(comTeste ? '<b style="color:var(--lime)">7 dias grátis.</b> ' : '')+'Treino do seu degrau, vídeos, check-in e planilha nova a cada 4 semanas.', true],
+    ['semestral','Semestral','R$ 249,90 a cada 6 meses','Sai a R$ 41,65 por mês: quase 1 mês grátis em relação ao mensal. Tudo do Essencial por 6 meses, pago uma vez.', true],
     ['anual','Anual',anualTxt,(promo ? '<b style="color:var(--lime)">Promoção até 24/01.</b> Sai a R$ 33,25 por mês: 4 meses grátis em relação ao mensal. ' : 'Sai a R$ 37,42 por mês: 3 meses grátis em relação ao mensal. ')+'Tudo do Essencial por 12 meses, pago uma vez.', true],
     ['acompanhado','Acompanhado','R$ 149/mês','Tudo do Essencial + ajuste a cada 2 semanas e dúvidas pelo WhatsApp.', true],
     ['premium','Premium','R$ 349/mês','Tudo do Acompanhado + videochamada mensal e correção por vídeo. Vaga por convite (10 por turma).', pre === 'premium']
@@ -565,9 +582,11 @@ function telaSemAcesso(){
    + '<label class="opt"><input type="radio" name="forma" value="CREDIT_CARD" checked> Cartão de crédito <span class="small muted">· cobra sozinho a cada renovação</span></label>'
    + '<label class="opt"><input type="radio" name="forma" value="PIX"> Pix <span class="small muted">· você recebe a cobrança a cada renovação</span></label></div>'
    + '<label>CPF do titular<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>'
+   + '<label>Cupom de parceiro <span class="small muted">(opcional)</span><input name="cupom" id="cupom" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Ex.: PILOTO" value="'+esc(cupomGuardado())+'"></label><p class="small" id="m-cupom"></p>'
    + '<p class="small muted">O pagamento é feito na página segura do Asaas. Sem fidelidade: cancele quando quiser, pelo app. 7 dias de arrependimento com devolução integral.</p>'
    + '<p class="small" id="nota-anual" hidden>No Anual, você paga uma vez e treina 12 meses. Se cancelar, a renovação é desligada e o acesso continua até o fim do ano pago.</p>'
-   + '<p class="small" id="nota-teste" hidden>No Essencial, os <b>7 primeiros dias são grátis</b>: nada é cobrado hoje. A 1ª cobrança, de R$ 49,90, vence no 8º dia, e depois todo mês. Se cancelar antes, pelo app, não paga nada. Vale uma vez por pessoa.</p></div>'
+   + '<p class="small" id="nota-semestral" hidden>No Semestral, você paga uma vez e treina 6 meses. Se cancelar, a renovação é desligada e o acesso continua até o fim do semestre pago.</p>'
+   + '<p class="small" id="nota-teste" hidden></p></div>'
    + '<div id="m"></div><button class="btn" id="b">Continuar para o pagamento →</button></form>'
    + '<p class="small muted" style="margin-top:12px">Já pagou? A liberação é automática em instantes. <a href="#" id="rec" style="color:var(--lime)">Verificar agora</a></p><br><button class="btn ghost" id="sair">Sair</button>';
   $('#rec').onclick = function(e){ e.preventDefault(); iniciar(); };
@@ -577,17 +596,44 @@ function telaSemAcesso(){
     var r = await sb.from('alunos').update({ quer_desafio:true }).eq('user_id', S.user.id);
     if (r.error){ this.disabled = false; alert('Não foi possível agora: ' + r.error.message); return; }
     iniciar(); };
-  function rotulo(){ var t = comTeste && tela.querySelector('[name=plano]:checked') && tela.querySelector('[name=plano]:checked').value === 'essencial';
-    $('#nota-teste').hidden = !t; var ch = tela.querySelector('[name=plano]:checked'); $('#nota-anual').hidden = !(ch && ch.value === 'anual'); return t ? 'Começar meus 7 dias grátis →' : 'Continuar para o pagamento →'; }
-  tela.querySelectorAll('[name=plano]').forEach(function(x){ x.onchange = function(){ $('#b').textContent = rotulo(); }; });
+  /* Preço de tabela de cada plano (o desconto do cupom é recalculado no servidor; aqui é só para mostrar). */
+  var CHEIO = { fundador:39.90, essencial:49.90, semestral:249.90, anual: promo ? 399 : 449, acompanhado:149, premium:349 };
+  var CUPOM = null;   /* { codigo, desconto_pct } quando o cupom foi conferido para o plano marcado */
+  function planoMarcado(){ var ch = tela.querySelector('[name=plano]:checked'); return ch ? ch.value : ''; }
+  function precoFinal(pl){ var v = CHEIO[pl] || 0; return CUPOM ? Math.round(v * (100 - CUPOM.desconto_pct)) / 100 : v; }
+  function rotulo(){ var pl = planoMarcado(), t = comTeste && pl === 'essencial';
+    $('#nota-teste').hidden = !t;
+    $('#nota-teste').innerHTML = 'No Essencial, os <b>7 primeiros dias são grátis</b>: nada é cobrado hoje. A 1ª cobrança, de '+reais(precoFinal('essencial'))+', vence no 8º dia'+(CUPOM ? ' (com o cupom), e depois '+reais(CHEIO.essencial)+' por mês' : ', e depois todo mês')+'. Se cancelar antes, pelo app, não paga nada. Vale uma vez por pessoa.';
+    $('#nota-anual').hidden = pl !== 'anual'; $('#nota-semestral').hidden = pl !== 'semestral';
+    return t ? 'Começar meus 7 dias grátis →' : 'Continuar para o pagamento →'; }
+  var vezCupom = 0;
+  async function conferirCupom(){
+    var cod = ($('#cupom').value || '').trim().toUpperCase(), m = $('#m-cupom'), pl = planoMarcado(), minha = ++vezCupom;
+    CUPOM = null; m.innerHTML = ''; m.style.color = '';
+    if (!cod){ $('#b').textContent = rotulo(); return; }
+    if (pl === 'fundador'){ m.textContent = 'O cupom não vale para o plano Fundador, que já tem o menor preço.'; m.style.color = 'var(--gray)'; $('#b').textContent = rotulo(); return; }
+    var r = await sb.rpc('fn_cupom_checar', { p_codigo: cod, p_plano: pl });
+    if (minha !== vezCupom) return;   /* chegou resposta de uma conferência antiga */
+    if (r.error || !r.data || !r.data.valido){ m.textContent = (r.data && r.data.motivo) || 'Não foi possível conferir o cupom agora.'; m.style.color = '#FF7A45'; $('#b').textContent = rotulo(); return; }
+    CUPOM = { codigo: r.data.codigo, desconto_pct: Number(r.data.desconto_pct) };
+    var periodo = pl === 'semestral' ? 'nos 6 meses' : pl === 'anual' ? 'nos 12 meses' : 'no 1º mês';
+    m.innerHTML = '<b style="color:var(--lime)">Cupom '+esc(CUPOM.codigo)+': '+String(CUPOM.desconto_pct).replace('.',',')+'% de desconto '+periodo+'.</b> Você paga '+reais(precoFinal(pl))+' em vez de '+reais(CHEIO[pl])+'. Na renovação, volta ao preço normal.';
+    $('#b').textContent = rotulo();
+  }
+  tela.querySelectorAll('[name=plano]').forEach(function(x){ x.onchange = function(){ $('#b').textContent = rotulo(); conferirCupom(); }; });
+  var tmCupom; $('#cupom').oninput = function(){ clearTimeout(tmCupom); tmCupom = setTimeout(conferirCupom, 500); };
   $('#b').textContent = rotulo();
+  if ($('#cupom').value) conferirCupom();
   $('#f').onsubmit = async function(e){
     e.preventDefault(); var d = new FormData(e.target), m = $('#m'), b = $('#b');
     guardar('plano-escolhido', d.get('plano'));
     b.disabled = true; b.textContent = 'Um instante…'; m.innerHTML = '';
-    var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'assinar', plano:d.get('plano'), forma:d.get('forma'), cpf:d.get('cpf') } });
+    var cupom = (d.get('cupom') || '').trim().toUpperCase();
+    if (d.get('plano') === 'fundador') cupom = '';
+    var r = await sb.functions.invoke('asaas-assinatura', { body: { acao:'assinar', plano:d.get('plano'), forma:d.get('forma'), cpf:d.get('cpf'), cupom: cupom || undefined } });
     var erro = r.error ? ((r.data && r.data.erro) || (r.error.context && (await r.error.context.json().catch(function(){ return {}; })).erro) || 'Não foi possível gerar o pagamento agora.') : (r.data && r.data.erro);
     if (erro){ m.innerHTML = '<div class="err">'+esc(erro)+'</div>'; b.disabled = false; b.textContent = rotulo(); return; }
+    try { localStorage.removeItem('cupom'); } catch(e2){}
     if (r.data.teste) return iniciar();   /* teste grátis: nada a pagar agora, o acesso já está liberado */
     location.href = r.data.url;
   };

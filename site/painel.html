@@ -128,7 +128,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
   <main class="wrap">
     <h1>Visão geral</h1>
     <p class="sub" id="atualizado">Carregando…</p>
-    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-trocas">Trocas</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a><a href="/personal">Meus alunos (personal) ↗</a></nav>
+    <nav class="atalhos"><a href="#sec-regras">Regras do método</a><a href="#sec-trocas">Trocas</a><a href="#sec-sugestoes">Sugestões</a><a href="#sec-aprov">Aprovação técnica</a><a href="#sec-alunos">Alunos</a><a href="#sec-equipe">Equipe</a><a href="#sec-parceiros" id="at-parceiros" hidden>Parceiros</a><a href="/personal">Meus alunos (personal) ↗</a></nav>
 
     <h2>Captação · lista de fundadores</h2>
     <div class="grid kpis">
@@ -232,6 +232,51 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         <button class="btn sm" type="submit">Adicionar</button>
       </form>
       <p class="note" style="margin-top:8px">Pode adicionar mesmo antes de a pessoa ter conta: o convite fica guardado e, quando ela criar a conta em degrau.fit/app, entra na equipe sozinha com o papel escolhido.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="sec-parceiros" hidden>
+      <div class="toolbar"><h2 style="margin:0">Parceiros e cupons</h2><span class="note" id="parc-resumo"></span></div>
+      <p class="note">Influenciadores, atletas e pilotos com cupom próprio. O aluno ganha <b id="pc-desc">10</b>% de desconto no período contratado. O parceiro ganha comissão sobre o que o aluno pagar nos primeiros 12 meses, liberada 30 dias depois do pagamento. O Pix sai no dia 10. Só o administrador vê esta seção.</p>
+      <h3 style="margin:16px 0 8px;font-size:14px">Regra padrão</h3>
+      <form id="f-regra" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">
+        <label class="note">Desconto do aluno (%)<br><input name="desc" type="number" min="0" max="50" step="0.5" style="width:110px"></label>
+        <label class="note">Comissão padrão (%)<br><input name="padrao" type="number" min="0" max="100" step="0.5" style="width:110px"></label>
+        <label class="note">Acompanhado e Premium (%)<br><input name="alto" type="number" min="0" max="100" step="0.5" style="width:110px"></label>
+        <label class="note">Teto (%)<br><input name="teto" type="number" min="0" max="100" step="0.5" style="width:110px"></label>
+        <button class="btn sm">Salvar regra</button>
+      </form>
+      <h3 style="margin:20px 0 8px;font-size:14px">Parceiros</h3>
+      <div class="table"><table>
+        <thead><tr><th>Parceiro</th><th>Cupons (usos)</th><th>Comissão</th><th>Vendas / ativas</th><th>A liberar</th><th>Saldo</th><th>Já pago</th><th>Pix</th><th></th></tr></thead>
+        <tbody id="parc-linhas"><tr><td colspan="9" class="empty">Carregando…</td></tr></tbody>
+      </table></div>
+      <h3 style="margin:20px 0 8px;font-size:14px" id="parc-form-tit">Novo parceiro</h3>
+      <form id="f-parceiro" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">
+        <input name="email" type="email" placeholder="e-mail do parceiro (login do painel dele)" required style="flex:2;min-width:220px">
+        <input name="nome" placeholder="nome" required style="flex:1;min-width:150px">
+        <select name="tipo"><option value="influenciador">Influenciador</option><option value="atleta">Atleta</option><option value="piloto">Piloto</option><option value="outro">Outro</option></select>
+        <label class="note">Comissão (%)<br><input name="pct" type="number" min="0" max="100" step="0.5" placeholder="padrão" style="width:100px"></label>
+        <label class="note">Acomp./Premium (%)<br><input name="pct_alto" type="number" min="0" max="100" step="0.5" placeholder="padrão" style="width:100px"></label>
+        <label class="note"><input type="checkbox" name="ativo" checked> ativo</label>
+        <input name="notas" placeholder="anotações (contrato, combinado)" style="flex:2;min-width:200px">
+        <button class="btn sm">Salvar parceiro</button><button type="button" class="btn ghost sm" id="parc-limpar">Limpar</button>
+      </form>
+      <h3 style="margin:20px 0 8px;font-size:14px">Cupom</h3>
+      <form id="f-cupom" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">
+        <select name="parceiro" required style="min-width:180px"></select>
+        <input name="codigo" placeholder="CÓDIGO (3 a 20 letras ou números)" required maxlength="20" style="flex:1;min-width:180px;text-transform:uppercase">
+        <label class="note">Comissão (%)<br><input name="pct" type="number" min="0" max="100" step="0.5" placeholder="do parceiro" style="width:100px"></label>
+        <label class="note">Acomp./Premium (%)<br><input name="pct_alto" type="number" min="0" max="100" step="0.5" placeholder="do parceiro" style="width:100px"></label>
+        <label class="note">Limite de usos<br><input name="limite" type="number" min="1" placeholder="sem limite" style="width:110px"></label>
+        <label class="note"><input type="checkbox" name="ativo" checked> ativo</label>
+        <button class="btn sm">Salvar cupom</button>
+      </form>
+      <p class="note" style="margin-top:6px">Percentual vazio usa o nível de cima: cupom → parceiro → regra padrão. Código vazou? Desative e crie outro. Mudança de percentual vale para as próximas cobranças; o que já foi calculado não muda.</p>
+      <h3 style="margin:20px 0 8px;font-size:14px">Repasses</h3>
+      <div id="repasses-lista"></div>
+      <p class="note" style="margin-top:6px">Pessoa física: o pagamento sai por RPA, com INSS e imposto retidos conforme o contador. MEI ou empresa: só com a nota fiscal do parceiro.</p>
+      <h3 style="margin:20px 0 8px;font-size:14px">Histórico de mudanças de percentual</h3>
+      <div id="parc-hist"></div>
     </div>
 
     <footer>DEGRAU · painel interno. Dados pessoais protegidos pela LGPD: não compartilhe prints com terceiros.</footer>
@@ -565,13 +610,88 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     alert(r.error ? r.error.message : (r.data === 'ok' ? 'Adicionado à equipe.' : r.data)); e.target.reset(); carregarTecnico();
   });
 
+  /* ---------- PARCEIROS E CUPONS (só admin) ---------- */
+  var PARC = null;
+  function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function pctTxt(v){ return v == null ? '' : String(Number(v)).replace('.',',') + '%'; }
+  var TIPO_P = {influenciador:'Influenciador', atleta:'Atleta', piloto:'Piloto', outro:'Outro'};
+  var CAMPO_H = {comissao_pct:'comissão', comissao_pct_alto:'comissão Acomp./Premium', pct_padrao:'comissão padrão', pct_alto:'padrão Acomp./Premium', pct_maximo:'teto', desconto_pct:'desconto do aluno'};
+  async function carregarParceiros(){
+    var adm = await sb.rpc('fn_eh_admin');
+    var mostra = !adm.error && adm.data === true;
+    $('sec-parceiros').hidden = !mostra; $('at-parceiros').hidden = !mostra;
+    if (!mostra) return;
+    var r = await sb.rpc('fn_painel_parceiros');
+    if (r.error){ $('parc-linhas').innerHTML = '<tr><td colspan="9" class="empty">Erro: '+esc(r.error.message)+'</td></tr>'; return; }
+    PARC = r.data; var c = PARC.config, f = $('f-regra');
+    f.desc.value = c.desconto_pct; f.padrao.value = c.pct_padrao; f.alto.value = c.pct_alto; f.teto.value = c.pct_maximo;
+    $('pc-desc').textContent = String(Number(c.desconto_pct)).replace('.',',');
+    var ps = PARC.parceiros || [];
+    $('parc-resumo').textContent = ps.filter(function(p){ return p.ativo; }).length + ' ativos · teto ' + pctTxt(c.pct_maximo);
+    $('parc-linhas').innerHTML = ps.length ? ps.map(function(p){
+      var cups = (p.cupons||[]).map(function(cu){ return '<span style="'+(cu.ativo?'':'text-decoration:line-through;color:var(--gray)')+'">'+esc(cu.codigo)+'</span> <span class="e">('+cu.usos+(cu.limite_usos?'/'+cu.limite_usos:'')+')'+(cu.comissao_pct!=null?' · '+pctTxt(cu.comissao_pct):'')+'</span>'; }).join('<br>') || '<span class="e">sem cupom</span>';
+      return '<tr><td><div class="n">'+esc(p.nome)+(p.ativo?'':' <span class="e">(inativo)</span>')+'</div><div class="e">'+esc(p.email)+' · '+(TIPO_P[p.tipo]||p.tipo)+(p.entrou_no_painel?'':' · ainda não entrou no painel')+'</div></td>'
+        + '<td>'+cups+'</td>'
+        + '<td>'+pctTxt(p.pct_efetivo)+' <span class="e">('+(p.origem==='parceiro'?'do parceiro':'padrão')+')</span><br><span class="e">Acomp./Premium '+pctTxt(p.pct_efetivo_alto)+'</span></td>'
+        + '<td>'+num(p.vendas)+' / '+num(p.ativas)+'</td><td>'+brl(p.a_liberar)+'</td><td><b>'+brl(p.saldo)+'</b></td><td>'+brl(p.repassado)+'</td>'
+        + '<td>'+(p.recebimento ? (p.recebimento.tipo_pessoa||'').toUpperCase() : '<span class="e">não cadastrado</span>')+'</td>'
+        + '<td><button class="btn ghost sm" data-parc-edit="'+esc(p.id)+'">Editar</button></td></tr>';
+    }).join('') : '<tr><td colspan="9" class="empty">Nenhum parceiro ainda. Cadastre o primeiro abaixo.</td></tr>';
+    $('f-cupom').parceiro.innerHTML = ps.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.nome)+'</option>'; }).join('');
+    var rs = PARC.repasses || [];
+    $('repasses-lista').innerHTML = rs.length ? '<div class="table"><table><thead><tr><th>Parceiro</th><th>Mês</th><th>Valor</th><th>Recebe como</th><th>Pix</th><th>Situação</th></tr></thead><tbody>' + rs.map(function(x){
+      return '<tr><td>'+esc(x.parceiro)+'<div class="e">'+esc(x.nome_titular||'')+'</div></td><td>'+esc(String(x.competencia).slice(5,7)+'/'+String(x.competencia).slice(0,4))+'</td><td><b>'+brl(x.valor)+'</b></td>'
+        + '<td>'+(x.tipo_pessoa==='pf'?'Pessoa física (RPA)':x.tipo_pessoa==='mei'?'MEI (nota)':'Empresa (nota)')+'<div class="e">'+esc(x.documento||'')+'</div></td><td>'+esc(x.chave_pix||'')+'</td>'
+        + '<td>'+(x.status==='pago' ? 'Pago em '+data(x.pago_em)+(x.comprovante?'<div class="e">'+esc(x.comprovante)+'</div>':'') : '<button class="btn sm" data-repasse="'+x.id+'">Marcar como pago</button>')+'</td></tr>';
+    }).join('') + '</tbody></table></div>' : '<p class="empty">Nenhum repasse ainda. No dia 10, quem tiver saldo liberado a partir de R$ 50 e Pix cadastrado aparece aqui.</p>';
+    var hs = PARC.historico || [];
+    $('parc-hist').innerHTML = hs.length ? hs.map(function(h){ return '<div class="note" style="padding:4px 0">'+data(h.em)+' · '+esc(h.nome)+' · '+(CAMPO_H[h.campo]||h.campo)+': '+(h.antes==null?'padrão':pctTxt(h.antes))+' → '+(h.depois==null?'padrão':pctTxt(h.depois))+(h.por?' · '+esc(h.por):'')+'</div>'; }).join('') : '<p class="empty">Nenhuma mudança ainda.</p>';
+  }
+  function numOuNulo(v){ v = String(v == null ? '' : v).trim().replace(',', '.'); return v === '' ? null : Number(v); }
+  $('f-regra').addEventListener('submit', async function(e){
+    e.preventDefault(); var f = e.target;
+    if (!confirm('Mudar a regra padrão vale para as próximas cobranças de todos os parceiros sem percentual próprio. Continuar?')) return;
+    var r = await sb.rpc('fn_comissao_config_salvar', { p_pct_padrao: numOuNulo(f.padrao.value), p_pct_alto: numOuNulo(f.alto.value), p_pct_maximo: numOuNulo(f.teto.value), p_desconto_pct: numOuNulo(f.desc.value) });
+    alert(r.error ? r.error.message : 'Regra salva.'); carregarParceiros();
+  });
+  $('f-parceiro').addEventListener('submit', async function(e){
+    e.preventDefault(); var f = e.target;
+    var r = await sb.rpc('fn_parceiro_salvar', { p_email: f.email.value, p_nome: f.nome.value, p_tipo: f.tipo.value,
+      p_comissao_pct: numOuNulo(f.pct.value), p_comissao_pct_alto: numOuNulo(f.pct_alto.value), p_ativo: f.ativo.checked, p_notas: f.notas.value || null });
+    if (r.error) return alert(r.error.message);
+    alert('Parceiro salvo. Agora crie o cupom dele logo abaixo.'); f.reset(); f.email.readOnly = false; $('parc-form-tit').textContent = 'Novo parceiro'; carregarParceiros();
+  });
+  $('parc-limpar').addEventListener('click', function(){ var f = $('f-parceiro'); f.reset(); f.email.readOnly = false; $('parc-form-tit').textContent = 'Novo parceiro'; });
+  $('parc-linhas').addEventListener('click', function(e){
+    var id = e.target.getAttribute('data-parc-edit'); if (!id || !PARC) return;
+    var p = PARC.parceiros.filter(function(x){ return x.id === id; })[0], f = $('f-parceiro'); if (!p) return;
+    f.email.value = p.email; f.email.readOnly = true; f.nome.value = p.nome; f.tipo.value = p.tipo;
+    f.pct.value = p.comissao_pct == null ? '' : p.comissao_pct; f.pct_alto.value = p.comissao_pct_alto == null ? '' : p.comissao_pct_alto;
+    f.ativo.checked = !!p.ativo; f.notas.value = p.notas || ''; $('parc-form-tit').textContent = 'Editar parceiro · ' + p.nome;
+    $('f-cupom').parceiro.value = p.id; f.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('f-cupom').addEventListener('submit', async function(e){
+    e.preventDefault(); var f = e.target, lim = numOuNulo(f.limite.value);
+    var r = await sb.rpc('fn_cupom_salvar', { p_codigo: f.codigo.value, p_parceiro_id: f.parceiro.value,
+      p_comissao_pct: numOuNulo(f.pct.value), p_comissao_pct_alto: numOuNulo(f.pct_alto.value), p_limite_usos: lim == null ? null : Math.round(lim), p_ativo: f.ativo.checked });
+    if (r.error) return alert(r.error.message);
+    alert('Cupom ' + r.data + ' salvo. Link para o parceiro divulgar: degrau.fit/?cupom=' + r.data); f.codigo.value = ''; carregarParceiros();
+  });
+  $('repasses-lista').addEventListener('click', async function(e){
+    var id = e.target.getAttribute('data-repasse'); if (!id) return;
+    var comp = prompt('Pix feito? Cole o identificador do comprovante (opcional) e confirme.');
+    if (comp === null) return;
+    var r = await sb.rpc('fn_repasse_registrar', { p_repasse_id: Number(id), p_comprovante: comp });
+    alert(r.error ? r.error.message : (r.data === 'ok' ? 'Repasse marcado como pago.' : r.data)); carregarParceiros();
+  });
+
   async function iniciar(){
     var s = (await sb.auth.getSession()).data.session;
     if (!s){ mostrar('v-login'); return; }
     var g = await sb.rpc('fn_eh_gestor');
     if (g.error || !g.data){ mostrar('v-negado'); return; }
     mostrar('v-painel');
-    carregar(); carregarTecnico();
+    carregar(); carregarTecnico(); carregarParceiros();
   }
 
   $('f-login').addEventListener('submit', async function(e){
@@ -583,7 +703,7 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     iniciar();
   });
   document.querySelectorAll('[data-sair]').forEach(function(b){ b.addEventListener('click', async function(){ await sb.auth.signOut(); mostrar('v-login'); }); });
-  $('b-atualizar').addEventListener('click', function(){ carregar(); carregarTecnico(); });
+  $('b-atualizar').addEventListener('click', function(){ carregar(); carregarTecnico(); carregarParceiros(); });
   $('busca').addEventListener('input', render);
   $('filtros').addEventListener('click', function(e){ var f = e.target.getAttribute('data-f'); if (f){ filtro = f; render(); } });
   $('linhas').addEventListener('change', function(e){
