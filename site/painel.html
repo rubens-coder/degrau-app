@@ -196,6 +196,12 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       <div id="trocas-lista"><p class="empty">Carregando…</p></div>
     </div>
 
+    <div class="card" style="margin-top:28px" id="sec-faixas">
+      <div class="toolbar"><h2 style="margin:0">Faixas de intensidade</h2><span class="note" id="faixas-resumo"></span></div>
+      <p class="note">Quem liga o frequencímetro vê o esforço em 5 degraus, calculados pelo batimento como % da frequência máxima estimada pela idade. A fórmula e os limites são regra do método: o aluno só vê os degraus depois da aprovação do responsável técnico. Antes disso, aparece só o batimento.</p>
+      <div id="faixas-corpo"><p class="empty">Carregando…</p></div>
+    </div>
+
     <div class="card" style="margin-top:14px" id="sec-sugestoes">
       <div class="toolbar"><h2 style="margin:0">Sugestões</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="note" id="sug-resumo"></span><button class="btn ghost sm" data-sugerir-geral>+ Sugestão geral</button></div></div>
       <div class="chips" id="sug-filtros" style="margin-bottom:6px"></div>
@@ -408,11 +414,12 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
       sb.from('exercicios').select('codigo,nome,animacao_url,equipamento,padrao').order('nome'), sb.from('alertas').select('*').is('resolvido_em', null).order('criado_em', {ascending:false}),
       sb.rpc('fn_painel_alunos'), sb.rpc('fn_equipe'),
       sb.from('metodo_regras').select('*').order('grupo').order('ordem'), sb.from('sugestoes').select('*').order('criado_em', {ascending:false}), sb.auth.getUser(),
-      sb.from('trocas_equipamento').select('*').order('ex_origem').order('equipamento') ]);
+      sb.from('trocas_equipamento').select('*').order('ex_origem').order('equipamento'),
+      sb.from('faixas_intensidade').select('*').maybeSingle() ]);
     PAPEL = r[0].data; MODELOS = r[1].data || []; EXS = r[2].data || []; EXS.forEach(function(e){ EXN[e.codigo] = e.nome; });
     EQUIPE = r[5].data || []; REGRAS = r[6].data || []; SUGS = r[7].data || []; EU = r[8].data && r[8].data.user;
-    TROCAS = (r[9] && r[9].data) || [];
-    renderRegras(); renderTrocas(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
+    TROCAS = (r[9] && r[9].data) || []; FAIXAS = (r[10] && !r[10].error && r[10].data) || null;
+    renderRegras(); renderTrocas(); renderFaixas(); renderSugestoes(); renderAprov(); renderAlertas(r[3].data || [], r[4].data || []); renderAlunos(r[4].data || []); renderEquipe();
   }
   function chaveM(m){ return [m.degrau,m.ciclo,m.local,m.treino,m.semana].join('|'); }
   function atuais(){ var mx = {}; MODELOS.forEach(function(m){ var k = chaveM(m); if (!mx[k] || m.versao > mx[k].versao) mx[k] = m; });
@@ -485,6 +492,25 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
         + (tec && !g.aprovado_em ? '<button class="btn sm" data-regra-aprovar="'+esc(g.chave)+'">'+ic('check')+' Aprovar</button>' : '')
         + (tec ? '<button class="btn ghost sm" data-regra-editar="'+esc(g.chave)+'">Editar</button>' : '')
         + '<button class="btn ghost sm" data-sugerir-regra="'+esc(g.chave)+'">'+ic('ideia')+' Sugerir</button></div></div>'; }).join('') : '<p class="empty">Nenhuma regra cadastrada.</p>';
+  }
+  var FAIXAS = null;
+  function fcMaxDe(formula, idade){ return formula === '208-0.7*idade' ? Math.round(208 - 0.7 * idade) : 220 - idade; }
+  function renderFaixas(){
+    var f = FAIXAS, tec = PAPEL === 'tecnico';
+    if (!f){ $('faixas-resumo').textContent = ''; $('faixas-corpo').innerHTML = '<p class="empty">As faixas ainda não estão no banco (migração 027).</p>'; return; }
+    $('faixas-resumo').textContent = f.aprovado_em ? 'aprovadas' : 'aguardando o responsável técnico';
+    var st = f.aprovado_em ? '<span class="tag" style="color:var(--lime)">'+ic('check')+' aprovadas</span>' : '<span class="tag" style="color:var(--warn)">aguardando aprovação</span>';
+    var m = fcMaxDe(f.formula, 40), L = f.limites, lim = [0].concat(L).concat([100]);
+    var linhas = f.nomes.map(function(n, k){
+      var de = k === 0 ? 'até' : Math.round(m * lim[k] / 100), ate = k === 4 ? 'ou mais' : Math.round(m * lim[k + 1] / 100) - 1;
+      return '<tr><td><b>Degrau '+(k + 1)+'</b> · '+esc(n)+'</td><td>'+(k === 0 ? 'abaixo de '+L[0]+'%' : k === 4 ? L[3]+'% ou mais' : L[k - 1]+'% a '+(L[k] - 1)+'%')+'</td><td>'+(k === 0 ? 'até '+ate+' bpm' : k === 4 ? de+' bpm ou mais' : de+' a '+ate+' bpm')+'</td></tr>'; }).join('');
+    $('faixas-corpo').innerHTML = '<p>'+st+'</p>'
+      + '<div class="table"><table><tr><th>Degrau</th><th>% da frequência máxima</th><th>Exemplo: 40 anos (máxima '+m+' bpm)</th></tr>'+linhas+'</table></div>'
+      + (tec ? '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px"><label>Fórmula da frequência máxima<br><select id="fx-formula"><option value="220-idade"'+(f.formula === '220-idade' ? ' selected' : '')+'>220 − idade</option><option value="208-0.7*idade"'+(f.formula === '208-0.7*idade' ? ' selected' : '')+'>208 − 0,7 × idade</option></select></label>'
+          + [2,3,4,5].map(function(d, k){ return '<label>Degrau '+d+' começa em (%)<br><input type="number" min="40" max="99" id="fx-l'+k+'" value="'+L[k]+'" style="width:90px"></label>'; }).join('')
+          + '</div><div class="acoes" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" data-faixas="salvar">Salvar mudança</button>'
+          + (f.aprovado_em ? '<button class="btn ghost sm" data-faixas="tirar">Tirar a aprovação</button>' : '<button class="btn sm" data-faixas="aprovar">'+ic('check')+' Aprovar</button>') + '</div><p class="note" style="margin-top:8px">Mudou a fórmula ou um limite, as faixas voltam a aguardar a aprovação.</p>'
+        : '<p class="note" style="margin-top:10px">Só o responsável técnico muda ou aprova.</p>');
   }
   function renderTrocas(){
     var tec = PAPEL === 'tecnico', pend = TROCAS.filter(function(t){ return !t.aprovado_em; }).length;
@@ -572,6 +598,15 @@ footer{color:var(--gray);font-size:12px;padding:40px 0}
     if (t.hasAttribute('data-sugerir-geral')) return sugerir('geral', null, null);
     if ((v = t.getAttribute('data-sugerir-regra'))){ var g0 = REGRAS.filter(function(g){ return g.chave === v; })[0]; return sugerir('regra', v, g0 ? g0.titulo : v); }
     if ((v = t.getAttribute('data-sugerir-treino'))){ var m0 = MODELOS.filter(function(m){ return String(m.id) === v; })[0]; return sugerir('treino', v, m0 ? tituloTreino(m0) : 'Treino ' + v); }
+    if ((v = t.getAttribute('data-faixas'))){
+      var rf;
+      if (v === 'salvar'){ var lims = [0,1,2,3].map(function(k){ return parseInt($('fx-l' + k).value); });
+        if (lims.some(isNaN) || !(lims[0] < lims[1] && lims[1] < lims[2] && lims[2] < lims[3])) return alert('Os limites precisam ser números em ordem crescente.');
+        if (!confirm('Salvar as faixas novas? Elas voltam a aguardar a aprovação e somem do app do aluno até lá.')) return;
+        rf = await sb.rpc('fn_faixas_salvar', { p_formula: $('fx-formula').value, p_limites: lims }); }
+      else { if (!confirm(v === 'aprovar' ? 'Aprovar estas faixas? Quem usa frequencímetro passa a ver a barra em degraus.' : 'Tirar a aprovação? O aluno volta a ver só o batimento.')) return;
+        rf = await sb.rpc('fn_faixas_aprovar', { p_aprovar: v === 'aprovar' }); }
+      if (rf.error) return alert(rf.error.message); carregarTecnico(); return; }
     if ((v = t.getAttribute('data-troca'))){ var pt = v.split('|');
       if (!confirm(pt[2] === '1' ? 'Aprovar esta troca? Ela passa a valer no treino de casa de quem tem o equipamento.' : 'Tirar a aprovação desta troca? Ela deixa de aparecer no treino.')) return;
       var rt = await sb.rpc('fn_troca_aprovar', { p_origem: pt[0], p_equipamento: pt[1], p_aprovar: pt[2] === '1' }); if (rt.error) return alert(rt.error.message); carregarTecnico(); return; }
