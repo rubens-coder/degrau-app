@@ -810,7 +810,9 @@ async function iniciar(){
   var ac = await sb.rpc('fn_aluno_acesso'); S.acesso = ac.data || {};
   $('#pill').hidden = false; $('#pill').textContent = 'Degrau ' + S.aluno.degrau;
   if (S.aluno.situacao === 'aguardando_liberacao_medica') return telaMedico();
-  if (!S.acesso.liberado && S.aluno.plano !== 'presencial') return telaSemAcesso();
+  /* Equipe já tem acesso e nunca veria os planos: com ?plano= no link e sem assinatura, mostra os planos para testar a cobrança. */
+  var testeEquipe = S.acesso.equipe && !S.acesso.assinatura && new URLSearchParams(location.search).has('plano');
+  if ((!S.acesso.liberado || testeEquipe) && S.aluno.plano !== 'presencial') return telaSemAcesso();
   if (!Object.keys(S.ex).length){ var ex = (await sb.from('exercicios').select('*')).data || []; ex.forEach(function(e){ S.ex[e.codigo] = e; });
     var tq = await sb.from('trocas_equipamento').select('*'); S.trocas = tq.error ? [] : (tq.data || []); }
   avisoTeste();
